@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="country_names">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>עברית</item>
+        <item>한국어</item>
+        <item>čeština</item>
+        <item>Polskie</item>
+        <item>Ελληνικά</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Türkçe</item>
+        <item>українська</item>
+        <item>svenska</item>
+        <item>Tiếng Việt</item>
+        <item>Filipino</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>ਪੰਜਾਬੀ</item>
+        <item>മലയാളം</item>
+        <item>ಕನ್ನಡ</item>
+        <item>ગુજરાતી</item>
+        <item>Azərbaycanca</item>
+        <item>Català</item>
+        <item>Dansk</item>
+        <item>Eesti</item>
+        <item>Euskara</item>
+        <item>Hrvatski</item>
+        <item>Latviešu</item>
+        <item>Norsk</item>
+        <item>OShqip</item>
+        <item>Slovenčina</item>
+        <item>Slovenščina</item>
+        <item>Suomi</item>
+        <item>Tagalog</item>
+        <item>Беларуская</item>
+        <item>Български</item>
+        <item>Српски</item>
+        <item>татар теле</item>
+        <item>فارسی</item>
+        <item> کوردی</item>
+        <item>नेपाली</item>
+        <item>मैथिली</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>ພາສາລາວ</item>
+        <item>မြန်မာဘာသာ</item>
+    </array>
+    <array name="decoder">
+        <item>S/W 디코더</item>
+        <item>H/W 디코더</item>
+    </array>
+    <array name="default_decoder_list">
+        <item>자동</item>
+        <item>하드웨어(HW)</item>
+        <item>소프트웨어(SW)</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0.25배속</item>
+        <item>0.5배속</item>
+        <item>0.75배속</item>
+        <item>보통</item>
+        <item>1.25배속</item>
+        <item>1.5배속</item>
+        <item>2배속</item>
+    </array>
+    <array name="gesture_sensitivity_list">
+        <item>낮음</item>
+        <item>보통</item>
+        <item>높음</item>
+    </array>
+    <array name="ijk_dual_audio_language_name">
+        <item>영어(미국)</item>
+        <item>인도네시아어</item>
+        <item>스페인어</item>
+        <item>태국어</item>
+        <item>프랑스어</item>
+        <item>포르투갈어</item>
+        <item>아랍어</item>
+        <item>힌디어</item>
+        <item>러시아어</item>
+        <item>말레이어</item>
+        <item>루마니아어</item>
+        <item>이탈리아어</item>
+        <item>중국어</item>
+        <item>중국어(번체)</item>
+        <item>독일어</item>
+        <item>아프리칸스어</item>
+        <item>벵골어</item>
+        <item>일본어</item>
+        <item>마라티어</item>
+        <item>스와힐리어</item>
+        <item>줄루어</item>
+        <item>우르두어</item>
+        <item>한국어</item>
+    </array>
+    <array name="music_audio_balance_list">
+        <item>왼쪽</item>
+        <item>가운데</item>
+        <item>오른쪽</item>
+    </array>
+    <array name="music_duration_list">
+        <item>없음</item>
+        <item>30 초</item>
+        <item>60초</item>
+        <item>90초</item>
+        <item>120초</item>
+    </array>
+    <array name="music_skip_interval_list">
+        <item>5초</item>
+        <item>10초</item>
+        <item>15초</item>
+        <item>30초</item>
+    </array>
+    <array name="music_sleep_timer_list">
+        <item>끄기</item>
+        <item>15분</item>
+        <item>30분</item>
+        <item>45분</item>
+        <item>60분</item>
+    </array>
+    <array name="orientation_list">
+        <item>감지기</item>
+        <item>풍경</item>
+        <item>초상화</item>
+    </array>
+    <array name="resume_list">
+        <item>모든 비디오에 대한 이력서</item>
+        <item>1분 이상 긴 영상 다시 시작</item>
+        <item>5분 이상 긴 영상 다시 보기</item>
+        <item>이력서를 다시 쓰지 마세요</item>
+    </array>
+    <array name="reverb_arrays">
+        <item>없음</item>
+        <item>작은 방</item>
+        <item>중간 방</item>
+        <item>큰 방</item>
+        <item>중간 홀</item>
+        <item>큰 홀</item>
+        <item>플레이트</item>
+    </array>
+    <array name="skip_list">
+        <item>없음</item>
+        <item>10 초</item>
+        <item>15초</item>
+        <item>20초</item>
+        <item>25초</item>
+        <item>30 초</item>
+        <item>35초</item>
+    </array>
+    <array name="starting_level_list">
+        <item>기본값</item>
+        <item>마지막 사용값</item>
+    </array>
+    <array name="subtitle_language_name">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本語</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>한국어</item>
+    </array>
+    <array name="videourl_filters">
+        <item>mp4</item>
+        <item>video</item>
+        <item>mov</item>
+        <item>wmv</item>
+        <item>avi</item>
+        <item>flv</item>
+        <item>mp3</item>
+    </array>
+</resources>

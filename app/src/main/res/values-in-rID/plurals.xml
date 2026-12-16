@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="other">%d lagu telah dihapus.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 lagu ditambahkan ke daftar putar.</item>
+        <item quantity="other">%d lagu ditambahkan ke daftar putar.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="other">%d lagu ditambahkan ke daftar putar.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="other">%1$d saluran</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="other">%1$d Hari</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="other">Nikmati %1$s Hari Bebas Iklan</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="other">Rujukan teman Anda memberi Anda pengalaman bebas iklan selama %1$s hari</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="other">Anda mendapatkan %1$s koin</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d item</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Maju cepat %d detik</item>
+        <item quantity="other">Maju cepat %d detik</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Mundur %d detik</item>
+        <item quantity="other">Mundur %d detik</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="other">%1$s · %2$d video</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="other">%1$d gambar di atas %2$s dapat dibersihkan</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="other">%1$d foto lebih besar dari %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="other">%1$d video di atas %2$s dapat dibersihkan</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="other">%1$d video lebih besar dari %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="other">%1$d berkas media</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="other">%1$d Musik</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="other">%1$d foto baru ditambahkan</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="other">%1$d Foto</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="other">%1$d foto</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="other">%1$d Video</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="other">%1$d Lagu</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="other">%d item</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="other">%d daftar putar</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="other">%d lagu</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="other">%1$d subfolder</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="other">%1$d Video</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="other">%1$d video ditambahkan</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d klip</item>
+        <item quantity="other">%d klip</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d foto atau video</item>
+        <item quantity="other">%d foto atau video</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d foto</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Sekitar %d detik lagi</item>
+        <item quantity="other">Sekitar %d detik lagi</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d lagu</item>
+        <item quantity="other">%d lagu</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Membaca %d klip</item>
+        <item quantity="other">Membaca %d klip</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Membaca %d foto</item>
+        <item quantity="other">Membaca %d foto</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="other">Hapus %d status tersimpan?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="other">%d jam</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="other">%d menit</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="other">%d item</item>
+    </plurals>
+</resources>

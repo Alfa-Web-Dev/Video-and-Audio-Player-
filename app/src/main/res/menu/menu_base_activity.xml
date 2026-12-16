@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/premium_crown"
+        android:id="@+id/premium"
+        android:title="@string/premium"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/ic_more_base"
+        android:id="@+id/three_dot"
+        android:orderInCategory="1000"
+        android:title="@string/more"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+</menu>

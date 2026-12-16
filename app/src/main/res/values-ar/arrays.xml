@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="country_names">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>עברית</item>
+        <item>한국어</item>
+        <item>čeština</item>
+        <item>Polskie</item>
+        <item>Ελληνικά</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Türkçe</item>
+        <item>українська</item>
+        <item>svenska</item>
+        <item>Tiếng Việt</item>
+        <item>Filipino</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>ਪੰਜਾਬੀ</item>
+        <item>മലയാളം</item>
+        <item>ಕನ್ನಡ</item>
+        <item>ગુજરાતી</item>
+        <item>Azərbaycanca</item>
+        <item>Català</item>
+        <item>Dansk</item>
+        <item>Eesti</item>
+        <item>Euskara</item>
+        <item>Hrvatski</item>
+        <item>Latviešu</item>
+        <item>Norsk</item>
+        <item>OShqip</item>
+        <item>Slovenčina</item>
+        <item>Slovenščina</item>
+        <item>Suomi</item>
+        <item>Tagalog</item>
+        <item>Беларуская</item>
+        <item>Български</item>
+        <item>Српски</item>
+        <item>татар теле</item>
+        <item>فارسی</item>
+        <item> کوردی</item>
+        <item>नेपाली</item>
+        <item>मैथिली</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>ພາສາລາວ</item>
+        <item>မြန်မာဘာသာ</item>
+    </array>
+    <array name="decoder">
+        <item>فك تشفير البرامج</item>
+        <item>فك تشفير الأجهزة</item>
+    </array>
+    <array name="default_decoder_list">
+        <item>تلقائي</item>
+        <item>عتادي (HW)</item>
+        <item>برمجي (SW)</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>أسرع بـ 0.25 مرة</item>
+        <item>أسرع بـ 0.5 مرات</item>
+        <item>أسرع بـ 0.75 مرة</item>
+        <item>عادية</item>
+        <item>أسرع بـ 1.25 مرة</item>
+        <item>أسرع بـ 1.5 مرة</item>
+        <item>أسرع بمرتين</item>
+    </array>
+    <array name="gesture_sensitivity_list">
+        <item>منخفضة</item>
+        <item>متوسطة</item>
+        <item>عالية</item>
+    </array>
+    <array name="ijk_dual_audio_language_name">
+        <item>الإنجليزية (الولايات المتحدة)</item>
+        <item>الإندونيسية</item>
+        <item>الإسبانية</item>
+        <item>التايلاندية</item>
+        <item>الفرنسية</item>
+        <item>البرتغالية</item>
+        <item>العربية</item>
+        <item>الهندية</item>
+        <item>الروسية</item>
+        <item>الملايوية</item>
+        <item>الرومانية</item>
+        <item>الإيطالية</item>
+        <item>الصينية</item>
+        <item>الصينية (التقليدية)</item>
+        <item>الألمانية</item>
+        <item>الأفريكانية</item>
+        <item>البنغالية</item>
+        <item>اليابانية</item>
+        <item>الماراثية</item>
+        <item>السواحيلية</item>
+        <item>الزولو</item>
+        <item>الأردية</item>
+        <item>الكورية</item>
+    </array>
+    <array name="music_audio_balance_list">
+        <item>يسار</item>
+        <item>في المنتصف</item>
+        <item>يمين</item>
+    </array>
+    <array name="music_duration_list">
+        <item>لا أحد</item>
+        <item>30 ثانية</item>
+        <item>60 ثانية</item>
+        <item>90 ثانية</item>
+        <item>120 ثانية</item>
+    </array>
+    <array name="music_skip_interval_list">
+        <item>5 ث</item>
+        <item>10 ث</item>
+        <item>15 ث</item>
+        <item>30 ث</item>
+    </array>
+    <array name="music_sleep_timer_list">
+        <item>إيقاف</item>
+        <item>15 دقيقة</item>
+        <item>30 دقيقة</item>
+        <item>45 دقيقة</item>
+        <item>60 دقيقة</item>
+    </array>
+    <array name="orientation_list">
+        <item>المستشعر</item>
+        <item>منظر جمالي</item>
+        <item>لَوحَة</item>
+    </array>
+    <array name="resume_list">
+        <item>استئناف جميع الفيديوهات</item>
+        <item>استئناف مقاطع الفيديو التي تزيد مدتها عن دقيقة واحدة</item>
+        <item>استئناف مقاطع الفيديو التي تزيد مدتها عن 5 دقائق</item>
+        <item>لا تستأنف أبدًا</item>
+    </array>
+    <array name="reverb_arrays">
+        <item>بدون</item>
+        <item>غرفة صغيرة</item>
+        <item>غرفة متوسطة</item>
+        <item>غرفة كبيرة</item>
+        <item>قاعة متوسطة</item>
+        <item>قاعة كبيرة</item>
+        <item>صفيحة</item>
+    </array>
+    <array name="skip_list">
+        <item>لا أحد</item>
+        <item>10 ثواني</item>
+        <item>15 ثانية</item>
+        <item>20 ثانية</item>
+        <item>25 ثانية</item>
+        <item>30 ثانية</item>
+        <item>35 ثانية</item>
+    </array>
+    <array name="starting_level_list">
+        <item>الافتراضي</item>
+        <item>آخر مستوى مستخدم</item>
+    </array>
+    <array name="subtitle_language_name">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本語</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>한국어</item>
+    </array>
+    <array name="videourl_filters">
+        <item>mp4</item>
+        <item>video</item>
+        <item>mov</item>
+        <item>wmv</item>
+        <item>avi</item>
+        <item>flv</item>
+        <item>mp3</item>
+    </array>
+</resources>

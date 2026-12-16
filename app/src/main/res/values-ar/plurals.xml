@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="zero">لم يتم حذف أي أغنية.</item>
+        <item quantity="one">تم حذف أغنية واحدة.</item>
+        <item quantity="two">تم حذف أغنيتين.</item>
+        <item quantity="few">تم حذف %d أغانٍ.</item>
+        <item quantity="many">تم حذف %d أغنية.</item>
+        <item quantity="other">تم حذف %d أغنية.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">تم إضافة 1 أغنية إلى قائمة التشغيل.</item>
+        <item quantity="few">تم إضافة %d أغاني إلى قائمة التشغيل.</item>
+        <item quantity="other">تم إضافة %d أغنية إلى قائمة التشغيل.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="few">تمت إضافة %d أغانٍ إلى قائمة الانتظار.</item>
+        <item quantity="many">تمت إضافة %d أغنية إلى قائمة الانتظار.</item>
+        <item quantity="other">تمت إضافة %d أغنية إلى قائمة الانتظار.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="zero">%1$d قناة</item>
+        <item quantity="one">قناة واحدة</item>
+        <item quantity="two">قناتان</item>
+        <item quantity="few">%1$d قنوات</item>
+        <item quantity="many">%1$d قناة</item>
+        <item quantity="other">%1$d قناة</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="zero">استمتع بـ %1$s يوم بدون إعلانات</item>
+        <item quantity="one">استمتع بيوم واحد بدون إعلانات</item>
+        <item quantity="two">استمتع بيومين بدون إعلانات</item>
+        <item quantity="few">استمتع بـ %1$s أيام بدون إعلانات</item>
+        <item quantity="many">استمتع بـ %1$s يومًا بدون إعلانات</item>
+        <item quantity="other">استمتع بـ %1$s يوم بدون إعلانات</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="zero">كافأتك دعوة صديقك بتجربة خالية من الإعلانات لمدة %1$s يوم</item>
+        <item quantity="one">كافأتك دعوة صديقك بتجربة خالية من الإعلانات لمدة يوم واحد</item>
+        <item quantity="two">كافأتك دعوة صديقك بتجربة خالية من الإعلانات لمدة يومين</item>
+        <item quantity="few">كافأتك دعوة صديقك بتجربة خالية من الإعلانات لمدة %1$s أيام</item>
+        <item quantity="many">كافأتك دعوة صديقك بتجربة خالية من الإعلانات لمدة %1$s يومًا</item>
+        <item quantity="other">كافأتك دعوة صديقك بتجربة خالية من الإعلانات لمدة %1$s يوم</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="zero">لقد ربحت %1$s عملة</item>
+        <item quantity="one">لقد ربحت عملة واحدة</item>
+        <item quantity="two">لقد ربحت عملتين</item>
+        <item quantity="few">لقد ربحت %1$s عملات</item>
+        <item quantity="many">لقد ربحت %1$s عملة</item>
+        <item quantity="other">لقد ربحت %1$s عملة</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="zero">%d عنصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%d عناصر</item>
+        <item quantity="many">%d عنصرًا</item>
+        <item quantity="other">%d عنصر</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="zero">تقديم سريع للفيديو بمقدار %d ثانية</item>
+        <item quantity="one">تقديم سريع للفيديو بمقدار ثانية واحدة (%d)</item>
+        <item quantity="two">تقديم سريع للفيديو بمقدار ثانيتَين (%d)</item>
+        <item quantity="few">تقديم سريع للفيديو بمقدار %d ثوانٍ</item>
+        <item quantity="many">تقديم سريع للفيديو بمقدار %d ثانية</item>
+        <item quantity="other">تقديم سريع للفيديو بمقدار %d ثانية</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="zero">ترجيع الفيديو بمقدار %d ثانية</item>
+        <item quantity="one">ترجيع الفيديو بمقدار ثانية واحدة (%d)</item>
+        <item quantity="two">ترجيع الفيديو بمقدار ثانيتَين (%d)</item>
+        <item quantity="few">ترجيع الفيديو بمقدار %d ثوانٍ</item>
+        <item quantity="many">ترجيع الفيديو بمقدار %d ثانية</item>
+        <item quantity="other">ترجيع الفيديو بمقدار %d ثانية</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="zero">%1$s · %2$d فيديو</item>
+        <item quantity="one">%1$s · %2$d فيديو</item>
+        <item quantity="two">%1$s · %2$d فيديو</item>
+        <item quantity="few">%1$s · %2$d فيديوهات</item>
+        <item quantity="many">%1$s · %2$d فيديو</item>
+        <item quantity="other">%1$s · %2$d فيديو</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="zero">يمكن تنظيف %1$d صورة أكبر من %2$s</item>
+        <item quantity="one">يمكن تنظيف %1$d صورة أكبر من %2$s</item>
+        <item quantity="two">يمكن تنظيف %1$d صورة أكبر من %2$s</item>
+        <item quantity="few">يمكن تنظيف %1$d صور أكبر من %2$s</item>
+        <item quantity="many">يمكن تنظيف %1$d صورة أكبر من %2$s</item>
+        <item quantity="other">يمكن تنظيف %1$d صورة أكبر من %2$s</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="zero">%1$d صورة أكبر من %2$s</item>
+        <item quantity="one">%1$d صورة أكبر من %2$s</item>
+        <item quantity="two">%1$d صورة أكبر من %2$s</item>
+        <item quantity="few">%1$d صور أكبر من %2$s</item>
+        <item quantity="many">%1$d صورة أكبر من %2$s</item>
+        <item quantity="other">%1$d صورة أكبر من %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="zero">يمكن تنظيف %1$d فيديو أكبر من %2$s</item>
+        <item quantity="one">يمكن تنظيف %1$d فيديو أكبر من %2$s</item>
+        <item quantity="two">يمكن تنظيف %1$d فيديو أكبر من %2$s</item>
+        <item quantity="few">يمكن تنظيف %1$d فيديوهات أكبر من %2$s</item>
+        <item quantity="many">يمكن تنظيف %1$d فيديو أكبر من %2$s</item>
+        <item quantity="other">يمكن تنظيف %1$d فيديو أكبر من %2$s</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="zero">%1$d فيديو أكبر من %2$s</item>
+        <item quantity="one">%1$d فيديو أكبر من %2$s</item>
+        <item quantity="two">%1$d فيديو أكبر من %2$s</item>
+        <item quantity="few">%1$d فيديوهات أكبر من %2$s</item>
+        <item quantity="many">%1$d فيديو أكبر من %2$s</item>
+        <item quantity="other">%1$d فيديو أكبر من %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="zero">لا توجد ملفات وسائط</item>
+        <item quantity="one">ملف وسائط واحد</item>
+        <item quantity="two">ملفا وسائط</item>
+        <item quantity="few">%1$d ملفات وسائط</item>
+        <item quantity="many">%1$d ملف وسائط</item>
+        <item quantity="other">%1$d ملف وسائط</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="zero">%d إشعار جديد</item>
+        <item quantity="one">إشعار جديد واحد (%d)</item>
+        <item quantity="two">إشعاران جديدان (%d)</item>
+        <item quantity="few">%d إشعارات جديدة</item>
+        <item quantity="many">%d إشعارًا جديدًا</item>
+        <item quantity="other">%d إشعار جديد</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="zero">%1$d أغنية</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتان</item>
+        <item quantity="few">%1$d أغانٍ</item>
+        <item quantity="many">%1$d أغنية</item>
+        <item quantity="other">%1$d أغنية</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="zero">لم تتم إضافة أي صورة جديدة</item>
+        <item quantity="one">تمت إضافة صورة جديدة واحدة</item>
+        <item quantity="two">تمت إضافة صورتين جديدتين</item>
+        <item quantity="few">تمت إضافة %1$d صور جديدة</item>
+        <item quantity="many">تمت إضافة %1$d صورة جديدة</item>
+        <item quantity="other">تمت إضافة %1$d صورة جديدة</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="zero">%1$d صورة</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتان</item>
+        <item quantity="few">%1$d صور</item>
+        <item quantity="many">%1$d صورة</item>
+        <item quantity="other">%1$d صورة</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="zero">%1$d صورة</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتان</item>
+        <item quantity="few">%1$d صور</item>
+        <item quantity="many">%1$d صورة</item>
+        <item quantity="other">%1$d صورة</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="zero">%1$d فيديو</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%1$d فيديوهات</item>
+        <item quantity="many">%1$d فيديو</item>
+        <item quantity="other">%1$d فيديو</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="zero">%1$d أغنية</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتان</item>
+        <item quantity="few">%1$d أغانٍ</item>
+        <item quantity="many">%1$d أغنية</item>
+        <item quantity="other">%1$d أغنية</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="zero">%d عنصر</item>
+        <item quantity="one">%d عنصر</item>
+        <item quantity="two">%d عنصران</item>
+        <item quantity="few">%d عناصر</item>
+        <item quantity="many">%d عنصراً</item>
+        <item quantity="other">%d عنصر</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="zero">%d قائمة تشغيل</item>
+        <item quantity="one">قائمة تشغيل واحدة</item>
+        <item quantity="two">قائمتا تشغيل</item>
+        <item quantity="few">%d قوائم تشغيل</item>
+        <item quantity="many">%d قائمة تشغيل</item>
+        <item quantity="other">%d قائمة تشغيل</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="zero">%d أغنية</item>
+        <item quantity="one">%d أغنية</item>
+        <item quantity="two">%d أغنيتان</item>
+        <item quantity="few">%d أغانٍ</item>
+        <item quantity="many">%d أغنية</item>
+        <item quantity="other">%d أغنية</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="zero">%d مقطع فيديو</item>
+        <item quantity="one">%d مقطع فيديو</item>
+        <item quantity="two">%d مقطعا فيديو</item>
+        <item quantity="few">%d مقاطع فيديو</item>
+        <item quantity="many">%d مقطع فيديو</item>
+        <item quantity="other">%d مقطع فيديو</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="zero">لا توجد مجلدات فرعية</item>
+        <item quantity="one">مجلد فرعي واحد</item>
+        <item quantity="two">مجلدان فرعيان</item>
+        <item quantity="few">%1$d مجلدات فرعية</item>
+        <item quantity="many">%1$d مجلدًا فرعيًا</item>
+        <item quantity="other">%1$d مجلد فرعي</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="zero">%1$d فيديو</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%1$d فيديوهات</item>
+        <item quantity="many">%1$d فيديو</item>
+        <item quantity="other">%1$d فيديو</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="zero">لم تتم إضافة أي فيديو</item>
+        <item quantity="one">تمت إضافة فيديو واحد</item>
+        <item quantity="two">تمت إضافة فيديوهين</item>
+        <item quantity="few">تمت إضافة %1$d فيديوهات</item>
+        <item quantity="many">تمت إضافة %1$d فيديو</item>
+        <item quantity="other">تمت إضافة %1$d فيديو</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="zero">لا توجد فيديوهات</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%1$d فيديوهات</item>
+        <item quantity="many">%1$d فيديو</item>
+        <item quantity="other">%1$d فيديو</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">المقاطع: %d</item>
+        <item quantity="other">المقاطع: %d</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">صور أو فيديوهات: %d</item>
+        <item quantity="other">صور أو فيديوهات: %d</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">الصور: %d</item>
+        <item quantity="other">الصور: %d</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">يتبقى حوالي %d ث</item>
+        <item quantity="other">يتبقى حوالي %d ث</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">الأغاني: %d</item>
+        <item quantity="other">الأغاني: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">جارٍ قراءة المقاطع: %d</item>
+        <item quantity="other">جارٍ قراءة المقاطع: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">جارٍ قراءة الصور: %d</item>
+        <item quantity="other">جارٍ قراءة الصور: %d</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">الفيديوهات: %d</item>
+        <item quantity="other">الفيديوهات: %d</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">الفيديوهات: %d</item>
+        <item quantity="other">الفيديوهات: %d</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="zero">مسح %d حالة محفوظة؟</item>
+        <item quantity="one">مسح %d حالة محفوظة؟</item>
+        <item quantity="two">مسح %d حالة محفوظة؟</item>
+        <item quantity="few">مسح %d حالات محفوظة؟</item>
+        <item quantity="many">مسح %d حالة محفوظة؟</item>
+        <item quantity="other">مسح %d حالة محفوظة؟</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="zero">%d ساعة</item>
+        <item quantity="one">ساعة واحدة</item>
+        <item quantity="two">ساعتان</item>
+        <item quantity="few">%d ساعات</item>
+        <item quantity="many">%d ساعة</item>
+        <item quantity="other">%d ساعة</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="zero">%d دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%d دقائق</item>
+        <item quantity="many">%d دقيقة</item>
+        <item quantity="other">%d دقيقة</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="zero">%d عنصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%d عناصر</item>
+        <item quantity="many">%d عنصرًا</item>
+        <item quantity="other">%d عنصر</item>
+    </plurals>
+</resources>

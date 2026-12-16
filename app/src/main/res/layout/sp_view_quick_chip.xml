@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@drawable/sp_bg_quick_chip"
+    android:paddingLeft="@dimen/sp_space_4"
+    android:paddingRight="@dimen/sp_space_4"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/sp_quick_chip_size"
+    android:layout_weight="1"
+    android:paddingHorizontal="@dimen/sp_space_4">
+    <ImageView
+        android:id="@+id/spQuickChipIcon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/sp_ic_placeholder"
+        android:importantForAccessibility="no"/>
+    <TextView
+        android:textSize="12sp"
+        android:textColor="?attr/textcolorprimarycustom"
+        android:ellipsize="end"
+        android:id="@+id/spQuickChipLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sp_space_6"
+        android:maxLines="1"
+        android:fontFamily="@font/poppins_medium"/>
+</LinearLayout>

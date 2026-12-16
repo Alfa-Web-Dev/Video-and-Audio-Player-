@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rareprob.core_pulgin.CustomRelativeLayoutForCorePlugin xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/loading"
+    android:tag="layout/referral_activity_deep_link_receive_0"
+    android:background="@color/white"
+    android:visibility="visible"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#bdbdbd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/loading_game"
+        android:layout_above="@+id/lotte_animation"
+        android:layout_centerHorizontal="true"
+        app:fontFamily="@font/poppins_medium"/>
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lotte_animation"
+        android:visibility="visible"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_centerInParent="true"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/loading"
+        app:lottie_renderMode="automatic"/>
+</com.rareprob.core_pulgin.CustomRelativeLayoutForCorePlugin>

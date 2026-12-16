@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/ic_cleaner_filter"
+        android:id="@+id/action_cleaner_filter"
+        android:title="@string/cleaner_filter"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/ic_grid_black"
+        android:id="@+id/action_cleaner_layout_toggle"
+        android:title="@string/cleaner_toggle_layout"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/ic_select_all_vector_black"
+        android:id="@+id/action_cleaner_select_all"
+        android:title="@string/cleaner_select_all"
+        app:showAsAction="always"/>
+</menu>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/padding_20">
+    <androidx.cardview.widget.CardView
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_margin="@dimen/spacing2"
+        android:elevation="@dimen/spacing6"
+        app:cardCornerRadius="23dp">
+        <com.rocks.themelibrary.ui.RoundCornerImageView
+            android:id="@+id/icon"
+            android:padding="@dimen/spacing4"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:corner_radius="26dp"/>
+    </androidx.cardview.widget.CardView>
+    <TextView
+        android:textSize="@dimen/spacing10"
+        android:textColor="?attr/textcolorprimarycustom"
+        android:gravity="center"
+        android:id="@+id/title"
+        android:padding="@dimen/spacing2"
+        android:layout_width="42dp"
+        android:layout_height="wrap_content"
+        android:singleLine="true"/>
+</LinearLayout>

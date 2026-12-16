@@ -1,0 +1,34 @@
+package com.google.common.collect;
+
+import com.google.common.annotations.GwtCompatible;
+import java.util.Set;
+
+/* JADX INFO: loaded from: classes4.dex */
+@GwtCompatible
+@ElementTypesAreNonnullByDefault
+public final class LinkedHashMultiset<E> extends AbstractMapBasedMultiset<E> {
+    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+    public /* bridge */ /* synthetic */ boolean contains(Object r3) {
+        return super.contains(r3);
+    }
+
+    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    public /* bridge */ /* synthetic */ Set elementSet() {
+        return super.elementSet();
+    }
+
+    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    public /* bridge */ /* synthetic */ Set entrySet() {
+        return super.entrySet();
+    }
+
+    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+    public /* bridge */ /* synthetic */ boolean isEmpty() {
+        return super.isEmpty();
+    }
+
+    @Override // com.google.common.collect.AbstractMapBasedMultiset
+    ObjectCountHashMap p(int r3) {
+        return new ObjectCountLinkedHashMap(r3);
+    }
+}

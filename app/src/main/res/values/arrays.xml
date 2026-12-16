@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="androidcolors">
+        <item>@color/light_pink</item>
+        <item>@color/purple</item>
+        <item>@color/green</item>
+        <item>@color/orange</item>
+        <item>@color/red</item>
+        <item>@color/darkblue</item>
+        <item>@color/darkpurple</item>
+        <item>@color/darkgreen</item>
+        <item>@color/darkorange</item>
+        <item>@color/darkred</item>
+    </array>
+    <array name="assume_strong_biometrics_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="cast_expanded_controller_default_control_buttons">
+        <item>@id/cast_button_type_closed_caption</item>
+        <item>@id/cast_button_type_skip_previous</item>
+        <item>@id/cast_button_type_skip_next</item>
+        <item>@id/cast_button_type_mute_toggle</item>
+    </array>
+    <array name="cast_mini_controller_default_control_buttons">
+        <item>@id/cast_button_type_empty</item>
+        <item>@id/cast_button_type_empty</item>
+        <item>@id/cast_button_type_play_pause_toggle</item>
+    </array>
+    <array name="change_playback_list">
+        <item>2x</item>
+        <item>1.5x</item>
+        <item>.5x</item>
+    </array>
+    <array name="change_playback_list_value">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="colorArray">
+        <item>#ffecb3</item>
+        <item>#e1bee7</item>
+        <item>#b3e5fc</item>
+        <item>#b39ddb</item>
+        <item>#b2dfdb</item>
+        <item>#d7ccc8</item>
+        <item>#ffcdd2</item>
+        <item>#fff9c4</item>
+        <item>#cfd8dc</item>
+        <item>#c5cae9</item>
+        <item>#e0f2f1</item>
+        <item>#b2ebf2</item>
+        <item>#f0f4c3</item>
+        <item>#e6ee9c</item>
+        <item>#a5d6a7</item>
+    </array>
+    <array name="country_codes">
+        <item>en</item>
+        <item>in_id</item>
+        <item>es_es</item>
+        <item>th</item>
+        <item>fr</item>
+        <item>pt_br</item>
+        <item>ar</item>
+        <item>hi</item>
+        <item>ru</item>
+        <item>ms</item>
+        <item>ro</item>
+        <item>it_it</item>
+        <item>zh_cn</item>
+        <item>zh_tw</item>
+        <item>de</item>
+        <item>af</item>
+        <item>bn_bd</item>
+        <item>ja</item>
+        <item>mr_in</item>
+        <item>guz_ke</item>
+        <item>zu_za</item>
+        <item>ur_pk</item>
+        <item>iw</item>
+        <item>ko</item>
+        <item>cs</item>
+        <item>pl</item>
+        <item>el</item>
+        <item>hu</item>
+        <item>nl</item>
+        <item>tr</item>
+        <item>uk</item>
+        <item>sv</item>
+        <item>vi</item>
+        <item>fil</item>
+        <item>ta</item>
+        <item>te</item>
+        <item>pa</item>
+        <item>ml</item>
+        <item>kn</item>
+        <item>gu</item>
+        <item>az</item>
+        <item>ca</item>
+        <item>da</item>
+        <item>et</item>
+        <item>eu</item>
+        <item>hr</item>
+        <item>lv</item>
+        <item>no</item>
+        <item>sq</item>
+        <item>sk</item>
+        <item>sl</item>
+        <item>fi</item>
+        <item>tl</item>
+        <item>be</item>
+        <item>bg</item>
+        <item>sr</item>
+        <item>tt</item>
+        <item>fa</item>
+        <item>ku</item>
+        <item>ne</item>
+        <item>bh</item>
+        <item>or</item>
+        <item>lo</item>
+        <item>my</item>
+    </array>
+    <array name="country_names">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>עברית</item>
+        <item>한국어</item>
+        <item>čeština</item>
+        <item>Polskie</item>
+        <item>Ελληνικά</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Türkçe</item>
+        <item>українська</item>
+        <item>svenska</item>
+        <item>Tiếng Việt</item>
+        <item>Filipino</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>ਪੰਜਾਬੀ</item>
+        <item>മലയാളം</item>
+        <item>ಕನ್ನಡ</item>
+        <item>ગુજરાતી</item>
+        <item>Azərbaycanca</item>
+        <item>Català</item>
+        <item>Dansk</item>
+        <item>Eesti</item>
+        <item>Euskara</item>
+        <item>Hrvatski</item>
+        <item>Latviešu</item>
+        <item>Norsk</item>
+        <item>OShqip</item>
+        <item>Slovenčina</item>
+        <item>Slovenščina</item>
+        <item>Suomi</item>
+        <item>Tagalog</item>
+        <item>Беларуская</item>
+        <item>Български</item>
+        <item>Српски</item>
+        <item>татар теле</item>
+        <item>فارسی</item>
+        <item>کوردی</item>
+        <item>नेपाली</item>
+        <item>मैथिली</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>ພາສາລາວ</item>
+        <item>မြန်မာဘာသာ</item>
+    </array>
+    <array name="crypto_fingerprint_fallback_prefixes">
+    </array>
+    <array name="crypto_fingerprint_fallback_vendors">
+        <item>samsung</item>
+    </array>
+    <array name="decoder">
+        <item>S/W Decoder</item>
+        <item>H/W Decoder</item>
+    </array>
+    <array name="default_decoder_list">
+        <item>Auto</item>
+        <item>Hardware (HW)</item>
+        <item>Software (SW)</item>
+    </array>
+    <array name="delay_showing_prompt_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="dots">
+        <item>50</item>
+        <item>95</item>
+        <item>138</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>Normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="gesture_sensitivity_list">
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </array>
+    <array name="hide_fingerprint_instantly_prefixes">
+        <item>SM-A50</item>
+        <item>SM-G973</item>
+        <item>SM-G975</item>
+        <item>SM-G977</item>
+        <item>SM-G770</item>
+        <item>SM-N970</item>
+        <item>SM-N971</item>
+        <item>SM-N975</item>
+        <item>SM-N976</item>
+        <item>SM-N770</item>
+        <item>SC-03L</item>
+        <item>SC-04L</item>
+        <item>SC-05L</item>
+        <item>SC-01M</item>
+        <item>SCV41</item>
+        <item>SCV42</item>
+        <item>SCV45</item>
+    </array>
+    <array name="ijk_dual_audio_language_name">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Spanish</item>
+        <item>Thai</item>
+        <item>French</item>
+        <item>Portuguese</item>
+        <item>Arabic</item>
+        <item>Hindi</item>
+        <item>Russian</item>
+        <item>Malay</item>
+        <item>Romania</item>
+        <item>Italiano</item>
+        <item>China</item>
+        <item>China (Traditional)</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>Bengali</item>
+        <item>Japanese</item>
+        <item>Marathi</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>Urdu</item>
+        <item>Korean</item>
+    </array>
+    <array name="image">
+        <item>bmp</item>
+        <item>cmx</item>
+        <item>cod</item>
+        <item>gif</item>
+        <item>ico</item>
+        <item>ief</item>
+        <item>jpe</item>
+        <item>jpeg</item>
+        <item>jpg</item>
+        <item>jfif</item>
+        <item>pbm</item>
+        <item>pgm</item>
+        <item>png</item>
+        <item>pnm</item>
+        <item>ppm</item>
+        <item>ras</item>
+        <item>rgb</item>
+        <item>svg</item>
+        <item>tif</item>
+        <item>tiff</item>
+        <item>xbm</item>
+        <item>xpm</item>
+        <item>xwd</item>
+    </array>
+    <array name="music_audio_balance_list">
+        <item>Left</item>
+        <item>Centered</item>
+        <item>Right</item>
+    </array>
+    <array name="music_duration_list">
+        <item>None</item>
+        <item>30 seconds</item>
+        <item>60 seconds</item>
+        <item>90 seconds</item>
+        <item>120 seconds</item>
+    </array>
+    <array name="music_duration_list_value">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </array>
+    <array name="music_playback_speed_list">
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>1x</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="music_skip_interval_list">
+        <item>5 sec</item>
+        <item>10 sec</item>
+        <item>15 sec</item>
+        <item>30 sec</item>
+    </array>
+    <array name="music_sleep_timer_list">
+        <item>Off</item>
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>45 min</item>
+        <item>60 min</item>
+    </array>
+    <array name="notification_sound_list">
+        <item>Default</item>
+        <item>Chime</item>
+        <item>Bell</item>
+        <item>Pop</item>
+        <item>None</item>
+    </array>
+    <array name="orientation_list">
+        <item>Sensor</item>
+        <item>Landscape</item>
+        <item>Portrait</item>
+    </array>
+    <array name="orientation_list_value">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="pause_notifications_list">
+        <item>Not paused</item>
+        <item>For 1 hour</item>
+        <item>For 8 hours</item>
+        <item>For 24 hours</item>
+        <item>Until turned back on</item>
+    </array>
+    <array name="quiet_hours_list">
+        <item>Off</item>
+        <item>10 PM - 7 AM</item>
+        <item>11 PM - 8 AM</item>
+        <item>Custom</item>
+    </array>
+    <array name="repeatMode">
+        <item>@string/order</item>
+        <item>@string/shuffle_all</item>
+        <item>@string/repeat_one</item>
+        <item>@string/repeat_all</item>
+    </array>
+    <array name="resume_list">
+        <item>Resume for all videos</item>
+        <item>Resume videos longer more than 1 minute</item>
+        <item>Resume videos longer more than 5 minutes</item>
+        <item>Resume never</item>
+    </array>
+    <array name="resume_list_value">
+        <item>1</item>
+        <item>4</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="reverb_arrays">
+        <item>None</item>
+        <item>Small Room</item>
+        <item>Medium Room</item>
+        <item>Large Room</item>
+        <item>Medium Hall</item>
+        <item>Large Hall</item>
+        <item>Plate</item>
+    </array>
+    <array name="security_question">
+        <item>@string/where_are_you_born</item>
+        <item>@string/what_is_your_father</item>
+        <item>@string/what_is_your_mother</item>
+        <item>@string/what_is_your_favorite_color</item>
+        <item>@string/what_is_your_birthday</item>
+        <item>@string/what_is_your_home</item>
+    </array>
+    <array name="skip_list">
+        <item>None</item>
+        <item>10 seconds</item>
+        <item>15 seconds</item>
+        <item>20 seconds</item>
+        <item>25 seconds</item>
+        <item>30 seconds</item>
+        <item>35 seconds</item>
+    </array>
+    <array name="skip_list_value">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </array>
+    <array name="starting_level_list">
+        <item>Default</item>
+        <item>Last used</item>
+    </array>
+    <array name="subtitle_language_codes">
+        <item>eng</item>
+        <item>ind</item>
+        <item>spa</item>
+        <item>tha</item>
+        <item>fre</item>
+        <item>por</item>
+        <item>ara</item>
+        <item>hin</item>
+        <item>rus</item>
+        <item>may</item>
+        <item>rup</item>
+        <item>ita</item>
+        <item>chi</item>
+        <item>zht</item>
+        <item>ger</item>
+        <item>afr</item>
+        <item>ben</item>
+        <item>jpn</item>
+        <item>mar</item>
+        <item>swa</item>
+        <item>zul</item>
+        <item>urd</item>
+        <item>kor</item>
+    </array>
+    <array name="subtitle_language_name">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本語</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>한국어</item>
+    </array>
+    <array name="textLanguageColor">
+        <item>#ffa000</item>
+        <item>#7b1fa2</item>
+        <item>#0288d1</item>
+        <item>#4527a0</item>
+        <item>#00796b</item>
+        <item>#5d4037</item>
+        <item>#d32f2f</item>
+        <item>#fbc02d</item>
+        <item>#455a64</item>
+        <item>#303f9f</item>
+        <item>#00796b</item>
+        <item>#0097a7</item>
+        <item>#9e9d24</item>
+        <item>#9e9d24</item>
+        <item>#2e7d32</item>
+    </array>
+    <array name="trendingIconColor">
+        <item>#ed1c24</item>
+        <item>#d2b1ba</item>
+        <item>#185f8b</item>
+        <item>#6aa2af</item>
+        <item>#8dc63f</item>
+        <item>#19896b</item>
+        <item>#c68960</item>
+        <item>#a344b7</item>
+        <item>#b75544</item>
+        <item>#4444b7</item>
+        <item>#f27fb8</item>
+        <item>#7fc3f2</item>
+        <item>#b1b38e</item>
+    </array>
+    <array name="video">
+        <item>mp4</item>
+        <item>avi</item>
+        <item>dav</item>
+        <item>arf</item>
+        <item>ts</item>
+        <item>mov</item>
+        <item>trc</item>
+        <item>dv4</item>
+        <item>mkv</item>
+        <item>wav</item>
+        <item>flv</item>
+        <item>mpg</item>
+        <item>vob</item>
+        <item>3gp</item>
+        <item>riff</item>
+        <item>m2ts</item>
+        <item>rgb</item>
+        <item>m3u</item>
+        <item>avc</item>
+        <item>divx</item>
+    </array>
+    <array name="videourl_filters">
+        <item>mp4</item>
+        <item>video</item>
+    </array>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:tag="layout/premium_popup_0"
+    android:padding="5dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:backgroundTint="@android:color/transparent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@drawable/background_menu"
+        android:paddingLeft="@dimen/spacing12"
+        android:paddingTop="@dimen/spacing12"
+        android:paddingRight="@dimen/spacing12"
+        android:paddingBottom="@dimen/spacing12"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#4e4e4e"
+        android:paddingHorizontal="@dimen/spacing12"
+        android:paddingVertical="@dimen/spacing12">
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textColor="@android:color/white"
+            android:gravity="center_vertical"
+            android:id="@+id/ms"
+            android:padding="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="@string/manage_subscription"/>
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textColor="@android:color/white"
+            android:gravity="center_vertical"
+            android:id="@+id/restore"
+            android:padding="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/restore"
+            android:textAlignment="viewStart"/>
+    </LinearLayout>
+</LinearLayout>

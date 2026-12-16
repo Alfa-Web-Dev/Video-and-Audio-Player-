@@ -1,0 +1,12 @@
+package com.google.android.gms.internal.consent_sdk;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class zzll extends zzqj implements zzrr {
+    private zzll() {
+        throw null;
+    }
+
+    /* synthetic */ zzll(zzln r3) {
+        super(zzlm.zza());
+    }
+}

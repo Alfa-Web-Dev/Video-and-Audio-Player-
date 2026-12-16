@@ -1,0 +1,13 @@
+package androidx.media3.exoplayer.hls;
+
+import androidx.annotation.Nullable;
+import androidx.media3.common.util.UnstableApi;
+import java.io.IOException;
+
+/* JADX INFO: loaded from: classes2.dex */
+@UnstableApi
+public final class SampleQueueMappingException extends IOException {
+    public SampleQueueMappingException(@Nullable String r3) {
+        super("Unable to bind a sample queue to TrackGroup with MIME type " + r3 + ".");
+    }
+}

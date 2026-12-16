@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/spacing8"
+    android:paddingBottom="@dimen/spacing4"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/spacing12"
+    android:paddingEnd="@dimen/spacing12">
+    <TextView
+        android:textSize="14sp"
+        android:textColor="?attr/textcolorsecondrycustom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/result_for"
+        android:singleLine="true"
+        app:fontFamily="@font/poppins_medium"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="?attr/textcolorprimarycustom"
+        android:id="@+id/result"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        app:fontFamily="@font/poppins_medium"/>
+</LinearLayout>

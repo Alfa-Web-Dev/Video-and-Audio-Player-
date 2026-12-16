@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/alert_box"
+    android:layout_width="250dp"
+    android:layout_height="250dp"
+    android:weightSum="3">
+    <TextView
+        android:textSize="20dp"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        android:id="@+id/alert_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/error_title"
+        android:layout_weight="1"
+        app:fontFamily="@font/poppins_medium"/>
+    <TextView
+        android:textSize="15dp"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        android:id="@+id/alert_message_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/audio_file_does_not_support_editing"
+        android:layout_weight="1"
+        app:fontFamily="@font/poppins_bold"/>
+    <TextView
+        android:textSize="20dp"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        android:id="@+id/dismiss_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ok_lowercase"
+        android:layout_weight="1"
+        app:fontFamily="@font/poppins_medium"/>
+</LinearLayout>

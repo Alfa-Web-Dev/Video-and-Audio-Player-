@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rocks.themelibrary.CustomRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="?attr/status_bottom_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:id="@+id/layout_main"
+        android:paddingTop="@dimen/spacing16"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:gravity="center_horizontal"
+            android:layout_gravity="center_horizontal"
+            android:orientation="vertical"
+            android:id="@+id/ll_deleting"
+            android:layout_width="wrap_content"
+            android:layout_height="200dp">
+            <TextView
+                android:textSize="24sp"
+                android:textColor="?attr/black_and_white_color"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/deleting_title"
+                app:fontFamily="@font/poppins_medium"/>
+            <TextView
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="?attr/black_and_white_color"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing4"
+                android:text="@string/please_wait_title"
+                app:fontFamily="@font/poppins_medium"/>
+        </LinearLayout>
+        <include layout="@layout/layout_space_freed"/>
+    </FrameLayout>
+    <FrameLayout
+        android:id="@+id/del_status_ad_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_below="@+id/layout_main"
+        android:layout_marginHorizontal="8dp"/>
+</com.rocks.themelibrary.CustomRelativeLayout>

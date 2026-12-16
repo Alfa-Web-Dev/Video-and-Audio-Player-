@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:paddingBottom="5dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="4dp">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/arrow"
+        android:paddingTop="3dp"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:src="?attr/ic_icon_next"
+        android:scaleX="-1"/>
+    <TextView
+        android:textColor="?attr/filemanagertextcolor"
+        android:layout_gravity="center"
+        android:id="@+id/folder_path"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing2"/>
+</LinearLayout>

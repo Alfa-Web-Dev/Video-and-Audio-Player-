@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:translationY="-6dp">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_crown"
+        android:padding="@dimen/spacing4"
+        android:layout_width="@dimen/dimen_90_dp"
+        android:layout_height="@dimen/dimen_90_dp"
+        android:layout_marginTop="@dimen/spacing8"
+        android:layout_marginEnd="@dimen/spacing8"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <ImageView
+            android:id="@+id/crown"
+            android:visibility="visible"
+            android:layout_width="70dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_4_dp"
+            android:src="@drawable/lto_lottie_home"
+            android:elevation="@dimen/dimen_8_dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <ImageView
+        android:id="@+id/close_icon"
+        android:padding="@dimen/dimen_6_dp"
+        android:focusable="true"
+        android:clickable="true"
+        android:layout_width="@dimen/dimen_36_dp"
+        android:layout_height="@dimen/dimen_36_dp"
+        android:src="@drawable/system_uicons_cross_circle"
+        android:scaleType="centerCrop"
+        android:alpha="0.6"
+        android:translationX="@dimen/dimen_6_dp"
+        android:elevation="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="?attr/textcolorsecondrycustom"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

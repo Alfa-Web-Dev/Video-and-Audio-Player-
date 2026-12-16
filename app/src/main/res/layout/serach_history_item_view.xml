@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rocks.themelibrary.CustomRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/transparent"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="1dp"
+    android:paddingEnd="1dp">
+    <com.rocks.themelibrary.CustomRelativeLayout
+        android:background="@drawable/rectangle_border_semitranparent_stroke_corner_white"
+        android:padding="8dp"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:backgroundTint="?attr/video_background">
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="@dimen/padding_20"
+            android:layout_height="@dimen/padding_20"
+            android:src="@drawable/ic_search_trending"
+            android:layout_centerInParent="true"
+            android:layout_marginStart="@dimen/spacing6"
+            android:layout_alignParentStart="true"/>
+        <TextView
+            android:textSize="12sp"
+            android:textColor="?attr/textcolorprimarycustom"
+            android:id="@+id/name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginStart="@dimen/spacing6"
+            android:layout_marginEnd="@dimen/spacing4"
+            android:layout_toEndOf="@+id/icon"
+            app:fontFamily="@font/poppins_medium"/>
+    </com.rocks.themelibrary.CustomRelativeLayout>
+</com.rocks.themelibrary.CustomRelativeLayout>

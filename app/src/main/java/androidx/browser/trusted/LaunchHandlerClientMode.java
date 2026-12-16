@@ -1,0 +1,21 @@
+package androidx.browser.trusted;
+
+import androidx.annotation.RestrictTo;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class LaunchHandlerClientMode {
+    public static final int AUTO = 0;
+    public static final int FOCUS_EXISTING = 2;
+    public static final int NAVIGATE_EXISTING = 1;
+    public static final int NAVIGATE_NEW = 3;
+
+    @Retention(RetentionPolicy.SOURCE)
+    @RestrictTo({RestrictTo.Scope.LIBRARY})
+    public @interface ClientMode {
+    }
+
+    private LaunchHandlerClientMode() {
+    }
+}

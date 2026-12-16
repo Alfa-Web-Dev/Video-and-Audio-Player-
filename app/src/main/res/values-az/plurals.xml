@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">1 mahnı silindi.</item>
+        <item quantity="other">%d mahnı silindi.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 mahnı siyahıya əlavə edildi.</item>
+        <item quantity="other">%dmahnılar siyahıya əlavə edildi.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 mahnı növbəyə əlavə edildi.</item>
+        <item quantity="other">%d mahnı pleylistə əlavə edildi.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanal</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">%1$s gün reklamsız həzz alın</item>
+        <item quantity="other">%1$s gün reklamsız həzz alın</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Dostunuzun dəvəti sizə %1$s günlük reklamsız təcrübə qazandırdı</item>
+        <item quantity="other">Dostunuzun dəvəti sizə %1$s günlük reklamsız təcrübə qazandırdı</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">%1$s sikkə qazandınız</item>
+        <item quantity="other">%1$s sikkə qazandınız</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d element</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">%d saniyə irəli çəkin</item>
+        <item quantity="other">%d saniyə irəli çəkin</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">%d saniyə geri çəkin</item>
+        <item quantity="other">%d saniyə geri çəkin</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d video</item>
+        <item quantity="other">%1$s · %2$d video</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%2$s-dan böyük %1$d şəkil təmizlənə bilər</item>
+        <item quantity="other">%2$s-dan böyük %1$d şəkil təmizlənə bilər</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%2$s-dan böyük %1$d foto</item>
+        <item quantity="other">%2$s-dan böyük %1$d foto</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%2$s-dan böyük %1$d video təmizlənə bilər</item>
+        <item quantity="other">%2$s-dan böyük %1$d video təmizlənə bilər</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%2$s-dan böyük %1$d video</item>
+        <item quantity="other">%2$s-dan böyük %1$d video</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d media faylı</item>
+        <item quantity="other">%1$d media faylı</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d yeni bildiriş</item>
+        <item quantity="other">%d yeni bildiriş</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d mahnı</item>
+        <item quantity="other">%1$d mahnı</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d yeni foto əlavə edildi</item>
+        <item quantity="other">%1$d yeni foto əlavə edildi</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foto</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foto</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d saniyə</item>
+        <item quantity="other">%1$d saniyə</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d mahnı</item>
+        <item quantity="other">%1$d mahnı</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d element</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d pleylist</item>
+        <item quantity="other">%d pleylist</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d mahnı</item>
+        <item quantity="other">%d mahnı</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d alt qovluq</item>
+        <item quantity="other">%1$d alt qovluq</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d video əlavə edildi</item>
+        <item quantity="other">%1$d video əlavə edildi</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d klip</item>
+        <item quantity="other">%d klip</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d foto və ya video</item>
+        <item quantity="other">%d foto və ya video</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d foto</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Təxminən %d saniyə qalıb</item>
+        <item quantity="other">Təxminən %d saniyə qalıb</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d mahnı</item>
+        <item quantity="other">%d mahnı</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">%d klip oxunur</item>
+        <item quantity="other">%d klip oxunur</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">%d foto oxunur</item>
+        <item quantity="other">%d foto oxunur</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">%d saxlanılmış status təmizlənsin?</item>
+        <item quantity="other">%d saxlanılmış status təmizlənsin?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d saat</item>
+        <item quantity="other">%d saat</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d dəqiqə</item>
+        <item quantity="other">%d dəqiqə</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d element</item>
+    </plurals>
+</resources>

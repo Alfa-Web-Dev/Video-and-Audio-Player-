@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">1 laul kustutati.</item>
+        <item quantity="other">%d laulu kustutati.         </item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 laul lisatud esitusloendisse.</item>
+        <item quantity="other">%dlaulu lisatud esitusloendisse.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 laul lisati järjekorda.</item>
+        <item quantity="other">%d laulu lisati esitusloendisse.         </item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanalit</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d päev</item>
+        <item quantity="other">%1$d päeva</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">Naudi %1$s päev reklaamideta</item>
+        <item quantity="other">Naudi %1$s päeva reklaamideta</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Sõbra soovitus andis sulle %1$s päeva reklaamivaba kasutust</item>
+        <item quantity="other">Sõbra soovitus andis sulle %1$s päeva reklaamivaba kasutust</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Teenisid %1$s mündi</item>
+        <item quantity="other">Teenisid %1$s münti</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d üksus</item>
+        <item quantity="other">%d üksust</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Keri %d sekund edasi</item>
+        <item quantity="other">Keri %d sekundit edasi</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Keri %d sekund tagasi</item>
+        <item quantity="other">Keri %d sekundit tagasi</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d video</item>
+        <item quantity="other">%1$s · %2$d videot</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%1$d pilti üle %2$s saab puhastada</item>
+        <item quantity="other">%1$d pilti üle %2$s saab puhastada</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d foto suurem kui %2$s</item>
+        <item quantity="other">%1$d fotot suuremad kui %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%1$d videot üle %2$s saab puhastada</item>
+        <item quantity="other">%1$d videot üle %2$s saab puhastada</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d video suurem kui %2$s</item>
+        <item quantity="other">%1$d videot suuremad kui %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d meediafail</item>
+        <item quantity="other">%1$d meediafaili</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d uus märguanne</item>
+        <item quantity="other">%d uut märguannet</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d laul</item>
+        <item quantity="other">%1$d laulu</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d uus foto lisatud</item>
+        <item quantity="other">%1$d uut fotot lisatud</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d fotot</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d fotot</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d sekund</item>
+        <item quantity="other">%1$d sekundit</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d videot</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d laul</item>
+        <item quantity="other">%1$d laulu</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d üksus</item>
+        <item quantity="other">%d üksust</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d esitusloend</item>
+        <item quantity="other">%d esitusloendit</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d laul</item>
+        <item quantity="other">%d laulu</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videot</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d alamkaust</item>
+        <item quantity="other">%1$d alamkausta</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d videot</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d video lisatud</item>
+        <item quantity="other">%1$d videot lisatud</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d videot</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">Klippe: %d</item>
+        <item quantity="other">Klippe: %d</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">Fotosid või videoid: %d</item>
+        <item quantity="other">Fotosid või videoid: %d</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">Fotosid: %d</item>
+        <item quantity="other">Fotosid: %d</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Jäänud umbes %d s</item>
+        <item quantity="other">Jäänud umbes %d s</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">Lugusid: %d</item>
+        <item quantity="other">Lugusid: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Klippide lugemine: %d</item>
+        <item quantity="other">Klippide lugemine: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Fotode lugemine: %d</item>
+        <item quantity="other">Fotode lugemine: %d</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">Videoid: %d</item>
+        <item quantity="other">Videoid: %d</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">Videoid: %d</item>
+        <item quantity="other">Videoid: %d</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d päev</item>
+        <item quantity="other">%d päeva</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">Kas tühjendada %d salvestatud olek?</item>
+        <item quantity="other">Kas tühjendada %d salvestatud olekut?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d tund</item>
+        <item quantity="other">%d tundi</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d minut</item>
+        <item quantity="other">%d minutit</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d üksus</item>
+        <item quantity="other">%d üksust</item>
+    </plurals>
+</resources>

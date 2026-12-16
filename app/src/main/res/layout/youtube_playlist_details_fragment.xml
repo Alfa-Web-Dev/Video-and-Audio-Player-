@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/fragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.rocks.themelibrary.CustomRelativeLayout
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/size_48"
+        android:paddingStart="@dimen/spacing16"
+        android:paddingEnd="@dimen/spacing24">
+        <ImageView
+            android:id="@+id/nav_icon"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="@dimen/spacing24"
+            android:layout_height="@dimen/spacing24"
+            android:src="@drawable/ic_arrow_back_white_24dp"
+            android:layout_centerVertical="true"/>
+        <TextView
+            android:textSize="@dimen/textSize_14sp"
+            android:textColor="@color/white"
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:layout_centerVertical="true"
+            android:textAlignment="viewStart"
+            android:layout_marginStart="@dimen/spacing16"
+            android:layout_toEndOf="@+id/nav_icon"/>
+    </com.rocks.themelibrary.CustomRelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/youtube_recycler_view"
+        android:paddingBottom="65dp"
+        android:clipToPadding="false"
+        android:layoutAnimation="@anim/layout_animation_fall_down"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="2dp"/>
+    <com.rocks.themelibrary.CustomRelativeLayout
+        android:layout_gravity="center"
+        android:id="@+id/zeropage"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
+        <include layout="@layout/emptylist"/>
+    </com.rocks.themelibrary.CustomRelativeLayout>
+</LinearLayout>

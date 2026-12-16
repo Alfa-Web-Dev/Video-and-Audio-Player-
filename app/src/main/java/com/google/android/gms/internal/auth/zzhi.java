@@ -1,0 +1,24 @@
+package com.google.android.gms.internal.auth;
+
+import sun.misc.Unsafe;
+
+/* JADX INFO: loaded from: classes3.dex */
+abstract class zzhi {
+    final Unsafe zza;
+
+    zzhi(Unsafe r3) {
+        this.zza = r3;
+    }
+
+    public abstract double zza(Object r3, long r4);
+
+    public abstract float zzb(Object r3, long r4);
+
+    public abstract void zzc(Object r3, long r4, boolean r5);
+
+    public abstract void zzd(Object r3, long r4, double r5);
+
+    public abstract void zze(Object r3, long r4, float r5);
+
+    public abstract boolean zzf(Object r3, long r4);
+}

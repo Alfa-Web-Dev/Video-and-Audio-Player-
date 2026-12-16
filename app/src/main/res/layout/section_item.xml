@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rocks.themelibrary.CustomRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingTop="@dimen/spacing8"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/spacing8"
+    android:minHeight="30dp"
+    android:animateLayoutChanges="true">
+    <com.rocks.photosgallery.ui.CheckView
+        android:id="@+id/check_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"/>
+    <TextView
+        android:textSize="16sp"
+        android:typeface="sans"
+        android:textStyle="bold"
+        android:textColor="?attr/textcolorprimarycustom"
+        android:id="@+id/sectionTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="100dp"
+        android:layout_toEndOf="@+id/check_view"/>
+</com.rocks.themelibrary.CustomRelativeLayout>

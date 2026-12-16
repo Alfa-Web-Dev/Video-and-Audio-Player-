@@ -1,0 +1,15 @@
+package com.google.android.gms.common.api;
+
+import androidx.annotation.NonNull;
+import com.google.android.gms.common.api.Result;
+
+/* JADX INFO: loaded from: classes3.dex */
+public abstract class TransformedResult<R extends Result> {
+    public TransformedResult() {
+    }
+
+    public abstract void andFinally(@NonNull ResultCallbacks<? super R> r3);
+
+    @NonNull
+    public abstract <S extends Result> TransformedResult<S> then(@NonNull ResultTransform<? super R, ? extends S> r3);
+}

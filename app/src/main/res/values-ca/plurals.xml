@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">S&apos;ha suprimit 1 cançó.</item>
+        <item quantity="other">S&apos;han suprimit %d cançons.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 cançó afegida a la llista de reproducció.</item>
+        <item quantity="other">%dcançons afegides a la llista de reproducció.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 cançó afegida a la cua.</item>
+        <item quantity="other">%d cançons afegides a la cua.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d canal</item>
+        <item quantity="other">%1$d canals</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dies</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">Gaudeix d&apos;%1$s dia sense anuncis</item>
+        <item quantity="other">Gaudeix de %1$s dies sense anuncis</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">La invitació del teu amic t&apos;ha premiat amb %1$s dia sense anuncis</item>
+        <item quantity="other">La invitació del teu amic t&apos;ha premiat amb %1$s dies sense anuncis</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Has guanyat %1$s moneda</item>
+        <item quantity="other">Has guanyat %1$s monedes</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elements</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Avança ràpidament %d segon</item>
+        <item quantity="other">Avança ràpidament %d segons</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Rebobina %d segon</item>
+        <item quantity="other">Rebobina %d segons</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d vídeo</item>
+        <item quantity="other">%1$s · %2$d vídeos</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">Es pot netejar %1$d imatge de més de %2$s</item>
+        <item quantity="other">Es poden netejar %1$d imatges de més de %2$s</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d foto de més de %2$s</item>
+        <item quantity="other">%1$d fotos de més de %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">Es pot netejar %1$d vídeo de més de %2$s</item>
+        <item quantity="other">Es poden netejar %1$d vídeos de més de %2$s</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d vídeo de més de %2$s</item>
+        <item quantity="other">%1$d vídeos de més de %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d fitxer multimèdia</item>
+        <item quantity="other">%1$d fitxers multimèdia</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d notificació nova</item>
+        <item quantity="other">%d notificacions noves</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d cançó</item>
+        <item quantity="other">%1$d cançons</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d foto nova afegida</item>
+        <item quantity="other">%1$d fotos noves afegides</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d fotos</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d fotos</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d segon</item>
+        <item quantity="other">%1$d segons</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d vídeo</item>
+        <item quantity="other">%1$d vídeos</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d cançó</item>
+        <item quantity="other">%1$d cançons</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elements</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d llista de reproducció</item>
+        <item quantity="other">%d llistes de reproducció</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d cançó</item>
+        <item quantity="other">%d cançons</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d vídeo</item>
+        <item quantity="other">%d vídeos</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d subcarpeta</item>
+        <item quantity="other">%1$d subcarpetes</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d vídeo</item>
+        <item quantity="other">%1$d vídeos</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d vídeo afegit</item>
+        <item quantity="other">%1$d vídeos afegits</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d vídeo</item>
+        <item quantity="other">%1$d vídeos</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d clip</item>
+        <item quantity="other">%d clips</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d foto o vídeo</item>
+        <item quantity="other">%d fotos o vídeos</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Queda %d segon aprox.</item>
+        <item quantity="other">Queden %d segons aprox.</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d cançó</item>
+        <item quantity="other">%d cançons</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">S&apos;està llegint %d clip</item>
+        <item quantity="other">S&apos;estan llegint %d clips</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">S&apos;està llegint %d foto</item>
+        <item quantity="other">S&apos;estan llegint %d fotos</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d vídeo</item>
+        <item quantity="other">%d vídeos</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d vídeo</item>
+        <item quantity="other">%d vídeos</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dies</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">Vols esborrar %d estat desat?</item>
+        <item quantity="other">Vols esborrar %d estats desats?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d hora</item>
+        <item quantity="other">%d hores</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d minut</item>
+        <item quantity="other">%d minuts</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elements</item>
+    </plurals>
+</resources>

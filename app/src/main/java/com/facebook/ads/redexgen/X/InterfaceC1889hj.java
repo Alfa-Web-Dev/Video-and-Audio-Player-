@@ -1,0 +1,10 @@
+package com.facebook.ads.redexgen.X;
+
+import kotlin.Metadata;
+
+/* JADX INFO: renamed from: com.facebook.ads.redexgen.X.hj, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: assets/audience_network/classes.dex */
+@Metadata
+public interface InterfaceC1889hj {
+    void AGb(int r3);
+}

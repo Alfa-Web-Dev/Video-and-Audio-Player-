@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">%d pjesma je izbrisana.</item>
+        <item quantity="few">%d pjesme su izbrisane.</item>
+        <item quantity="many">%d pjesama je izbrisano.</item>
+        <item quantity="other">%d pjesama je izbrisano.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">%d pjesma dodana na playlistu.</item>
+        <item quantity="few">%d pjesme dodane na playlistu.</item>
+        <item quantity="many">%d pjesama dodano na playlistu.</item>
+        <item quantity="other">%d pjesama dodano na playlistu.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">%d pjesma dodana u red.</item>
+        <item quantity="few">%d pjesme dodane na playlistu.</item>
+        <item quantity="many">%d pjesama dodano na playlistu.</item>
+        <item quantity="other">%d pjesama dodano na playlistu.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="few">%1$d kanala</item>
+        <item quantity="many">%1$d kanala</item>
+        <item quantity="other">%1$d kanala</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d dan</item>
+        <item quantity="few">%1$d dana</item>
+        <item quantity="many">%1$d dana</item>
+        <item quantity="other">%1$d dana</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">Uživajte %1$s dan bez oglasa</item>
+        <item quantity="few">Uživajte %1$s dana bez oglasa</item>
+        <item quantity="many">Uživajte %1$s dana bez oglasa</item>
+        <item quantity="other">Uživajte %1$s dana bez oglasa</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Preporuka vašeg prijatelja nagradila vas je s %1$s danom bez oglasa</item>
+        <item quantity="few">Preporuka vašeg prijatelja nagradila vas je s %1$s dana bez oglasa</item>
+        <item quantity="many">Preporuka vašeg prijatelja nagradila vas je s %1$s dana bez oglasa</item>
+        <item quantity="other">Preporuka vašeg prijatelja nagradila vas je s %1$s dana bez oglasa</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Zaradili ste %1$s novčić</item>
+        <item quantity="few">Zaradili ste %1$s novčića</item>
+        <item quantity="many">Zaradili ste %1$s novčića</item>
+        <item quantity="other">Zaradili ste %1$s novčića</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d stavka</item>
+        <item quantity="few">%d stavke</item>
+        <item quantity="many">%d stavki</item>
+        <item quantity="other">%d stavki</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Premotavanje unaprijed za %d sekundu</item>
+        <item quantity="few">Premotavanje unaprijed za %d sekunde</item>
+        <item quantity="other">Premotavanje unaprijed za %d sekundi</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Premotavanje unatrag za %d sekundu</item>
+        <item quantity="few">Premotavanje unatrag za %d sekunde</item>
+        <item quantity="other">Premotavanje unatrag za %d sekundi</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d videozapis</item>
+        <item quantity="few">%1$s · %2$d videozapisa</item>
+        <item quantity="many">%1$s · %2$d videozapisa</item>
+        <item quantity="other">%1$s · %2$d videozapisa</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%1$d slika veća od %2$s može se očistiti</item>
+        <item quantity="few">%1$d slike veće od %2$s mogu se očistiti</item>
+        <item quantity="many">%1$d slika većih od %2$s može se očistiti</item>
+        <item quantity="other">%1$d slika većih od %2$s može se očistiti</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d fotografija veća od %2$s</item>
+        <item quantity="few">%1$d fotografije veće od %2$s</item>
+        <item quantity="many">%1$d fotografija većih od %2$s</item>
+        <item quantity="other">%1$d fotografija većih od %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%1$d videozapis veći od %2$s može se očistiti</item>
+        <item quantity="few">%1$d videozapisa veća od %2$s mogu se očistiti</item>
+        <item quantity="many">%1$d videozapisa većih od %2$s može se očistiti</item>
+        <item quantity="other">%1$d videozapisa većih od %2$s može se očistiti</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d videozapis veći od %2$s</item>
+        <item quantity="few">%1$d videozapisa veća od %2$s</item>
+        <item quantity="many">%1$d videozapisa većih od %2$s</item>
+        <item quantity="other">%1$d videozapisa većih od %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d medijska datoteka</item>
+        <item quantity="few">%1$d medijske datoteke</item>
+        <item quantity="many">%1$d medijskih datoteka</item>
+        <item quantity="other">%1$d medijskih datoteka</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nova obavijest</item>
+        <item quantity="few">%d nove obavijesti</item>
+        <item quantity="other">%d novih obavijesti</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d pjesma</item>
+        <item quantity="few">%1$d pjesme</item>
+        <item quantity="many">%1$d pjesama</item>
+        <item quantity="other">%1$d pjesama</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">Dodana %1$d nova fotografija</item>
+        <item quantity="few">Dodane %1$d nove fotografije</item>
+        <item quantity="many">Dodano %1$d novih fotografija</item>
+        <item quantity="other">Dodano %1$d novih fotografija</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d fotografija</item>
+        <item quantity="few">%1$d fotografije</item>
+        <item quantity="many">%1$d fotografija</item>
+        <item quantity="other">%1$d fotografija</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d fotografija</item>
+        <item quantity="few">%1$d fotografije</item>
+        <item quantity="many">%1$d fotografija</item>
+        <item quantity="other">%1$d fotografija</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d sekunda</item>
+        <item quantity="few">%1$d sekunde</item>
+        <item quantity="many">%1$d sekundi</item>
+        <item quantity="other">%1$d sekundi</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d videozapis</item>
+        <item quantity="few">%1$d videozapisa</item>
+        <item quantity="many">%1$d videozapisa</item>
+        <item quantity="other">%1$d videozapisa</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d pjesma</item>
+        <item quantity="few">%1$d pjesme</item>
+        <item quantity="many">%1$d pjesama</item>
+        <item quantity="other">%1$d pjesama</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d stavka</item>
+        <item quantity="few">%d stavke</item>
+        <item quantity="many">%d stavki</item>
+        <item quantity="other">%d stavki</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d playlista</item>
+        <item quantity="few">%d playliste</item>
+        <item quantity="many">%d playlista</item>
+        <item quantity="other">%d playlista</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d pjesma</item>
+        <item quantity="few">%d pjesme</item>
+        <item quantity="many">%d pjesama</item>
+        <item quantity="other">%d pjesama</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d videozapis</item>
+        <item quantity="few">%d videozapisa</item>
+        <item quantity="many">%d videozapisa</item>
+        <item quantity="other">%d videozapisa</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d podmapa</item>
+        <item quantity="few">%1$d podmape</item>
+        <item quantity="many">%1$d podmapa</item>
+        <item quantity="other">%1$d podmapa</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d videozapis</item>
+        <item quantity="few">%1$d videozapisa</item>
+        <item quantity="many">%1$d videozapisa</item>
+        <item quantity="other">%1$d videozapisa</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">Dodan %1$d videozapis</item>
+        <item quantity="few">Dodana %1$d videozapisa</item>
+        <item quantity="many">Dodano %1$d videozapisa</item>
+        <item quantity="other">Dodano %1$d videozapisa</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d videozapis</item>
+        <item quantity="few">%1$d videozapisa</item>
+        <item quantity="many">%1$d videozapisa</item>
+        <item quantity="other">%1$d videozapisa</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">Isječci: %d</item>
+        <item quantity="other">Isječci: %d</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">Fotografije ili videozapisi: %d</item>
+        <item quantity="other">Fotografije ili videozapisi: %d</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">Fotografije: %d</item>
+        <item quantity="other">Fotografije: %d</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Preostalo oko %d s</item>
+        <item quantity="other">Preostalo oko %d s</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">Pjesme: %d</item>
+        <item quantity="other">Pjesme: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Čitanje isječaka: %d</item>
+        <item quantity="other">Čitanje isječaka: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Čitanje fotografija: %d</item>
+        <item quantity="other">Čitanje fotografija: %d</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">Videozapisi: %d</item>
+        <item quantity="other">Videozapisi: %d</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">Videozapisi: %d</item>
+        <item quantity="other">Videozapisi: %d</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d dan</item>
+        <item quantity="few">%d dana</item>
+        <item quantity="many">%d dana</item>
+        <item quantity="other">%d dana</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">Očistiti %d spremljeni status?</item>
+        <item quantity="few">Očistiti %d spremljena statusa?</item>
+        <item quantity="many">Očistiti %d spremljenih statusa?</item>
+        <item quantity="other">Očistiti %d spremljenih statusa?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d sat</item>
+        <item quantity="few">%d sata</item>
+        <item quantity="many">%d sati</item>
+        <item quantity="other">%d sati</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d minuta</item>
+        <item quantity="few">%d minute</item>
+        <item quantity="many">%d minuta</item>
+        <item quantity="other">%d minuta</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d stavka</item>
+        <item quantity="few">%d stavke</item>
+        <item quantity="many">%d stavki</item>
+        <item quantity="other">%d stavki</item>
+    </plurals>
+</resources>

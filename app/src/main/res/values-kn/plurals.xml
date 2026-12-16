@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">1 ಹಾಡನ್ನು ಅಳಿಸಲಾಗಿದೆ.</item>
+        <item quantity="other">%d ಹಾಡುಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 ಹಾಡನ್ನು ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.</item>
+        <item quantity="other">%d ಹಾಡುಗಳನ್ನು ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 ಹಾಡನ್ನು ಕ್ಯೂಗೆ ಸೇರಿಸಲಾಗಿದೆ.</item>
+        <item quantity="other">%d ಹಾಡುಗಳನ್ನು ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d ಚಾನಲ್</item>
+        <item quantity="other">%1$d ಚಾನಲ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d ದಿನ</item>
+        <item quantity="other">%1$d ದಿನಗಳು</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">%1$s ದಿನ ಜಾಹೀರಾತು-ರಹಿತ ಆನಂದಿಸಿ</item>
+        <item quantity="other">%1$s ದಿನಗಳು ಜಾಹೀರಾತು-ರಹಿತ ಆನಂದಿಸಿ</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">ನಿಮ್ಮ ಸ್ನೇಹಿತರ ರೆಫರಲ್‌ನಿಂದ ನಿಮಗೆ %1$s-ದಿನದ ಜಾಹೀರಾತು-ರಹಿತ ಅನುಭವ ಬಹುಮಾನವಾಗಿ ಸಿಕ್ಕಿದೆ</item>
+        <item quantity="other">ನಿಮ್ಮ ಸ್ನೇಹಿತರ ರೆಫರಲ್‌ನಿಂದ ನಿಮಗೆ %1$s-ದಿನಗಳ ಜಾಹೀರಾತು-ರಹಿತ ಅನುಭವ ಬಹುಮಾನವಾಗಿ ಸಿಕ್ಕಿದೆ</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">ನೀವು %1$s ನಾಣ್ಯ ಗಳಿಸಿದ್ದೀರಿ</item>
+        <item quantity="other">ನೀವು %1$s ನಾಣ್ಯಗಳನ್ನು ಗಳಿಸಿದ್ದೀರಿ</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d ಐಟಂ</item>
+        <item quantity="other">%d ಐಟಂಗಳು</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">%d ಸೆಕೆಂಡ್‌ಗಳಷ್ಟು ಫಾಸ್ಟ್ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ</item>
+        <item quantity="other">%d ಸೆಕೆಂಡ್‌ಗಳಷ್ಟು ಫಾಸ್ಟ್ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">%d ಸೆಕೆಂಡ್‌ಗಳಷ್ಟು ರಿವೈಂಡ್ ಮಾಡಿ</item>
+        <item quantity="other">%d ಸೆಕೆಂಡ್‌ಗಳಷ್ಟು ರಿವೈಂಡ್ ಮಾಡಿ</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d ವಿಡಿಯೋ</item>
+        <item quantity="other">%1$s · %2$d ವಿಡಿಯೋಗಳು</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ಚಿತ್ರವನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಬಹುದು</item>
+        <item quantity="other">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ಚಿತ್ರಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಬಹುದು</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ಫೋಟೋ</item>
+        <item quantity="other">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ಫೋಟೋಗಳು</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ವಿಡಿಯೋವನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಬಹುದು</item>
+        <item quantity="other">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ವಿಡಿಯೋಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಬಹುದು</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ವಿಡಿಯೋ</item>
+        <item quantity="other">%2$s ಗಿಂತ ದೊಡ್ಡದಾದ %1$d ವಿಡಿಯೋಗಳು</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d ಮೀಡಿಯಾ ಫೈಲ್</item>
+        <item quantity="other">%1$d ಮೀಡಿಯಾ ಫೈಲ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d ಹೊಸ ನೋಟಿಫಿಕೇಶನ್‍ಗಳು</item>
+        <item quantity="other">%d ಹೊಸ ನೋಟಿಫಿಕೇಶನ್‍ಗಳು</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d ಸಂಗೀತ</item>
+        <item quantity="other">%1$d ಸಂಗೀತ</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d ಹೊಸ ಫೋಟೋ ಸೇರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಹೊಸ ಫೋಟೋಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d ಫೋಟೋ</item>
+        <item quantity="other">%1$d ಫೋಟೋಗಳು</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d ಫೋಟೋ</item>
+        <item quantity="other">%1$d ಫೋಟೋಗಳು</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d ಸೆಕೆಂಡ್</item>
+        <item quantity="other">%1$d ಸೆಕೆಂಡುಗಳು</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d ವಿಡಿಯೋ</item>
+        <item quantity="other">%1$d ವಿಡಿಯೋಗಳು</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d ಹಾಡು</item>
+        <item quantity="other">%1$d ಹಾಡುಗಳು</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d ಐಟಂ</item>
+        <item quantity="other">%d ಐಟಂಗಳು</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d ಪ್ಲೇಲಿಸ್ಟ್</item>
+        <item quantity="other">%d ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d ಹಾಡು</item>
+        <item quantity="other">%d ಹಾಡುಗಳು</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d ವೀಡಿಯೊ</item>
+        <item quantity="other">%d ವೀಡಿಯೊಗಳು</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d ಉಪಫೋಲ್ಡರ್</item>
+        <item quantity="other">%1$d ಉಪಫೋಲ್ಡರ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d ವಿಡಿಯೋ</item>
+        <item quantity="other">%1$d ವಿಡಿಯೋಗಳು</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d ವಿಡಿಯೋ ಸೇರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ವಿಡಿಯೋಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d ವಿಡಿಯೋ</item>
+        <item quantity="other">%1$d ವಿಡಿಯೋಗಳು</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d ಕ್ಲಿಪ್</item>
+        <item quantity="other">%d ಕ್ಲಿಪ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d ಫೋಟೋ ಅಥವಾ ವೀಡಿಯೊ</item>
+        <item quantity="other">%d ಫೋಟೋ ಅಥವಾ ವೀಡಿಯೊಗಳು</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d ಫೋಟೋ</item>
+        <item quantity="other">%d ಫೋಟೋಗಳು</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">ಸುಮಾರು %d ಸೆಕೆಂಡ್ ಉಳಿದಿದೆ</item>
+        <item quantity="other">ಸುಮಾರು %d ಸೆಕೆಂಡ್‌ಗಳು ಉಳಿದಿವೆ</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d ಹಾಡು</item>
+        <item quantity="other">%d ಹಾಡುಗಳು</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">%d ಕ್ಲಿಪ್ ಓದಲಾಗುತ್ತಿದೆ</item>
+        <item quantity="other">%d ಕ್ಲಿಪ್‌ಗಳನ್ನು ಓದಲಾಗುತ್ತಿದೆ</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">%d ಫೋಟೋ ಓದಲಾಗುತ್ತಿದೆ</item>
+        <item quantity="other">%d ಫೋಟೋಗಳನ್ನು ಓದಲಾಗುತ್ತಿದೆ</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d ವೀಡಿಯೊ</item>
+        <item quantity="other">%d ವೀಡಿಯೊಗಳು</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d ವೀಡಿಯೊ</item>
+        <item quantity="other">%d ವೀಡಿಯೊಗಳು</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d ದಿನ</item>
+        <item quantity="other">%d ದಿನಗಳು</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">%d ಉಳಿಸಿದ ಸ್ಟೇಟಸ್ ತೆರವುಗೊಳಿಸಬೇಕೇ?</item>
+        <item quantity="other">%d ಉಳಿಸಿದ ಸ್ಟೇಟಸ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೇ?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d ಗಂಟೆ</item>
+        <item quantity="other">%d ಗಂಟೆಗಳು</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d ನಿಮಿಷ</item>
+        <item quantity="other">%d ನಿಮಿಷಗಳು</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d ಐಟಂ</item>
+        <item quantity="other">%d ಐಟಂಗಳು</item>
+    </plurals>
+</resources>

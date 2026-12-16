@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="zero">%d dziesmas tika izdzēstas.</item>
+        <item quantity="one">%d dziesma tika izdzēsta.</item>
+        <item quantity="other">%d dziesmas tika izdzēstas.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="zero">%d dziesmas pievienotas atskaņošanas sarakstam.</item>
+        <item quantity="one">%d dziesma pievienota atskaņošanas sarakstam.</item>
+        <item quantity="other">%d dziesmas pievienotas atskaņošanas sarakstam.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="zero">%d dziesmas pievienotas atskaņošanas sarakstam.</item>
+        <item quantity="one">%d dziesma pievienota rindai.</item>
+        <item quantity="other">%d dziesmas pievienotas atskaņošanas sarakstam.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="zero">%1$d kanāli</item>
+        <item quantity="one">%1$d kanāls</item>
+        <item quantity="other">%1$d kanāli</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="zero">%1$d dienas</item>
+        <item quantity="one">%1$d diena</item>
+        <item quantity="other">%1$d dienas</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="zero">Baudiet %1$s dienas bez reklāmām</item>
+        <item quantity="one">Baudiet %1$s dienu bez reklāmām</item>
+        <item quantity="other">Baudiet %1$s dienas bez reklāmām</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="zero">Jūsu drauga ieteikums jums piešķīra %1$s dienas bez reklāmām</item>
+        <item quantity="one">Jūsu drauga ieteikums jums piešķīra %1$s dienu bez reklāmām</item>
+        <item quantity="other">Jūsu drauga ieteikums jums piešķīra %1$s dienas bez reklāmām</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="zero">Jūs nopelnījāt %1$s monētas</item>
+        <item quantity="one">Jūs nopelnījāt %1$s monētu</item>
+        <item quantity="other">Jūs nopelnījāt %1$s monētas</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="zero">%d vienumi</item>
+        <item quantity="one">%d vienums</item>
+        <item quantity="other">%d vienumi</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="zero">Pārtīt uz priekšu par %d sekundēm</item>
+        <item quantity="one">Pārtīt uz priekšu par %d sekundi</item>
+        <item quantity="other">Pārtīt uz priekšu par %d sekundēm</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="zero">Attīt atpakaļ par %d sekundēm</item>
+        <item quantity="one">Attīt atpakaļ par %d sekundi</item>
+        <item quantity="other">Attīt atpakaļ par %d sekundēm</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="zero">%1$s · %2$d video</item>
+        <item quantity="one">%1$s · %2$d video</item>
+        <item quantity="other">%1$s · %2$d video</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="zero">Var notīrīt %1$d attēlus, kas lielāki par %2$s</item>
+        <item quantity="one">Var notīrīt %1$d attēlu, kas lielāks par %2$s</item>
+        <item quantity="other">Var notīrīt %1$d attēlus, kas lielāki par %2$s</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="zero">%1$d fotoattēli, lielāki par %2$s</item>
+        <item quantity="one">%1$d fotoattēls, lielāks par %2$s</item>
+        <item quantity="other">%1$d fotoattēli, lielāki par %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="zero">Var notīrīt %1$d video, kas lielāki par %2$s</item>
+        <item quantity="one">Var notīrīt %1$d video, kas lielāks par %2$s</item>
+        <item quantity="other">Var notīrīt %1$d video, kas lielāki par %2$s</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="zero">%1$d video, lielāki par %2$s</item>
+        <item quantity="one">%1$d video, lielāks par %2$s</item>
+        <item quantity="other">%1$d video, lielāki par %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="zero">%1$d multivides faili</item>
+        <item quantity="one">%1$d multivides fails</item>
+        <item quantity="other">%1$d multivides faili</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="zero">%d jaunu paziņojumu</item>
+        <item quantity="one">%d jauns paziņojums</item>
+        <item quantity="other">%d jauni paziņojumi</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="zero">%1$d dziesmas</item>
+        <item quantity="one">%1$d dziesma</item>
+        <item quantity="other">%1$d dziesmas</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="zero">Pievienoti %1$d jauni fotoattēli</item>
+        <item quantity="one">Pievienots %1$d jauns fotoattēls</item>
+        <item quantity="other">Pievienoti %1$d jauni fotoattēli</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="zero">%1$d fotoattēli</item>
+        <item quantity="one">%1$d fotoattēls</item>
+        <item quantity="other">%1$d fotoattēli</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="zero">%1$d fotoattēli</item>
+        <item quantity="one">%1$d fotoattēls</item>
+        <item quantity="other">%1$d fotoattēli</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="zero">%1$d sekundes</item>
+        <item quantity="one">%1$d sekunde</item>
+        <item quantity="other">%1$d sekundes</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="zero">%1$d video</item>
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="zero">%1$d dziesmas</item>
+        <item quantity="one">%1$d dziesma</item>
+        <item quantity="other">%1$d dziesmas</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="zero">%d vienumu</item>
+        <item quantity="one">%d vienums</item>
+        <item quantity="other">%d vienumi</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="zero">%d atskaņošanas saraksti</item>
+        <item quantity="one">%d atskaņošanas saraksts</item>
+        <item quantity="other">%d atskaņošanas saraksti</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="zero">%d dziesmu</item>
+        <item quantity="one">%d dziesma</item>
+        <item quantity="other">%d dziesmas</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="zero">%d video</item>
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="zero">%1$d apakšmapes</item>
+        <item quantity="one">%1$d apakšmape</item>
+        <item quantity="other">%1$d apakšmapes</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="zero">%1$d video</item>
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="zero">Pievienoti %1$d video</item>
+        <item quantity="one">Pievienots %1$d video</item>
+        <item quantity="other">Pievienoti %1$d video</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="zero">%1$d video</item>
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">Klipi: %d</item>
+        <item quantity="other">Klipi: %d</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">Fotoattēli vai videoklipi: %d</item>
+        <item quantity="other">Fotoattēli vai videoklipi: %d</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">Fotoattēli: %d</item>
+        <item quantity="other">Fotoattēli: %d</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Atlikušas apm. %d s</item>
+        <item quantity="other">Atlikušas apm. %d s</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">Dziesmas: %d</item>
+        <item quantity="other">Dziesmas: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Nolasa klipus: %d</item>
+        <item quantity="other">Nolasa klipus: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Nolasa fotoattēlus: %d</item>
+        <item quantity="other">Nolasa fotoattēlus: %d</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">Videoklipi: %d</item>
+        <item quantity="other">Videoklipi: %d</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">Videoklipi: %d</item>
+        <item quantity="other">Videoklipi: %d</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="zero">%d dienas</item>
+        <item quantity="one">%d diena</item>
+        <item quantity="other">%d dienas</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="zero">Notīrīt %d saglabātos statusus?</item>
+        <item quantity="one">Notīrīt %d saglabāto statusu?</item>
+        <item quantity="other">Notīrīt %d saglabātos statusus?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="zero">%d stundas</item>
+        <item quantity="one">%d stunda</item>
+        <item quantity="other">%d stundas</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="zero">%d minūtes</item>
+        <item quantity="one">%d minūte</item>
+        <item quantity="other">%d minūtes</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="zero">%d vienumi</item>
+        <item quantity="one">%d vienums</item>
+        <item quantity="other">%d vienumi</item>
+    </plurals>
+</resources>

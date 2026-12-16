@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/refresh_white_icon"
+        android:id="@+id/action_refresh"
+        android:orderInCategory="100"
+        android:title="@string/refresh"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/ic_select_all_vector_black"
+        android:id="@+id/action_selectall"
+        android:orderInCategory="100"
+        android:title="@string/select_all"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/ic_profile_delete"
+        android:id="@+id/empty_trash"
+        android:orderInCategory="100"
+        android:title=""
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/ic_trash_setting"
+        android:id="@+id/select_time"
+        android:orderInCategory="100"
+        android:title=""
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+</menu>

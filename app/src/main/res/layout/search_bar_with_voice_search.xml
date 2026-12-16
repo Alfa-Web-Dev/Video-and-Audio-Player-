@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:id="@+id/toolbar"
+    android:background="?attr/colorPrimary"
+    android:paddingTop="16dp"
+    android:paddingBottom="6dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/spacing16"
+    android:paddingEnd="@dimen/spacing16"
+    app:layout_constraintTop_toTopOf="parent">
+    <ImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/backpress_button"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_weight="0"
+        style="@style/CommonToolbarBackIconStyle"/>
+    <EditText
+        android:textSize="@dimen/spacing14"
+        android:textColorHint="?attr/hint_text_color"
+        android:gravity="center_vertical"
+        android:id="@+id/search_edit_text"
+        android:background="@drawable/rectangle_border_semitranparent_stroke_corner_white_18dp"
+        android:paddingLeft="@dimen/spacing8"
+        android:paddingRight="@dimen/spacing8"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_44_dp"
+        android:hint="@string/search_video"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/spacing16"
+        android:layout_marginStart="8dp"
+        android:backgroundTint="?attr/video_background"
+        android:paddingHorizontal="@dimen/spacing8"
+        app:searchIcon="?attr/action_search_image"/>
+    <ImageView
+        android:id="@+id/img_voice_search"
+        android:background="?attr/selectableItemBackground"
+        android:layout_width="@dimen/dimen_32_dp"
+        android:layout_height="@dimen/dimen_32_dp"
+        android:src="@drawable/voice_search_ic"
+        android:layout_weight="0"
+        android:layout_marginStart="8dp"
+        app:tint="?attr/menu_item_tint_color"/>
+</LinearLayout>

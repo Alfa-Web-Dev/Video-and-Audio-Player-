@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textSize="11dp"
+    android:textColor="#71717a"
+    android:id="@+id/tv_header"
+    android:paddingTop="18dp"
+    android:paddingBottom="2dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textAllCaps="true"
+    android:fontFamily="@font/poppins_medium"
+    android:paddingStart="4dp"
+    android:letterSpacing="0.06"/>

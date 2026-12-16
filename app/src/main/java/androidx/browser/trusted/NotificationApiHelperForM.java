@@ -1,0 +1,18 @@
+package androidx.browser.trusted;
+
+import android.app.NotificationManager;
+import android.os.Parcelable;
+import androidx.annotation.RequiresApi;
+import androidx.annotation.RestrictTo;
+
+/* JADX INFO: loaded from: classes.dex */
+@RequiresApi(23)
+@RestrictTo({RestrictTo.Scope.LIBRARY})
+public class NotificationApiHelperForM {
+    private NotificationApiHelperForM() {
+    }
+
+    static Parcelable[] getActiveNotifications(NotificationManager r3) {
+        return r3.getActiveNotifications();
+    }
+}

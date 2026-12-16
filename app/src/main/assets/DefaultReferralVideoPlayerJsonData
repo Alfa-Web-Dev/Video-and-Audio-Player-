@@ -1,0 +1,29 @@
+     {
+              "data": [
+                {
+                  "friendDisplayCount": 1,
+                  "daysValidity": 1,
+                  "giftUnlockCount": 1
+                },
+                {
+                  "friendDisplayCount": 2,
+                  "daysValidity": 4,
+                  "giftUnlockCount": 2
+                },
+                {
+                  "friendDisplayCount": 3,
+                  "daysValidity": 5,
+                  "giftUnlockCount": 3
+                },
+                {
+                  "friendDisplayCount": 4,
+                  "daysValidity": 6,
+                  "giftUnlockCount": 4
+                },
+                {
+                  "friendDisplayCount": 5,
+                  "daysValidity": 7,
+                  "giftUnlockCount": 5
+                }
+              ]
+            }

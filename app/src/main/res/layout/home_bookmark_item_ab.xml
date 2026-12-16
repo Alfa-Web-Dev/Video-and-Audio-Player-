@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_bookmark_item_ab"
+    android:layout_width="wrap_content"
+    android:layout_height="40dp"
+    android:paddingStart="10dp"
+    android:paddingEnd="14dp"
+    android:layout_marginEnd="10dp">
+    <com.rocks.themelibrary.ui.RoundCornerImageView
+        android:id="@+id/icon"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        app:corner_radius="11dp"/>
+    <TextView
+        android:textSize="12sp"
+        android:textColor="?attr/textcolorprimarycustom"
+        android:gravity="center_vertical"
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:includeFontPadding="false"
+        android:layout_marginStart="8dp"
+        app:fontFamily="@font/poppins_medium"/>
+</LinearLayout>

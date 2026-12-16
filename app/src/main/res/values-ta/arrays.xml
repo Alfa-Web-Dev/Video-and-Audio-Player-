@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="country_names">
+        <item>ஆங்கிலம்(யுஎஸ்)</item>
+        <item>இந்தோனேசியா</item>
+        <item>எஸ்பானோலா</item>
+        <item>ไทย</item>
+        <item>பிரான்சிஸ்</item>
+        <item>போர்த்துகீசியம்</item>
+        <item>عربى</item>
+        <item>ஹிந்தி</item>
+        <item>ருஸ்ஸ்கி</item>
+        <item>மெலாயு</item>
+        <item>ரோமானிய</item>
+        <item>இத்தாலியன்</item>
+        <item>中国 (简体)</item>
+        <item>中國 (繁體)</item>
+        <item>Deutsche</item>
+        <item>ஆஃப்ரிகான்ஸ்</item>
+        <item>பாலா</item>
+        <item>சைஸ்</item>
+        <item>மராத்தி</item>
+        <item>கிஸ்வாஹிலி</item>
+        <item>ஐசிசுலு</item>
+        <item>அர்து</item>
+        <item>ஹீப்ரு</item>
+        <item>한국어</item>
+        <item>čeština</item>
+        <item>போல்ஸ்கி</item>
+        <item>Ελληνικά</item>
+        <item>மக்யார்</item>
+        <item>நெதர்லாந்து</item>
+        <item>Türkçe</item>
+        <item>உக்ராஷ்ன்ஸ்கா</item>
+        <item>ஸ்வென்ஸ்கா</item>
+        <item>Tiếng Việt</item>
+        <item>பிலிப்பைன்ஸ்</item>
+        <item>தமிழ்</item>
+        <item>தெலுங்கு</item>
+        <item>ராஜாபி</item>
+        <item>மலையாளம்</item>
+        <item>கன்னட</item>
+        <item>குஜராத்தி</item>
+        <item>Azərbaycanca</item>
+        <item>கேட்டலா</item>
+        <item>டான்ஸ்க்</item>
+        <item>ஈஸ்டி</item>
+        <item>யூஸ்காரா</item>
+        <item>ஹர்வட்ஸ்கி</item>
+        <item>லாட்விசு</item>
+        <item>நார்ஸ்க்</item>
+        <item>OShqip</item>
+        <item>ஸ்லோவென்சினா</item>
+        <item>Slovenščina</item>
+        <item>சுவோமி</item>
+        <item>தகலாக்</item>
+        <item>பெலருஸ்கயா</item>
+        <item>Български</item>
+        <item>Српски</item>
+        <item>டாடர் டெலே</item>
+        <item>பாரசி</item>
+        <item>குர்தி</item>
+        <item>நேபாளி</item>
+        <item>மைதிலி</item>
+        <item>ஒடா</item>
+        <item>ພາສາລາວ</item>
+        <item>မြန်မာဘာသာ</item>
+    </array>
+    <array name="decoder">
+        <item>S/W டிகோடர்</item>
+        <item>H/W டிகோடர்</item>
+    </array>
+    <array name="default_decoder_list">
+        <item>தானியங்கு</item>
+        <item>ஹார்டுவேர் (HW)</item>
+        <item>சாப்ட்வேர் (SW)</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>இயல்பு</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="gesture_sensitivity_list">
+        <item>குறைவு</item>
+        <item>நடுத்தரம்</item>
+        <item>அதிகம்</item>
+    </array>
+    <array name="ijk_dual_audio_language_name">
+        <item>ஆங்கிலம்(யுஎஸ்)</item>
+        <item>இந்தோனேசியா</item>
+        <item>ஸ்பானிஷ்</item>
+        <item>தாய்</item>
+        <item>பிரெஞ்சு</item>
+        <item>போர்த்துகீசியம்</item>
+        <item>அரபு</item>
+        <item>ஹிந்தி</item>
+        <item>ரஷ்யன்</item>
+        <item>மலாய்</item>
+        <item>ருமேனியா</item>
+        <item>இத்தாலியனோ</item>
+        <item>சீனா</item>
+        <item>சீனா (பாரம்பரியம்)</item>
+        <item>Deutsche</item>
+        <item>ஆஃப்ரிகான்ஸ்</item>
+        <item>பெங்காலி</item>
+        <item>ஜப்பானியர்</item>
+        <item>மராத்தி</item>
+        <item>கிஸ்வாஹிலி</item>
+        <item>ஐசிசுலு</item>
+        <item>உருது</item>
+        <item>கொரியன்</item>
+    </array>
+    <array name="music_audio_balance_list">
+        <item>இடது</item>
+        <item>மையம்</item>
+        <item>வலது</item>
+    </array>
+    <array name="music_duration_list">
+        <item>என்று இல்லை</item>
+        <item>30 விநாடிகள்</item>
+        <item>60 விநாடிகள்</item>
+        <item>90 விநாடிகள்</item>
+        <item>120 விநாடிகள்</item>
+    </array>
+    <array name="music_skip_interval_list">
+        <item>5 வினாடி</item>
+        <item>10 வினாடி</item>
+        <item>15 வினாடி</item>
+        <item>30 வினாடி</item>
+    </array>
+    <array name="music_sleep_timer_list">
+        <item>முடக்கம்</item>
+        <item>15 நிமி</item>
+        <item>30 நிமி</item>
+        <item>45 நிமி</item>
+        <item>60 நிமி</item>
+    </array>
+    <array name="orientation_list">
+        <item>சென்சார்</item>
+        <item>நிலைத்தளம்</item>
+        <item>போதிர்த்தம்</item>
+    </array>
+    <array name="resume_list">
+        <item>அனைத்து வீடியோக்களையும் மீண்டும் ஆரம்பி</item>
+        <item>1 நிமிடத்திற்கு மேல் வீடியோக்களை மீண்டும் ஆரம்பி</item>
+        <item>5 நிமிடங்களுக்கு மேல் வீடியோக்களை மீண்டும் ஆரம்பி</item>
+        <item>என்றும் மீண்டும் ஆரம்பிக்காதீர்கள்</item>
+    </array>
+    <array name="reverb_arrays">
+        <item>இல்லை</item>
+        <item>சிறிய அறை</item>
+        <item>நடுத்தர அறை</item>
+        <item>பெரிய அறை</item>
+        <item>மீடியம் ஹால்</item>
+        <item>பெரிய ஹால்</item>
+        <item>தட்டு</item>
+    </array>
+    <array name="skip_list">
+        <item>என்று இல்லை</item>
+        <item>10 விநாடிகள்</item>
+        <item>15 விநாடிகள்</item>
+        <item>20 விநாடிகள்</item>
+        <item>25 விநாடிகள்</item>
+        <item>30 விநாடிகள்</item>
+        <item>35 விநாடிகள்</item>
+    </array>
+    <array name="starting_level_list">
+        <item>இயல்புநிலை</item>
+        <item>கடைசியாகப் பயன்படுத்தியது</item>
+    </array>
+    <array name="subtitle_language_name">
+        <item>ஆங்கிலம்(யுஎஸ்)</item>
+        <item>இந்தோனேசியா</item>
+        <item>எஸ்பானோலா</item>
+        <item>ไทย</item>
+        <item>பிரான்சிஸ்</item>
+        <item>போர்த்துகீசியம்</item>
+        <item>عربى</item>
+        <item>ஹிந்தி</item>
+        <item>ருஸ்ஸ்கி</item>
+        <item>மெலாயு</item>
+        <item>ரோமானிய</item>
+        <item>இத்தாலியன்</item>
+        <item>中国 (简体)</item>
+        <item>中國 (繁體)</item>
+        <item>Deutsche</item>
+        <item>ஆஃப்ரிகான்ஸ்</item>
+        <item>பாலா</item>
+        <item>எஸ்</item>
+        <item>மராத்தி</item>
+        <item>கிஸ்வாஹிலி</item>
+        <item>ஐசிசுலு</item>
+        <item>அர்து</item>
+        <item>한국어</item>
+    </array>
+    <array name="videourl_filters">
+        <item>mp4</item>
+        <item>video</item>
+        <item>mov</item>
+        <item>wmv</item>
+        <item>avi</item>
+        <item>flv</item>
+        <item>mp3</item>
+    </array>
+</resources>

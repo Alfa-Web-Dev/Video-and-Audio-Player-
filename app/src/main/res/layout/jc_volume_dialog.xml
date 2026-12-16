@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <com.rocks.themelibrary.CustomRelativeLayout
+        android:gravity="center"
+        android:layout_width="160dp"
+        android:layout_height="160dp">
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@+id/content"
+            android:background="@drawable/jc_dialog_progress_bg"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content">
+            <ProgressBar
+                android:layout_gravity="center_horizontal"
+                android:id="@+id/volume_progressbar"
+                android:layout_width="4dp"
+                android:layout_height="81dp"
+                android:layout_marginTop="16dp"
+                android:max="100"
+                style="@style/rocks_vertical_progressBar"/>
+            <ImageView
+                android:layout_gravity="center_horizontal"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:src="@drawable/jc_volume_icon"/>
+        </LinearLayout>
+    </com.rocks.themelibrary.CustomRelativeLayout>
+</LinearLayout>

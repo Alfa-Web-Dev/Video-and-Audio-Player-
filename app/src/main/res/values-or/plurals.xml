@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">୧ଟି ଗୀତ ଡିଲିଟ୍ ହେଲା।</item>
+        <item quantity="other">%d ଟି ଗୀତ ଡିଲିଟ୍ ହେଲା।</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 ସଙ୍ଗୀତ ପ୍ଲେଲିଷ୍ଟକୁ ଯୋଗ ହୋଇଛି।</item>
+        <item quantity="other">%d ସଙ୍ଗୀତଗୁଡିକ ପ୍ଲେଲିଷ୍ଟକୁ ଯୋଗ ହୋଇଛି।</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">୧ଟି ଗୀତ କ୍ୟୁରେ ଯୋଡ଼ାଗଲା।</item>
+        <item quantity="other">%d ଟି ଗୀତ ପ୍ଲେଲିଷ୍ଟରେ ଯୋଡ଼ାଗଲା।</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d ଚ୍ୟାନେଲ୍</item>
+        <item quantity="other">%1$d ଚ୍ୟାନେଲ୍</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d ଦିନ</item>
+        <item quantity="other">%1$d ଦିନ</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">%1$s ଦିନ ବିଜ୍ଞାପନ-ମୁକ୍ତ ଉପଭୋଗ କରନ୍ତୁ</item>
+        <item quantity="other">%1$s ଦିନ ବିଜ୍ଞାପନ-ମୁକ୍ତ ଉପଭୋଗ କରନ୍ତୁ</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">ଆପଣଙ୍କ ବନ୍ଧୁଙ୍କ ରେଫରାଲ୍ ଆପଣଙ୍କୁ %1$s ଦିନର ବିଜ୍ଞାପନ-ମୁକ୍ତ ଅନୁଭୂତି ପୁରସ୍କାର ଦେଇଛି</item>
+        <item quantity="other">ଆପଣଙ୍କ ବନ୍ଧୁଙ୍କ ରେଫରାଲ୍ ଆପଣଙ୍କୁ %1$s ଦିନର ବିଜ୍ଞାପନ-ମୁକ୍ତ ଅନୁଭୂତି ପୁରସ୍କାର ଦେଇଛି</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">ଆପଣ %1$s କଏନ୍ ଅର୍ଜନ କରିଛନ୍ତି</item>
+        <item quantity="other">ଆପଣ %1$s କଏନ୍ ଅର୍ଜନ କରିଛନ୍ତି</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d ଆଇଟମ୍</item>
+        <item quantity="other">%d ଆଇଟମ୍</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">%d ସେକେଣ୍ଡ ଫାଷ୍ଟ ଫରୱାର୍ଡ କରନ୍ତୁ</item>
+        <item quantity="other">%d ସେକେଣ୍ଡ ଫାଷ୍ଟ ଫରୱାର୍ଡ କରନ୍ତୁ</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">%d ସେକେଣ୍ଡ ରିୱାଇଣ୍ଡ୍ କରନ୍ତୁ</item>
+        <item quantity="other">%d ସେକେଣ୍ଡ ରିୱାଇଣ୍ଡ୍ କରନ୍ତୁ</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d ଭିଡିଓ</item>
+        <item quantity="other">%1$s · %2$d ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%2$s ରୁ ବଡ଼ %1$d ଟି ଛବି ସଫା କରାଯାଇପାରିବ</item>
+        <item quantity="other">%2$s ରୁ ବଡ଼ %1$d ଟି ଛବି ସଫା କରାଯାଇପାରିବ</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%2$s ରୁ ବଡ଼ %1$d ଟି ଫଟୋ</item>
+        <item quantity="other">%2$s ରୁ ବଡ଼ %1$d ଟି ଫଟୋ</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%2$s ରୁ ବଡ଼ %1$d ଟି ଭିଡିଓ ସଫା କରାଯାଇପାରିବ</item>
+        <item quantity="other">%2$s ରୁ ବଡ଼ %1$d ଟି ଭିଡିଓ ସଫା କରାଯାଇପାରିବ</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%2$s ରୁ ବଡ଼ %1$d ଟି ଭିଡିଓ</item>
+        <item quantity="other">%2$s ରୁ ବଡ଼ %1$d ଟି ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d ଟି ମିଡିଆ ଫାଇଲ୍</item>
+        <item quantity="other">%1$d ଟି ମିଡିଆ ଫାଇଲ୍</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d new notification</item>
+        <item quantity="other">%d new notifications</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d ଟି ଗୀତ</item>
+        <item quantity="other">%1$d ଟି ଗୀତ</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d ଟି ନୂଆ ଫଟୋ ଯୋଗ ହେଲା</item>
+        <item quantity="other">%1$d ଟି ନୂଆ ଫଟୋ ଯୋଗ ହେଲା</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d ଟି ଫଟୋ</item>
+        <item quantity="other">%1$d ଟି ଫଟୋ</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d ଫଟୋ</item>
+        <item quantity="other">%1$d ଫଟୋ</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d ସେକେଣ୍ଡ</item>
+        <item quantity="other">%1$d ସେକେଣ୍ଡ</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d ଟି ଭିଡିଓ</item>
+        <item quantity="other">%1$d ଟି ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d ଟି ଗୀତ</item>
+        <item quantity="other">%1$d ଟି ଗୀତ</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d ଆଇଟମ୍</item>
+        <item quantity="other">%d ଆଇଟମ୍</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d ପ୍ଲେଲିଷ୍ଟ</item>
+        <item quantity="other">%d ପ୍ଲେଲିଷ୍ଟ</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d ଗୀତ</item>
+        <item quantity="other">%d ଗୀତ</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d ଭିଡିଓ</item>
+        <item quantity="other">%d ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d ଟି ସବ୍‌ଫୋଲ୍ଡର୍</item>
+        <item quantity="other">%1$d ଟି ସବ୍‌ଫୋଲ୍ଡର୍</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d ଟି ଭିଡିଓ</item>
+        <item quantity="other">%1$d ଟି ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d ଟି ଭିଡିଓ ଯୋଗ ହେଲା</item>
+        <item quantity="other">%1$d ଟି ଭିଡିଓ ଯୋଗ ହେଲା</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d ଟି ଭିଡିଓ</item>
+        <item quantity="other">%1$d ଟି ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d କ୍ଲିପ୍</item>
+        <item quantity="other">%d କ୍ଲିପ୍</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d ଫଟୋ କିମ୍ବା ଭିଡିଓ</item>
+        <item quantity="other">%d ଫଟୋ କିମ୍ବା ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d ଫଟୋ</item>
+        <item quantity="other">%d ଫଟୋ</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">ପ୍ରାୟ %d ସେକେଣ୍ଡ ବାକି</item>
+        <item quantity="other">ପ୍ରାୟ %d ସେକେଣ୍ଡ ବାକି</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d ଗୀତ</item>
+        <item quantity="other">%d ଗୀତ</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">%d କ୍ଲିପ୍ ପଢ଼ାଯାଉଛି</item>
+        <item quantity="other">%d କ୍ଲିପ୍ ପଢ଼ାଯାଉଛି</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">%d ଫଟୋ ପଢ଼ାଯାଉଛି</item>
+        <item quantity="other">%d ଫଟୋ ପଢ଼ାଯାଉଛି</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d ଭିଡିଓ</item>
+        <item quantity="other">%d ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d ଭିଡିଓ</item>
+        <item quantity="other">%d ଭିଡିଓ</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d ଦିନ</item>
+        <item quantity="other">%d ଦିନ</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">%d ସେଭ୍ ହୋଇଥିବା ଷ୍ଟାଟସ୍ ସଫା କରିବେ?</item>
+        <item quantity="other">%d ସେଭ୍ ହୋଇଥିବା ଷ୍ଟାଟସ୍ ସଫା କରିବେ?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d ଘଣ୍ଟା</item>
+        <item quantity="other">%d ଘଣ୍ଟା</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d ମିନିଟ୍</item>
+        <item quantity="other">%d ମିନିଟ୍</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d ଆଇଟମ୍</item>
+        <item quantity="other">%d ଆଇଟମ୍</item>
+    </plurals>
+</resources>

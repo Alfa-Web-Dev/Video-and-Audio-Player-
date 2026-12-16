@@ -1,0 +1,18 @@
+package com.google.android.gms.internal.measurement;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class zzqx implements zzqw {
+    public static final zzkm zza = null;
+
+    static {
+        zza = new zzkg(zzkb.zza("com.google.android.gms.measurement")).zza().zzb().zzd("measurement.remove_conflicting_first_party_apis.dev", false);
+    }
+
+    public zzqx() {
+    }
+
+    @Override // com.google.android.gms.internal.measurement.zzqw
+    public final boolean zza() {
+        return ((Boolean) zza.zzd()).booleanValue();
+    }
+}

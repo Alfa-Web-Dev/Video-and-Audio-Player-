@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">1 sang ble slettet.</item>
+        <item quantity="other">%d sanger ble slettet.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 sang lagt til i spillelisten.</item>
+        <item quantity="other">%d sanger lagt til i spillelisten.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 sang lagt til i køen.</item>
+        <item quantity="other">%d sanger lagt til i køen.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanaler</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dager</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">Nyt %1$s dag uten annonser</item>
+        <item quantity="other">Nyt %1$s dager uten annonser</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Vennens invitasjon har gitt deg %1$s dag uten annonser</item>
+        <item quantity="other">Vennens invitasjon har gitt deg %1$s dager uten annonser</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Du har tjent %1$s mynt</item>
+        <item quantity="other">Du har tjent %1$s mynter</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elementer</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Spol fremover %d sekund</item>
+        <item quantity="other">Spol fremover %d sekunder</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Spol tilbake %d sekund</item>
+        <item quantity="other">Spol tilbake %d sekunder</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d video</item>
+        <item quantity="other">%1$s · %2$d videoer</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%1$d bilde over %2$s kan ryddes</item>
+        <item quantity="other">%1$d bilder over %2$s kan ryddes</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d bilde større enn %2$s</item>
+        <item quantity="other">%1$d bilder større enn %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%1$d video over %2$s kan ryddes</item>
+        <item quantity="other">%1$d videoer over %2$s kan ryddes</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d video større enn %2$s</item>
+        <item quantity="other">%1$d videoer større enn %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d mediefil</item>
+        <item quantity="other">%1$d mediefiler</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d sang</item>
+        <item quantity="other">%1$d sanger</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d nytt bilde lagt til</item>
+        <item quantity="other">%1$d nye bilder lagt til</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d bilde</item>
+        <item quantity="other">%1$d bilder</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d bilde</item>
+        <item quantity="other">%1$d bilder</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d sekund</item>
+        <item quantity="other">%1$d sekunder</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d videoer</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d sang</item>
+        <item quantity="other">%1$d sanger</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elementer</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d spilleliste</item>
+        <item quantity="other">%d spillelister</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d sang</item>
+        <item quantity="other">%d sanger</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videoer</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d undermappe</item>
+        <item quantity="other">%1$d undermapper</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d videoer</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d video lagt til</item>
+        <item quantity="other">%1$d videoer lagt til</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d videoer</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d klipp</item>
+        <item quantity="other">%d klipp</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d bilde eller video</item>
+        <item quantity="other">%d bilder eller videoer</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d bilde</item>
+        <item quantity="other">%d bilder</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Omtrent %d sekund igjen</item>
+        <item quantity="other">Omtrent %d sekunder igjen</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d sang</item>
+        <item quantity="other">%d sanger</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Leser %d klipp</item>
+        <item quantity="other">Leser %d klipp</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Leser %d bilde</item>
+        <item quantity="other">Leser %d bilder</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videoer</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videoer</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dager</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">Tømme %d lagret status?</item>
+        <item quantity="other">Tømme %d lagrede statuser?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d time</item>
+        <item quantity="other">%d timer</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d minutt</item>
+        <item quantity="other">%d minutter</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elementer</item>
+    </plurals>
+</resources>

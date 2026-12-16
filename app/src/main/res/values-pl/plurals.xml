@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">Usunięto 1 utwór.</item>
+        <item quantity="few">Usunięto %d utwory.</item>
+        <item quantity="many">Usunięto %d utworów.</item>
+        <item quantity="other">Usunięto %d utworu.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 piosenka dodana do playlisty.</item>
+        <item quantity="few">%d piosenki dodane do playlisty.</item>
+        <item quantity="many">%d piosenek dodanych do playlisty.</item>
+        <item quantity="other">%d piosenek dodanych do playlisty.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">Dodano 1 utwór do kolejki.</item>
+        <item quantity="few">Dodano %d utwory do playlisty.</item>
+        <item quantity="many">Dodano %d utworów do playlisty.</item>
+        <item quantity="other">Dodano %d utworu do playlisty.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d kanał</item>
+        <item quantity="few">%1$d kanały</item>
+        <item quantity="many">%1$d kanałów</item>
+        <item quantity="other">%1$d kanału</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d dzień</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dni</item>
+        <item quantity="other">%1$d dnia</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">Ciesz się %1$s dniem bez reklam</item>
+        <item quantity="few">Ciesz się %1$s dniami bez reklam</item>
+        <item quantity="many">Ciesz się %1$s dniami bez reklam</item>
+        <item quantity="other">Ciesz się %1$s dnia bez reklam</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Polecenie Twojego znajomego zapewniło Ci %1$s dzień bez reklam</item>
+        <item quantity="few">Polecenie Twojego znajomego zapewniło Ci %1$s dni bez reklam</item>
+        <item quantity="many">Polecenie Twojego znajomego zapewniło Ci %1$s dni bez reklam</item>
+        <item quantity="other">Polecenie Twojego znajomego zapewniło Ci %1$s dnia bez reklam</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Zdobywasz %1$s monetę</item>
+        <item quantity="few">Zdobywasz %1$s monety</item>
+        <item quantity="many">Zdobywasz %1$s monet</item>
+        <item quantity="other">Zdobywasz %1$s monety</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d element</item>
+        <item quantity="few">%d elementy</item>
+        <item quantity="many">%d elementów</item>
+        <item quantity="other">%d elementu</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Przewiń do przodu o %d sekundę</item>
+        <item quantity="few">Przewiń do przodu o %d sekundy</item>
+        <item quantity="many">Przewiń do przodu o %d sekund</item>
+        <item quantity="other">Przewiń do przodu o %d sekundy</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Przewiń do tyłu o %d sekundę</item>
+        <item quantity="few">Przewiń do tyłu o %d sekundy</item>
+        <item quantity="many">Przewiń do tyłu o %d sekund</item>
+        <item quantity="other">Przewiń do tyłu o %d sekundy</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d film</item>
+        <item quantity="few">%1$s · %2$d filmy</item>
+        <item quantity="many">%1$s · %2$d filmów</item>
+        <item quantity="other">%1$s · %2$d filmu</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%1$d obraz powyżej %2$s można wyczyścić</item>
+        <item quantity="few">%1$d obrazy powyżej %2$s można wyczyścić</item>
+        <item quantity="many">%1$d obrazów powyżej %2$s można wyczyścić</item>
+        <item quantity="other">%1$d obrazu powyżej %2$s można wyczyścić</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d zdjęcie większe niż %2$s</item>
+        <item quantity="few">%1$d zdjęcia większe niż %2$s</item>
+        <item quantity="many">%1$d zdjęć większych niż %2$s</item>
+        <item quantity="other">%1$d zdjęcia większego niż %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%1$d film powyżej %2$s można wyczyścić</item>
+        <item quantity="few">%1$d filmy powyżej %2$s można wyczyścić</item>
+        <item quantity="many">%1$d filmów powyżej %2$s można wyczyścić</item>
+        <item quantity="other">%1$d filmu powyżej %2$s można wyczyścić</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d film większy niż %2$s</item>
+        <item quantity="few">%1$d filmy większe niż %2$s</item>
+        <item quantity="many">%1$d filmów większych niż %2$s</item>
+        <item quantity="other">%1$d filmu większego niż %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d plik multimedialny</item>
+        <item quantity="few">%1$d pliki multimedialne</item>
+        <item quantity="many">%1$d plików multimedialnych</item>
+        <item quantity="other">%1$d pliku multimedialnego</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nowe powiadomienie</item>
+        <item quantity="few">%d nowe powiadomienia</item>
+        <item quantity="many">%d nowych powiadomień</item>
+        <item quantity="other">%d nowego powiadomienia</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d utwór</item>
+        <item quantity="few">%1$d utwory</item>
+        <item quantity="many">%1$d utworów</item>
+        <item quantity="other">%1$d utworu</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">Dodano %1$d nowe zdjęcie</item>
+        <item quantity="few">Dodano %1$d nowe zdjęcia</item>
+        <item quantity="many">Dodano %1$d nowych zdjęć</item>
+        <item quantity="other">Dodano %1$d nowego zdjęcia</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d zdjęcie</item>
+        <item quantity="few">%1$d zdjęcia</item>
+        <item quantity="many">%1$d zdjęć</item>
+        <item quantity="other">%1$d zdjęcia</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d zdjęcie</item>
+        <item quantity="few">%1$d zdjęcia</item>
+        <item quantity="many">%1$d zdjęć</item>
+        <item quantity="other">%1$d zdjęcia</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d sekunda</item>
+        <item quantity="few">%1$d sekundy</item>
+        <item quantity="many">%1$d sekund</item>
+        <item quantity="other">%1$d sekundy</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d film</item>
+        <item quantity="few">%1$d filmy</item>
+        <item quantity="many">%1$d filmów</item>
+        <item quantity="other">%1$d filmu</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d utwór</item>
+        <item quantity="few">%1$d utwory</item>
+        <item quantity="many">%1$d utworów</item>
+        <item quantity="other">%1$d utworu</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d element</item>
+        <item quantity="few">%d elementy</item>
+        <item quantity="many">%d elementów</item>
+        <item quantity="other">%d elementów</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d playlista</item>
+        <item quantity="few">%d playlisty</item>
+        <item quantity="many">%d playlist</item>
+        <item quantity="other">%d playlisty</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d utwór</item>
+        <item quantity="few">%d utwory</item>
+        <item quantity="many">%d utworów</item>
+        <item quantity="other">%d utworów</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d film</item>
+        <item quantity="few">%d filmy</item>
+        <item quantity="many">%d filmów</item>
+        <item quantity="other">%d filmów</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d podfolder</item>
+        <item quantity="few">%1$d podfoldery</item>
+        <item quantity="many">%1$d podfolderów</item>
+        <item quantity="other">%1$d podfolderu</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d film</item>
+        <item quantity="few">%1$d filmy</item>
+        <item quantity="many">%1$d filmów</item>
+        <item quantity="other">%1$d filmu</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">Dodano %1$d film</item>
+        <item quantity="few">Dodano %1$d filmy</item>
+        <item quantity="many">Dodano %1$d filmów</item>
+        <item quantity="other">Dodano %1$d filmu</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d film</item>
+        <item quantity="few">%1$d filmy</item>
+        <item quantity="many">%1$d filmów</item>
+        <item quantity="other">%1$d filmu</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">Klipy: %d</item>
+        <item quantity="other">Klipy: %d</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">Zdjęcia lub filmy: %d</item>
+        <item quantity="other">Zdjęcia lub filmy: %d</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">Zdjęcia: %d</item>
+        <item quantity="other">Zdjęcia: %d</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Zostało ok. %d s</item>
+        <item quantity="other">Zostało ok. %d s</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">Utwory: %d</item>
+        <item quantity="other">Utwory: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Wczytywanie klipów: %d</item>
+        <item quantity="other">Wczytywanie klipów: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Wczytywanie zdjęć: %d</item>
+        <item quantity="other">Wczytywanie zdjęć: %d</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">Filmy: %d</item>
+        <item quantity="other">Filmy: %d</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">Filmy: %d</item>
+        <item quantity="other">Filmy: %d</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d dzień</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dni</item>
+        <item quantity="other">%d dnia</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">Wyczyścić %d zapisany status?</item>
+        <item quantity="few">Wyczyścić %d zapisane statusy?</item>
+        <item quantity="many">Wyczyścić %d zapisanych statusów?</item>
+        <item quantity="other">Wyczyścić %d zapisanego statusu?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d godzina</item>
+        <item quantity="few">%d godziny</item>
+        <item quantity="many">%d godzin</item>
+        <item quantity="other">%d godziny</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d minuta</item>
+        <item quantity="few">%d minuty</item>
+        <item quantity="many">%d minut</item>
+        <item quantity="other">%d minuty</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d element</item>
+        <item quantity="few">%d elementy</item>
+        <item quantity="many">%d elementów</item>
+        <item quantity="other">%d elementu</item>
+    </plurals>
+</resources>

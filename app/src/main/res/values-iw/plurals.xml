@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">שיר אחד נמחק.</item>
+        <item quantity="two">%d שירים נמחקו.</item>
+        <item quantity="other">%d שירים נמחקו.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 שיר נוסף לרשימת השמעה.</item>
+        <item quantity="other">%d שירים נוספים לרשימת השמעה.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">שיר אחד נוסף לתור.</item>
+        <item quantity="two">%d שירים נוספו לרשימת ההשמעה.</item>
+        <item quantity="other">%d שירים נוספו לרשימת ההשמעה.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d ערוץ</item>
+        <item quantity="two">%1$d ערוצים</item>
+        <item quantity="other">%1$d ערוצים</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d יום</item>
+        <item quantity="two">%1$d ימים</item>
+        <item quantity="other">%1$d ימים</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">תיהנה מ-%1$s יום ללא מודעות</item>
+        <item quantity="two">תיהנה מ-%1$s ימים ללא מודעות</item>
+        <item quantity="other">תיהנה מ-%1$s ימים ללא מודעות</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">ההפניה של חברך זיכתה אותך ב-%1$s יום ללא מודעות</item>
+        <item quantity="two">ההפניה של חברך זיכתה אותך ב-%1$s ימים ללא מודעות</item>
+        <item quantity="other">ההפניה של חברך זיכתה אותך ב-%1$s ימים ללא מודעות</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">הרווחת %1$s מטבע</item>
+        <item quantity="two">הרווחת %1$s מטבעות</item>
+        <item quantity="other">הרווחת %1$s מטבעות</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d פריט</item>
+        <item quantity="two">%d פריטים</item>
+        <item quantity="other">%d פריטים</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">הרצה %d שניות קדימה</item>
+        <item quantity="two">הרצה %d שניות קדימה</item>
+        <item quantity="other">הרצה %d שניות קדימה</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">הרצה %d שניות אחורה</item>
+        <item quantity="two">הרצה %d שניות אחורה</item>
+        <item quantity="other">הרצה %d שניות אחורה</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d סרטון</item>
+        <item quantity="two">%1$s · %2$d סרטונים</item>
+        <item quantity="other">%1$s · %2$d סרטונים</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">ניתן לנקות %1$d תמונה מעל %2$s</item>
+        <item quantity="two">ניתן לנקות %1$d תמונות מעל %2$s</item>
+        <item quantity="other">ניתן לנקות %1$d תמונות מעל %2$s</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d תמונה גדולה מ-%2$s</item>
+        <item quantity="two">%1$d תמונות גדולות מ-%2$s</item>
+        <item quantity="other">%1$d תמונות גדולות מ-%2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">ניתן לנקות %1$d סרטון מעל %2$s</item>
+        <item quantity="two">ניתן לנקות %1$d סרטונים מעל %2$s</item>
+        <item quantity="other">ניתן לנקות %1$d סרטונים מעל %2$s</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d סרטון גדול מ-%2$s</item>
+        <item quantity="two">%1$d סרטונים גדולים מ-%2$s</item>
+        <item quantity="other">%1$d סרטונים גדולים מ-%2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d קובץ מדיה</item>
+        <item quantity="two">%1$d קובצי מדיה</item>
+        <item quantity="other">%1$d קובצי מדיה</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d התראות חדשות</item>
+        <item quantity="two">%d התראות חדשות</item>
+        <item quantity="other">%d התראות חדשות</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d שיר</item>
+        <item quantity="two">%1$d שירים</item>
+        <item quantity="other">%1$d שירים</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">נוספה %1$d תמונה חדשה</item>
+        <item quantity="two">נוספו %1$d תמונות חדשות</item>
+        <item quantity="other">נוספו %1$d תמונות חדשות</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d תמונה</item>
+        <item quantity="two">%1$d תמונות</item>
+        <item quantity="other">%1$d תמונות</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d תמונה</item>
+        <item quantity="two">%1$d תמונות</item>
+        <item quantity="other">%1$d תמונות</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d שנייה</item>
+        <item quantity="two">%1$d שניות</item>
+        <item quantity="other">%1$d שניות</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d סרטון</item>
+        <item quantity="two">%1$d סרטונים</item>
+        <item quantity="other">%1$d סרטונים</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d שיר</item>
+        <item quantity="two">%1$d שירים</item>
+        <item quantity="other">%1$d שירים</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">פריט %d</item>
+        <item quantity="two">%d פריטים</item>
+        <item quantity="many">%d פריטים</item>
+        <item quantity="other">%d פריטים</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d רשימת השמעה</item>
+        <item quantity="two">%d רשימות השמעה</item>
+        <item quantity="other">%d רשימות השמעה</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">שיר %d</item>
+        <item quantity="two">%d שירים</item>
+        <item quantity="many">%d שירים</item>
+        <item quantity="other">%d שירים</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">סרטון %d</item>
+        <item quantity="two">%d סרטונים</item>
+        <item quantity="many">%d סרטונים</item>
+        <item quantity="other">%d סרטונים</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d תיקיית משנה</item>
+        <item quantity="two">%1$d תיקיות משנה</item>
+        <item quantity="other">%1$d תיקיות משנה</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d סרטון</item>
+        <item quantity="two">%1$d סרטונים</item>
+        <item quantity="other">%1$d סרטונים</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">נוסף %1$d סרטון</item>
+        <item quantity="two">נוספו %1$d סרטונים</item>
+        <item quantity="other">נוספו %1$d סרטונים</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d סרטון</item>
+        <item quantity="two">%1$d סרטונים</item>
+        <item quantity="other">%1$d סרטונים</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">קטע %d</item>
+        <item quantity="other">%d קטעים</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">תמונה או סרטון %d</item>
+        <item quantity="other">%d תמונות או סרטונים</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">תמונה %d</item>
+        <item quantity="other">%d תמונות</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">נותרה בערך %d שנ׳</item>
+        <item quantity="other">נותרו בערך %d שנ׳</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">שיר %d</item>
+        <item quantity="other">%d שירים</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">קורא קטע %d</item>
+        <item quantity="other">קורא %d קטעים</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">קורא תמונה %d</item>
+        <item quantity="other">קורא %d תמונות</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">סרטון %d</item>
+        <item quantity="other">%d סרטונים</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">סרטון %d</item>
+        <item quantity="other">%d סרטונים</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d יום</item>
+        <item quantity="two">%d ימים</item>
+        <item quantity="other">%d ימים</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">לנקות %d סטטוס שמור?</item>
+        <item quantity="two">לנקות %d סטטוסים שמורים?</item>
+        <item quantity="other">לנקות %d סטטוסים שמורים?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d שעה</item>
+        <item quantity="two">%d שעות</item>
+        <item quantity="other">%d שעות</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d דקה</item>
+        <item quantity="two">%d דקות</item>
+        <item quantity="other">%d דקות</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d פריט</item>
+        <item quantity="two">%d פריטים</item>
+        <item quantity="other">%d פריטים</item>
+    </plurals>
+</resources>

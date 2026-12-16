@@ -1,0 +1,11 @@
+package com.iab.omid.library.unity3d.weakreference;
+
+import android.webkit.WebView;
+import java.lang.ref.WeakReference;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class b extends WeakReference<WebView> {
+    public b(WebView r3) {
+        super(r3);
+    }
+}

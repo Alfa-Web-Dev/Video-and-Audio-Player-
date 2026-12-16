@@ -1,0 +1,21 @@
+package com.rocks.themelibrary.databinding;
+
+import android.view.View;
+import android.widget.ScrollView;
+import androidx.viewbinding.ViewBinding;
+
+/* JADX INFO: loaded from: classes6.dex */
+public final class OfflineScreenUiBinding implements ViewBinding {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private final ScrollView f75832a;
+
+    public ScrollView a() {
+        return this.f75832a;
+    }
+
+    @Override // androidx.viewbinding.ViewBinding
+    public /* bridge */ /* synthetic */ View getRoot() {
+        return a();
+    }
+}

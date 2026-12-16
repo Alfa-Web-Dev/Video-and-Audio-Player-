@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">۱ آهنگ حذف شد.</item>
+        <item quantity="other">%d آهنگ حذف شد.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 آهنگ به لیست پخش اضافه شد.%d</item>
+        <item quantity="other">%dآهنگ‌ها به لیست پخش اضافه شدند.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">۱ آهنگ به صف اضافه شد.</item>
+        <item quantity="other">%d آهنگ به صف اضافه شد.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d کانال</item>
+        <item quantity="other">%1$d کانال</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d روز</item>
+        <item quantity="other">%1$d روز</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">%1$s روز بدون تبلیغ لذت ببرید</item>
+        <item quantity="other">%1$s روز بدون تبلیغ لذت ببرید</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">معرفی دوستتان به شما %1$s روز تجربه بدون تبلیغ هدیه داد</item>
+        <item quantity="other">معرفی دوستتان به شما %1$s روز تجربه بدون تبلیغ هدیه داد</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">شما %1$s سکه به دست آوردید</item>
+        <item quantity="other">شما %1$s سکه به دست آوردید</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d مورد</item>
+        <item quantity="other">%d مورد</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">%d ثانیه سریع به‌جلو بردن</item>
+        <item quantity="other">%d ثانیه سریع به‌جلو بردن</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">%d ثانیه به‌عقب بردن</item>
+        <item quantity="other">%d ثانیه به‌عقب بردن</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d ویدیو</item>
+        <item quantity="other">%1$s · %2$d ویدیو</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%1$d تصویر بزرگ‌تر از %2$s قابل پاک‌سازی است</item>
+        <item quantity="other">%1$d تصویر بزرگ‌تر از %2$s قابل پاک‌سازی است</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d عکس بزرگ‌تر از %2$s</item>
+        <item quantity="other">%1$d عکس بزرگ‌تر از %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%1$d ویدیوی بزرگ‌تر از %2$s قابل پاک‌سازی است</item>
+        <item quantity="other">%1$d ویدیوی بزرگ‌تر از %2$s قابل پاک‌سازی است</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d ویدیوی بزرگ‌تر از %2$s</item>
+        <item quantity="other">%1$d ویدیوی بزرگ‌تر از %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d فایل رسانه‌ای</item>
+        <item quantity="other">%1$d فایل رسانه‌ای</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d اعلان جدید</item>
+        <item quantity="other">%d اعلان جدید</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d آهنگ</item>
+        <item quantity="other">%1$d آهنگ</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d عکس جدید اضافه شد</item>
+        <item quantity="other">%1$d عکس جدید اضافه شد</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d عکس</item>
+        <item quantity="other">%1$d عکس</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d عکس</item>
+        <item quantity="other">%1$d عکس</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d ثانیه</item>
+        <item quantity="other">%1$d ثانیه</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d ویدیو</item>
+        <item quantity="other">%1$d ویدیو</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d آهنگ</item>
+        <item quantity="other">%1$d آهنگ</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d مورد</item>
+        <item quantity="other">%d مورد</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d لیست پخش</item>
+        <item quantity="other">%d لیست پخش</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d آهنگ</item>
+        <item quantity="other">%d آهنگ</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d ویدیو</item>
+        <item quantity="other">%d ویدیو</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d زیرپوشه</item>
+        <item quantity="other">%1$d زیرپوشه</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d ویدیو</item>
+        <item quantity="other">%1$d ویدیو</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d ویدیو اضافه شد</item>
+        <item quantity="other">%1$d ویدیو اضافه شد</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d ویدیو</item>
+        <item quantity="other">%1$d ویدیو</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d کلیپ</item>
+        <item quantity="other">%d کلیپ</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d عکس یا ویدیو</item>
+        <item quantity="other">%d عکس یا ویدیو</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d عکس</item>
+        <item quantity="other">%d عکس</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">حدود %d ثانیه مانده</item>
+        <item quantity="other">حدود %d ثانیه مانده</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d آهنگ</item>
+        <item quantity="other">%d آهنگ</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">در حال خواندن %d کلیپ</item>
+        <item quantity="other">در حال خواندن %d کلیپ</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">در حال خواندن %d عکس</item>
+        <item quantity="other">در حال خواندن %d عکس</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d ویدیو</item>
+        <item quantity="other">%d ویدیو</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d ویدیو</item>
+        <item quantity="other">%d ویدیو</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d روز</item>
+        <item quantity="other">%d روز</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">%d استاتوس ذخیره‌شده پاک شود؟</item>
+        <item quantity="other">%d استاتوس ذخیره‌شده پاک شوند؟</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d ساعت</item>
+        <item quantity="other">%d ساعت</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d دقیقه</item>
+        <item quantity="other">%d دقیقه</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d مورد</item>
+        <item quantity="other">%d مورد</item>
+    </plurals>
+</resources>

@@ -1,0 +1,294 @@
+[
+  {
+    "genere_name": "Genre",
+    "genere_data": [
+      {
+        "item_name": "POP",
+        "item_id": "POP_1",
+        "item_color": "#A548B1",
+        "item_background_color": "#D38CDD",
+        "item_playlist_id": [
+          "PLyORnIW1xT6waC0PNjAMj33FdK2ngL_ik",
+          "PLWSW8r9zWkQmc4sEAm0SKcixqBsRAc8-c",
+          "PLDIoUOhQQPlXqz5QZ3dx-lh_p6RcPeKjv",
+          "PLGx8vKOKHzlEsZO1bb4sQRyCQ0GRvQyH0",
+          "PLV3-VaS2sVqlzYS3cSow1cZOMB8oqDfXj",
+          "PLyORnIW1xT6xVg7z_D1ZdvgihU6W1fLhQ",
+          "PL39z-AAkkatsTyHOWRACyixv-xcZrJOzM",
+          "PL64G6j8ePNup_jLrhGpPl-kMj6ihT5vRt"
+        ]
+      },
+      {
+        "item_name": "Country",
+        "item_id": "Country_1",
+        "item_color": "#E8563F",
+        "item_background_color": "#ED9F93",
+        "item_playlist_id": [
+          "PLpY7hx7jry7w0ffcE6ZCEDJ1c4cJFtT-q",
+          "PLgFPSBWI2ATsWZ-poTCHaVvadjXCo2j_c",
+          "PLKUA473MWUv2mddNMPh-MJkgTR5AjTpl3",
+          "PLJ990uKL_fERlEMyG2ENZwNgn2iq1ypNx",
+          "PLcgQ4PjGxMoz_lXGdvDwpyO-2pSK7QihE",
+          "PL4fGSI1pDJn4EBsWVeFpcSAVOFMfhyipg",
+          "PLMC9KNkIncKvWrt4Ydvq3wBO9AEZE3VvF",
+          "PLYm9CfBHqVg1UX4j-thMYiJGKUQN3XN18"
+        ]
+      },
+      {
+        "item_name": "90s Hits",
+        "item_id": "90s Hits_1",
+        "item_color": "#F5BA45",
+        "item_background_color": "#FFE4AD",
+        "item_playlist_id": [
+          "PLMRKdK25AuPVjHl9Kdb-gkBy0Cm7Zi2xo",
+          "PLo7WLtfSrhdbdR4K_EQzplNiDYZMFk8jQ",
+          "PLx86Jc0P9PUExUW4e3ELgbxlJlfhUVTmC",
+          "PLdDcVo2QY6WwT-tYHz8Zx-qVsHJ1aiqAy",
+          "PLGpLqaMxppFp-6zgQaIzisWFpN6JNCead",
+          "PLaCU-o75U8yMbd9zBOLmKpd8n4hjkunv1",
+          "PLVezv1kacmboy2jht7ZyAxxBk7zDgFbdT"
+        ]
+      },
+      {
+        "item_name": "Punjabi Hits ",
+        "item_id": "Punjabi Hits _1",
+        "item_color": "#8AC054",
+        "item_background_color": "#CDEAB1",
+        "item_playlist_id": [
+          "PLdYKFelfD72exdwCQ6XzPzJDvc91tCpKm",
+          "PLFFyMei_d85WqjV6BoU0GHoxKV5Os5HfL",
+          "PL90radH-AmzQgUxpd4yxkstkXAfeY6151",
+          "PLqMtStrmKvO9mqk_LTyBAtka8KMYMJbwg",
+          "PLtzd6aavJNLgGx3tivZKYKHZQpfdi3Lw4",
+          "PLFFyMei_d85UUT5MhRjd2S22cd_XBqHu3",
+          "PLWeQP8wvEdy14_7UNI5XadLRDZIM5rgKj",
+          "p8"
+        ]
+      },
+      {
+        "item_name": "World",
+        "item_id": "World_1",
+        "item_color": "#35BB9B",
+        "item_background_color": "#9CE8D6",
+        "item_playlist_id": [
+          "PLL92dfFL9ZdK2mZsKPCAZrxBpCiJBMnpz",
+          "PLnMypF4SBSUh4QALveR9SjEvixJt_35qL",
+          "PL6Go6XFhidEDNBSOtdPmYLkGApPFuSRtC",
+          "PLLdPJGHquctEhsMJXZkaw21VPDp8Atfn6",
+          "PL3oW2tjiIxvQukWhWFz_-pc7G79Ue1XTZ",
+          "p6PLluKPLoLqFlh3cujb7-9tGiyTqMsrb4LN",
+          "PL1gfuz7ZYcaM2Z7sCGOWORCF0CGmonzOv",
+          "PL26nfZtvZQQUMbtFCD20Ndyfkli9aqStY"
+        ]
+      },
+      {
+        "item_name": "Classical",
+        "item_id": "Classical_1",
+        "item_color": "#2DC0DB",
+        "item_background_color": "#C7F6FF",
+        "item_playlist_id": [
+          "PLeCgNh_ukabpJ687Nu6HKN3_HdSKpOckA",
+          "PLcGkkXtask_fDBml1xLtattPDSM-c3GDq",
+          "PLvDi2xoQeKlluYVG1mXo3-MqIvCwbQ_T0",
+          "PLxvodScTx2RtAOoajGSu6ad4p8P8uXKQk",
+          "PLpY7hx7jry7wEJD1d8F-edRauaf6_zFEt",
+          "PLTmaZB7buLoeEuutOeMrf8m38zFGaXSTv",
+          "PLFzWOFHSbBHBh12Of2yb2EvmbrZseczJE",
+          "PLBt3OcGr_8OOcCdbLBN0FeDlcPnFTFDbo"
+        ]
+      },
+      {
+        "item_name": "Haryanvi",
+        "item_id": "Haryanvi_1",
+        "item_color": "#8DB51E",
+        "item_background_color": "#C8EA6D",
+        "item_playlist_id": [
+          "PL-91NbMQQYbG0Fiaol-bijXVOtT7hvjZL",
+          "PLrQonmUE5lnpZ8ypHD0KZM4hHr7ygMnx1",
+          "PLUtf0PAkJEq_I2PLh6aYf6cfnuLdqzW38",
+          "PLSZLAggLkf4To6gNAj2tzthWbkCUbj4Yu",
+          "PLzNgrJHs8znNBvVp1Zuq6SFgDU7pVgZ_d",
+          "PLW3V2FvydyVPgKJjefb42kx5u0bvrW-yp",
+          "PLB0C13740F90DDF31",
+          "PLnrhyvUIM6RtYsvw4DZjF62UD_FFaZzPk"
+        ]
+      },
+      {
+        "item_name": "Jazz",
+        "item_id": "Jazz_1",
+        "item_color": "#967ADA",
+        "item_background_color": "#D2BFFF",
+        "item_playlist_id": [
+          "PLOwSo8kHs4XQxnh0BCuVMlx78vcsgmJv2",
+          "PL4uUU2x5ZgR3EucjF-9KJ0KydGea-gMvk",
+          "PLF4noIcOSXnvuluLjMOCElbMUXTIzXxqc",
+          "PLpY7hx7jry7yyMTPDnNr5HLEHppeDO-4H",
+          "PLgP_WFDJWjxTbI0rGSDgYFEJEtNMtcW6-",
+          "PLPbMT4wSxX89UvMZcZBJzXIum0cKLCRNM",
+          "PLOwSo8kHs4XTlhsn-n3o0DsMBQwRgw8SM",
+          "PLOhBqh2oUOMEqz9oSNudmUmpi5CJDVxzc"
+        ]
+      },
+      {
+        "item_name": "Rap",
+        "item_id": "Rap_1",
+        "item_color": "#D670AC",
+        "item_background_color": "#F4C3DF",
+        "item_playlist_id": [
+          "PLGl0_ap7UnS-5BPg7dpvTxJjqtmlwqs0N",
+          "PLPfw3sWiyU1f5ixmGFquXzMwhBAQvKr4F",
+          "PLxA687tYuMWjuNRTGvDuLQZjHaLQv3wYL",
+          "PLo5v4R7kNwQgpIvL3mzARmozG-RaHmb3T",
+          "PL8J2Pqj417B66dqun_96-_9aIqDI-pfN7",
+          "PLV9Y77TQ4I9d3N9iAvEuQWHXtYJfJUBBS",
+          "PLHSch8WOrbxjkGo1P8eQdTz1rq60Y4j0K",
+          "PL4xqRMQ2GXalhrGmzzPcuYuwG8YOQVlub"
+        ]
+      },
+      {
+        "item_name": "Gazal special",
+        "item_id": "Gazal special_1",
+        "item_color": "#E0A171",
+        "item_background_color": "#FFDDC3",
+        "item_playlist_id": [
+          "PL0Z67tlyTaWqRO5P1LYLOMeqy_HUllTHO",
+          "PLbA7wNIdb3VEqeHDMvlOEGHgFoABOj0Pw",
+          "PLMRKdK25AuPVjHl9Kdb-gkBy0Cm7Zi2xo",
+          "PLYwtShM4uUVmyaTFcd0d1t_hhti_XUY9y",
+          "PL8U7gDbfLksNOQ-IbN_jfC9DVQYt4xXTo",
+          "PLwgf_2_aBmU1kYCWHfvX9kVhKoof35qzg",
+          "PLLounUW9rgqGDmPxbZBerszf0dBq_M93b",
+          "PLFuSiQ0mwHUaC_wfLOPqnlcJJtvaIDfrB"
+        ]
+      },
+      {
+        "item_name": "Folk",
+        "item_id": "Folk_1",
+        "item_color": "#8D8D8D",
+        "item_background_color": "#CBCBCB",
+        "item_playlist_id": [
+          "PLw9LHJQG82Hnv_kzvBoPTV1-hA7c8X6UF",
+          "PL5D7fjEEs5ye0mMje8jGKPY00Fh-x_f_6",
+          "PLOhV0FrFphUfREavNQ1a3ebZVVuUQr_47",
+          "PL2hGGKKbxvqLSwEo2Gbl675_-mAy0xpwZ",
+          "PLKUA473MWUv2mddNMPh-MJkgTR5AjTpl3",
+          "PL3Wk8LTYfuOTRxevJEOJhBq65tXyc-nrW",
+          "PLVT4vU6pDZGQ8KMYeN5kK5PmygI8YNbbZ",
+          "PLZMGX2nZk1_XEHqepMeifcIBxSsn4_Vsw"
+        ]
+      },
+      {
+        "item_name": "Rock",
+        "item_id": "Rocks_1",
+        "item_color": "#F27D39",
+        "item_background_color": "#FFC7A7",
+        "item_playlist_id": [
+          "PLxA687tYuMWgu117Nz-9SJdWySHBNeTCL",
+          "PL58q25FsnmT-QV07WsAoXD3HcCBJweMhk",
+          "PLNg9ViKieCT8ynZcTCFQSv0X76edwLdyT",
+          "PLSJkIg_k31H-il-rxsoqqepcvZqAiPpUv",
+          "PL58q25FsnmT9TSEsLKup9rGbi_An2hvnL",
+          "PLx-DiefbXCRK9AcmjBjTP0lWGVADA2ITZ",
+          "PL5D7fjEEs5ye0mMje8jGKPY00Fh-x_f_6",
+          "PLiy_P4zvPntMn0K1dETx5vWSssEjL4_ml"
+        ]
+      },
+      {
+        "item_name": "Indie",
+        "item_id": "Indie_1",
+        "item_color": "#6FB8FF",
+        "item_background_color": "#BCDEFF",
+        "item_playlist_id": [
+          "PLSJkIg_k31H-il-rxsoqqepcvZqAiPpUv",
+          "PLV3-VaS2sVqlzYS3cSow1cZOMB8oqDfXj",
+          "PL2hGGKKbxvqLSwEo2Gbl675_-mAy0xpwZ",
+          "PL3oW2tjiIxvQ60uIjLdo7vrUe4ukSpbKl",
+          "PLly6cbwol3iEuHuYLwdnwTx0p5tMtQZdb",
+          "PLhEZ2pctSLHOBmuiDnEdt3-2I-GLrlh0N",
+          "PL4fO0xkQT4nFOx-ICqu_0sDxk2c5X0sl7",
+          "PLhuOfWAQ8ocgcEQUtPxvacdUiuRypVrT0"
+        ]
+      },
+      {
+        "item_name": "Hip Hop",
+        "item_id": "Hip Hop_1",
+        "item_color": "#A548B1",
+        "item_background_color": "#D38CDD",
+        "item_playlist_id": [
+          "PLxA687tYuMWjuNRTGvDuLQZjHaLQv3wYL",
+          "PLGl0_ap7UnS-5BPg7dpvTxJjqtmlwqs0N",
+          "PLDIoUOhQQPlXFSnCfj8HuVhOUSC0QwxYD",
+          "PLem3R_LuT7QjdSWBbfjYzXIsAmFIVHPMi",
+          "PL4xqRMQ2GXalhrGmzzPcuYuwG8YOQVlub",
+          "PLUarU1HDBmlwYZtpVBho_mOLE412d2MpF",
+          "PLpWSfCezHuuMiFarxb1Qd85ZrLqk56hf1",
+          "PLHSch8WOrbxjkGo1P8eQdTz1rq60Y4j0K"
+        ]
+      },
+      {
+        "item_name": "Bollywood",
+        "item_id": "Bollywood_1",
+        "item_color": "#E8563F",
+        "item_background_color": "#ED9F93",
+        "item_playlist_id": [
+          "PL-nuykztplfc1qLveKgJ6OxUPeHBAZzNZ",
+          "PLmtTreLW4Zfm6acyaepsJk07Pz7t6M6rj",
+          "PLO7-VO1D0_6M1xUjj8HxTxskouWx48SNw",
+          "PLafSq5UblCNWzrBiEOwBeIdoU8AFXfTqp",
+          "PL9PwPs7-UT5xfmBfQ3UIbgDv7WWPvdCTy",
+          "PLu32IobdMrfK8Pxv7kiLGyk0OJsSHMpXk",
+          "PLUIIVId1_caZM1Za9dXGhgRZaYdsRyF6r",
+          "PLx-w3AV6zlXc9_Lb7XCu9pUqKwx5Ks-gT"
+        ]
+      },
+      {
+        "item_name": "Electronic",
+        "item_id": "Electronic_1",
+        "item_color": "#F5BA45",
+        "item_background_color": "#FFE4AD",
+        "item_playlist_id": [
+          "PLMmqTuUsDkRINEEFXWy7Ne2897vCdxJg1",
+          "PLa1E0oX0lRB9N1s0k6wK3oVI2WYYJu5HQ",
+          "PLgVe2ilO1auWb7hSI9BqErqZehowyH2X7",
+          "PLJtpjlkBVF4yJVPNl6mYT30IcvFtoWDu3",
+          "PLMmqTuUsDkRIZ1C1T2AsVz5XIxtVDfSOe",
+          "PL290F940EDA519EB6",
+          "PLjiB1Gm1BUm_hM4HArla8kE7C-hdXsMAJ",
+          "PL78hTE5zS4-04FSyx3GEjsCL_MDrMuh_S"
+        ]
+      },
+      {
+        "item_name": "Metal",
+        "item_id": "Metal_1",
+        "item_color": "#8AC054",
+        "item_background_color": "#CDEAB1",
+        "item_playlist_id": [
+          "PLgumDcF1N_kmoUvtjXMPqkw82NTe3VkIP",
+          "PLDyMXoYglQpJYBAVXmxkCw2kv7Gs0GwyW",
+          "PLm7wnjUQm_FC0AClRhesJXfviQ0A4IvPq",
+          "PLEOX-VnEHlPTfOW9fh102xrk4CDoPULsg",
+          "PLPYzP6gDPPRjsnSLwIUcz_SICBbgH7D_V",
+          "PLDyMXoYglQpKEfpV74zw8nTT1wdImFT4Y",
+          "PLjiB1Gm1BUm_hM4HArla8kE7C-PLxmUkkKRRjxHlgciCwiHl8ud9oZuiGPJi",
+          "PLMjGbHbK25CJjBVDipxiPMAYoVAdsRHh0"
+        ]
+      },
+      {
+        "item_name": "Blues",
+        "item_id": "Blues_1",
+        "item_color": "#35BB9B",
+        "item_background_color": "#9CE8D6",
+        "item_playlist_id": [
+          "PLUszI1AgothYJGIM4s786BZLlsr8c1E1T",
+          "PLoOZX-PHUI1j7OE7YV7QBLb38aV4Rt1Rn",
+          "PL7v1FHGMOadCQW0bY0T8AbgRF-RuRiYaG",
+          "PLkzNWHMplL4k-0OSCuFK2tfmnvJRYwXQ2",
+          "PLx-DiefbXCRK9AcmjBjTP0lWGVADA2ITZ",
+          "PLUpIWHnoHbGwZVWB_Z99L8f-VcukRfUPv",
+          "PLtp3CluflYgLLx22cu7RiMjl22Q5WCbZK",
+          "PLt4ApW_A9vhqzC28zjTqyZNSewMQKPh2e"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">1 këngë u fshi.</item>
+        <item quantity="other">%d këngë u fshinë.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 këngë u shtua në listën e luajtjes.</item>
+        <item quantity="other">%d këngë u shtuan në listën e luajtjes.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 këngë u shtua në radhë.</item>
+        <item quantity="other">%d këngë u shtuan në radhë.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanale</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d ditë</item>
+        <item quantity="other">%1$d ditë</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">Shijoni %1$s ditë pa reklama</item>
+        <item quantity="other">Shijoni %1$s ditë pa reklama</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Rekomandimi i mikut tuaj ju dhuroi %1$s ditë pa reklama</item>
+        <item quantity="other">Rekomandimi i mikut tuaj ju dhuroi %1$s ditë pa reklama</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Keni fituar %1$s monedhë</item>
+        <item quantity="other">Keni fituar %1$s monedha</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elemente</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Shpejt përpara %d sekondë</item>
+        <item quantity="other">Shpejt përpara %d sekonda</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Shko prapa %d sekondë</item>
+        <item quantity="other">Shko prapa %d sekonda</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d video</item>
+        <item quantity="other">%1$s · %2$d video</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%1$d imazh mbi %2$s mund të pastrohet</item>
+        <item quantity="other">%1$d imazhe mbi %2$s mund të pastrohen</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d foto më e madhe se %2$s</item>
+        <item quantity="other">%1$d foto më të mëdha se %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%1$d video mbi %2$s mund të pastrohet</item>
+        <item quantity="other">%1$d video mbi %2$s mund të pastrohen</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d video më e madhe se %2$s</item>
+        <item quantity="other">%1$d video më të mëdha se %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d skedar media</item>
+        <item quantity="other">%1$d skedarë media</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d njoftim i ri</item>
+        <item quantity="other">%d njoftime të reja</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d këngë</item>
+        <item quantity="other">%1$d këngë</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">U shtua %1$d foto e re</item>
+        <item quantity="other">U shtuan %1$d foto të reja</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foto</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foto</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d sekondë</item>
+        <item quantity="other">%1$d sekonda</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d Video</item>
+        <item quantity="other">%1$d Video</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d këngë</item>
+        <item quantity="other">%1$d këngë</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elemente</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d listë luajtjeje</item>
+        <item quantity="other">%d lista luajtjeje</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d këngë</item>
+        <item quantity="other">%d këngë</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d nëndosje</item>
+        <item quantity="other">%1$d nëndosje</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">U shtua %1$d video</item>
+        <item quantity="other">U shtuan %1$d video</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d klip</item>
+        <item quantity="other">%d klipe</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d foto ose video</item>
+        <item quantity="other">%d foto ose video</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d foto</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Rreth %d sekondë mbetur</item>
+        <item quantity="other">Rreth %d sekonda mbetur</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d këngë</item>
+        <item quantity="other">%d këngë</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Po lexohet %d klip</item>
+        <item quantity="other">Po lexohen %d klipe</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Po lexohet %d foto</item>
+        <item quantity="other">Po lexohen %d foto</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d ditë</item>
+        <item quantity="other">%d ditë</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">Të pastrohet %d status i ruajtur?</item>
+        <item quantity="other">Të pastrohen %d statuse të ruajtura?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d orë</item>
+        <item quantity="other">%d orë</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d minutë</item>
+        <item quantity="other">%d minuta</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elemente</item>
+    </plurals>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rocks.themelibrary.CustomRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_horizontal"
+    android:layout_gravity="center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="350dp"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:background="@drawable/option_list_background_rename"
+        android:layout_width="@dimen/size_350"
+        android:layout_height="wrap_content">
+        <TextView
+            android:textSize="@dimen/spacing16"
+            android:textColor="@color/white"
+            android:id="@+id/tv_rename_bookmark"
+            android:padding="@dimen/spacing16"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/rename_playlist_menu"/>
+        <TextView
+            android:textSize="@dimen/spacing16"
+            android:textColor="@color/white"
+            android:id="@+id/tv_delete_bookmark"
+            android:padding="@dimen/spacing16"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing16"
+            android:text="@string/delete"/>
+    </LinearLayout>
+</com.rocks.themelibrary.CustomRelativeLayout>

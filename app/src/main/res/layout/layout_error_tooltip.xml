@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="end"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="12sp"
+        android:textColor="@color/white"
+        android:id="@+id/tv_tooltip_message"
+        android:background="@drawable/bg_error_tooltip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="260dp"
+        android:text="@string/please_enter_valid_email_address"
+        android:fontFamily="sans-serif-medium"/>
+    <ImageView
+        android:layout_width="12dp"
+        android:layout_height="6dp"
+        android:src="@drawable/ic_tooltip_arrow_down"
+        android:contentDescription="@string/cd_arrow"
+        android:layout_marginEnd="6dp"/>
+</LinearLayout>

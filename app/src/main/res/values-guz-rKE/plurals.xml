@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 wimbo ijetegere e kisolo.</item>
+        <item quantity="other">%d wimbo zjetegere e kisolo.</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">ekinto %d</item>
+        <item quantity="other">ebinto %d</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">enyimbo %d</item>
+        <item quantity="other">enyimbo %d</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">ebideo %d</item>
+        <item quantity="other">ebideo %d</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">Klipu %d</item>
+        <item quantity="other">Klipu %d</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">Picha au video %d</item>
+        <item quantity="other">Picha au video %d</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">Picha %d</item>
+        <item quantity="other">Picha %d</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Zimebaki takriban sekunde %d</item>
+        <item quantity="other">Zimebaki takriban sekunde %d</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">Wimbo %d</item>
+        <item quantity="other">Nyimbo %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Inasoma klipu %d</item>
+        <item quantity="other">Inasoma klipu %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Inasoma picha %d</item>
+        <item quantity="other">Inasoma picha %d</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">Video %d</item>
+        <item quantity="other">Video %d</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">Video %d</item>
+        <item quantity="other">Video %d</item>
+    </plurals>
+</resources>

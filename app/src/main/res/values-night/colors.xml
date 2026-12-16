@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ch_apply_disabled">#3a3a3a</color>
+    <color name="ch_card">#282828</color>
+    <color name="ch_card_selected_bg">#2e1d18</color>
+    <color name="ch_dialog_scrim_btn">#333333</color>
+    <color name="ch_divider">#333333</color>
+    <color name="ch_handle">#555555</color>
+    <color name="ch_ink">#f3eeec</color>
+    <color name="ch_muted">#a89d99</color>
+    <color name="ch_outline">#3b3b3b</color>
+    <color name="ch_primary">#ff6a45</color>
+    <color name="ch_primary_container">#3d2219</color>
+    <color name="ch_primary_dark">#ff8b6e</color>
+    <color name="ch_setting_card_stroke">#333333</color>
+    <color name="ch_sheet_surface">#1a1a1a</color>
+    <color name="ch_surface">#1e1e1e</color>
+    <color name="ch_surface_mid">#2e2e2e</color>
+    <color name="ch_switch_track_off">#4a4a4a</color>
+    <color name="ch_unselected_stroke">#1fe6e8ef</color>
+    <color name="homepage_icon_other_bg">#14f8f8fa</color>
+    <color name="homepage_paste_bg">#14f8f8fa</color>
+</resources>

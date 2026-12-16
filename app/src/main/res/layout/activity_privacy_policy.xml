@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rocks.themelibrary.CustomRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:background="?attr/colorPrimary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:title="@string/legal"
+        android:paddingStart="12dp"
+        android:elevation="0dp"
+        app:contentInsetStart="0dp"
+        app:layout_scrollFlags="enterAlways|scroll"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:titleTextAppearance="@style/Toolbar.TitleText">
+        <ImageView
+            android:id="@+id/img_back"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="?attr/junk_back_icon"
+            android:scaleType="centerInside"
+            android:layout_marginEnd="16dp"/>
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/CommonToolbarTitleTextStyle"/>
+    </androidx.appcompat.widget.Toolbar>
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/ppy_ad_container"
+        android:layout_below="@+id/toolbar"/>
+    <include
+        android:id="@+id/ppy_ad_container"
+        layout="@layout/adframe_layout"/>
+</com.rocks.themelibrary.CustomRelativeLayout>

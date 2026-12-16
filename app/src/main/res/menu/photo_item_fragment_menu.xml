@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="?attr/action_search_image"
+        android:id="@+id/action_search"
+        android:title="@string/search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="collapseActionView|always"/>
+    <item
+        android:icon="@drawable/photo_sort"
+        android:id="@+id/shortBy"
+        android:title="@string/short_by"
+        android:alphabeticShortcut="b"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+    <item
+        android:icon="?attr/action_refresh_image"
+        android:id="@+id/action_refresh"
+        android:visible="false"
+        android:title="@string/refresh"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+</menu>

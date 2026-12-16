@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/write_permissions_dialog_holder"
+    android:padding="@dimen/activity_margin"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.simplemobiletools.commons.views.MyTextView
+        android:textColor="@color/material_gray_900"
+        android:id="@+id/write_permissions_dialog_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/activity_margin"
+        android:text="@string/confirm_storage_access_text"
+        android:textAlignment="viewStart"
+        style="@style/textstyle"/>
+    <ImageView
+        android:id="@+id/write_permissions_dialog_image"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.simplemobiletools.commons.views.MyTextView
+        android:textColor="@color/material_gray_900"
+        android:id="@+id/write_permissions_dialog_text_sd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/activity_margin"
+        android:layout_marginBottom="@dimen/activity_margin"
+        android:text="@string/confirm_storage_access_text_sd"
+        android:textAlignment="viewStart"
+        style="@style/textstyle"/>
+    <ImageView
+        android:id="@+id/write_permissions_dialog_image_sd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

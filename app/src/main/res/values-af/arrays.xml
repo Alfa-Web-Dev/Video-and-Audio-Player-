@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="country_names">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>עברית</item>
+        <item>한국어</item>
+        <item>čeština</item>
+        <item>Polskie</item>
+        <item>Ελληνικά</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Türkçe</item>
+        <item>українська</item>
+        <item>svenska</item>
+        <item>Tiếng Việt</item>
+        <item>Filipino</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>ਪੰਜਾਬੀ</item>
+        <item>മലയാളം</item>
+        <item>ಕನ್ನಡ</item>
+        <item>ગુજરાતી</item>
+        <item>Azərbaycanca</item>
+        <item>Català</item>
+        <item>Dansk</item>
+        <item>Eesti</item>
+        <item>Euskara</item>
+        <item>Hrvatski</item>
+        <item>Latviešu</item>
+        <item>Norsk</item>
+        <item>OShqip</item>
+        <item>Slovenčina</item>
+        <item>Slovenščina</item>
+        <item>Suomi</item>
+        <item>Tagalog</item>
+        <item>Беларуская</item>
+        <item>Български</item>
+        <item>Српски</item>
+        <item>татар теле</item>
+        <item>فارسی</item>
+        <item> کوردی</item>
+        <item>नेपाली</item>
+        <item>मैथिली</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>ພາສາລາວ</item>
+        <item>မြန်မာဘာသာ</item>
+    </array>
+    <array name="decoder">
+        <item>S/W Dekodeerder</item>
+        <item>H/W Dekodeerder</item>
+    </array>
+    <array name="default_decoder_list">
+        <item>Outo</item>
+        <item>Hardeware (HW)</item>
+        <item>Sagteware (SW)</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0,25x</item>
+        <item>0,5x</item>
+        <item>0,75x</item>
+        <item>Normaal</item>
+        <item>1,25x</item>
+        <item>1,5x</item>
+        <item>2x</item>
+    </array>
+    <array name="gesture_sensitivity_list">
+        <item>Laag</item>
+        <item>Medium</item>
+        <item>Hoog</item>
+    </array>
+    <array name="ijk_dual_audio_language_name">
+        <item>Engels (VS)</item>
+        <item>Indonesies</item>
+        <item>Spaans</item>
+        <item>Thai</item>
+        <item>Frans</item>
+        <item>Portugees</item>
+        <item>Arabies</item>
+        <item>Hindi</item>
+        <item>Russies</item>
+        <item>Maleis</item>
+        <item>Roemeens</item>
+        <item>Italiaans</item>
+        <item>Chinees</item>
+        <item>Chinees (Tradisioneel)</item>
+        <item>Duits</item>
+        <item>Afrikaans</item>
+        <item>Bengaals</item>
+        <item>Japannees</item>
+        <item>Marathi</item>
+        <item>Swahili</item>
+        <item>Zoeloe</item>
+        <item>Oerdoe</item>
+        <item>Koreaans</item>
+    </array>
+    <array name="music_audio_balance_list">
+        <item>Links</item>
+        <item>Gesentreer</item>
+        <item>Regs</item>
+    </array>
+    <array name="music_duration_list">
+        <item>Geen</item>
+        <item>30 sekondes</item>
+        <item>60 sekondes</item>
+        <item>90 sekondes</item>
+        <item>120 sekondes</item>
+    </array>
+    <array name="music_skip_interval_list">
+        <item>5 sek</item>
+        <item>10 sek</item>
+        <item>15 sek</item>
+        <item>30 sek</item>
+    </array>
+    <array name="music_sleep_timer_list">
+        <item>Af</item>
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>45 min</item>
+        <item>60 min</item>
+    </array>
+    <array name="orientation_list">
+        <item>Sensor</item>
+        <item>Landskap</item>
+        <item>Portret</item>
+    </array>
+    <array name="repeatMode">
+        <item>@string/order</item>
+        <item>@string/shuffle_all</item>
+        <item>@string/repeat_one</item>
+        <item>@string/repeat_all</item>
+    </array>
+    <array name="resume_list">
+        <item>Herstel vir alle video\'s</item>
+        <item>Herstel video\'s langer as 1 minuut</item>
+        <item>Herstel video\'s langer as 5 minute</item>
+        <item>Herstel nooit</item>
+    </array>
+    <array name="reverb_arrays">
+        <item>Geen</item>
+        <item>Klein kamer</item>
+        <item>Medium kamer</item>
+        <item>Groot kamer</item>
+        <item>Medium saal</item>
+        <item>Groot saal</item>
+        <item>Plaat</item>
+    </array>
+    <array name="skip_list">
+        <item>Geen</item>
+        <item>10 sekondes</item>
+        <item>15 sekondes</item>
+        <item>20 sekondes</item>
+        <item>25 sekondes</item>
+        <item>30 sekondes</item>
+        <item>35 sekondes</item>
+    </array>
+    <array name="starting_level_list">
+        <item>Verstek</item>
+        <item>Laas gebruik</item>
+    </array>
+    <array name="subtitle_language_name">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本語</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>한국어</item>
+    </array>
+    <array name="videourl_filters">
+        <item>mp4</item>
+        <item>video</item>
+        <item>mov</item>
+        <item>wmv</item>
+        <item>avi</item>
+        <item>flv</item>
+        <item>mp3</item>
+    </array>
+</resources>

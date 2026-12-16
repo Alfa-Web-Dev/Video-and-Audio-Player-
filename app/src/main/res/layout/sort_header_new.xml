@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/spacing16"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:paddingStart="@dimen/left_padding"
+        android:paddingEnd="@dimen/left_padding">
+        <TextView
+            android:textSize="@dimen/text_big"
+            android:textColor="?attr/textcolorprimarycustom"
+            android:id="@+id/all_song"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/all_songs"
+            android:layout_weight="1"
+            android:textAlignment="viewStart"
+            app:fontFamily="@font/poppins_medium"/>
+        <ImageView
+            android:id="@+id/shortBy"
+            android:background="@drawable/round_rect_sort"
+            android:paddingLeft="5dp"
+            android:paddingTop="5dp"
+            android:paddingRight="5dp"
+            android:paddingBottom="5dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/sort"
+            android:scaleType="centerInside"
+            android:layout_weight="0"
+            android:backgroundTint="?attr/home_card_bg_new"
+            android:paddingHorizontal="5dp"
+            android:paddingVertical="5dp"
+            app:tint="?attr/sort_icon_tint"/>
+    </LinearLayout>
+    <include layout="@layout/layout_shuffle_play_buttons"/>
+</LinearLayout>

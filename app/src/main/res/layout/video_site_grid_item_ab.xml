@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@drawable/bg_site_card_ab"
+    android:paddingLeft="6dp"
+    android:paddingTop="12dp"
+    android:paddingRight="6dp"
+    android:paddingBottom="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="100dp"
+    android:paddingHorizontal="6dp"
+    android:paddingVertical="12dp">
+    <com.rocks.themelibrary.ui.RoundCornerImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/videoSiteIcon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:scaleType="fitCenter"
+        app:corner_radius="22dp"/>
+    <TextView
+        android:textSize="11.5dp"
+        android:textStyle="bold"
+        android:textColor="?attr/textcolorprimarycustom"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/videoSiteTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:singleLine="true"
+        android:includeFontPadding="false"
+        app:fontFamily="@font/poppins_medium"/>
+</LinearLayout>

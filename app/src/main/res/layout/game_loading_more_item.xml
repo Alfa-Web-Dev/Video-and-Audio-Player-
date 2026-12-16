@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="72dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="10dp">
+    <FrameLayout
+        android:background="@drawable/game_loading_tile_bg"
+        android:padding="2.5dp"
+        android:layout_width="68dp"
+        android:layout_height="68dp">
+        <com.example.game_lib.RoundCornerImageView
+            android:id="@+id/itemDialog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            app:corner_radius="15dp"/>
+    </FrameLayout>
+    <TextView
+        android:textSize="11sp"
+        android:textColor="#0d1b3e"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:id="@+id/itemTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxLines="1"/>
+</LinearLayout>

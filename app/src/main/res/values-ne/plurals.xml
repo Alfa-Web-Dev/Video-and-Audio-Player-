@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">1 गीत मेटाइयो।</item>
+        <item quantity="other">%d गीतहरू मेटाइए।</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 गीत प्लेलिस्टमा थपियो।</item>
+        <item quantity="other">%d गीतहरू प्लेलिस्टमा थपियो।</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 गीत लाइनमा थपियो।</item>
+        <item quantity="other">%d गीतहरू लाइनमा थपिए।</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d च्यानल</item>
+        <item quantity="other">%1$d च्यानलहरू</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">%1$s दिन विज्ञापन-रहित आनन्द लिनुहोस्</item>
+        <item quantity="other">%1$s दिन विज्ञापन-रहित आनन्द लिनुहोस्</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">तपाईंको साथीको रेफरलले तपाईंलाई %1$s दिनको विज्ञापन-रहित अनुभव पुरस्कार दियो</item>
+        <item quantity="other">तपाईंको साथीको रेफरलले तपाईंलाई %1$s दिनको विज्ञापन-रहित अनुभव पुरस्कार दियो</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">तपाईंले %1$s सिक्का कमाउनुभयो</item>
+        <item quantity="other">तपाईंले %1$s सिक्काहरू कमाउनुभयो</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d वस्तु</item>
+        <item quantity="other">%d वस्तुहरू</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">%d सेकेन्ड फास्ट फर्वार्ड गर्नुहोस्</item>
+        <item quantity="other">%d सेकेन्ड फास्ट फर्वार्ड गर्नुहोस्</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">%d सेकेन्ड रिवाइन्ड गर्नुहोस्</item>
+        <item quantity="other">%d सेकेन्ड रिवाइन्ड गर्नुहोस्</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d भिडियो</item>
+        <item quantity="other">%1$s · %2$d भिडियोहरू</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%2$s भन्दा ठूलो %1$d तस्बिर सफा गर्न सकिन्छ</item>
+        <item quantity="other">%2$s भन्दा ठूला %1$d तस्बिरहरू सफा गर्न सकिन्छ</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%2$s भन्दा ठूलो %1$d फोटो</item>
+        <item quantity="other">%2$s भन्दा ठूला %1$d फोटोहरू</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%2$s भन्दा ठूलो %1$d भिडियो सफा गर्न सकिन्छ</item>
+        <item quantity="other">%2$s भन्दा ठूला %1$d भिडियोहरू सफा गर्न सकिन्छ</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%2$s भन्दा ठूलो %1$d भिडियो</item>
+        <item quantity="other">%2$s भन्दा ठूला %1$d भिडियोहरू</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d मिडिया फाइल</item>
+        <item quantity="other">%1$d मिडिया फाइलहरू</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d नयाँ सूचना</item>
+        <item quantity="other">%d नयाँ सूचनाहरू</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d सङ्गीत</item>
+        <item quantity="other">%1$d सङ्गीत</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d नयाँ फोटो थपियो</item>
+        <item quantity="other">%1$d नयाँ फोटोहरू थपिए</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d फोटो</item>
+        <item quantity="other">%1$d फोटोहरू</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d फोटो</item>
+        <item quantity="other">%1$d फोटोहरू</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d सेकेन्ड</item>
+        <item quantity="other">%1$d सेकेन्ड</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d भिडियो</item>
+        <item quantity="other">%1$d भिडियोहरू</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d गीत</item>
+        <item quantity="other">%1$d गीतहरू</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d वस्तु</item>
+        <item quantity="other">%d वस्तुहरू</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d प्लेलिस्ट</item>
+        <item quantity="other">%d प्लेलिस्टहरू</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d गीत</item>
+        <item quantity="other">%d गीतहरू</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d भिडियो</item>
+        <item quantity="other">%d भिडियोहरू</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d सबफोल्डर</item>
+        <item quantity="other">%1$d सबफोल्डरहरू</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d भिडियो</item>
+        <item quantity="other">%1$d भिडियोहरू</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d भिडियो थपियो</item>
+        <item quantity="other">%1$d भिडियोहरू थपिए</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d भिडियो</item>
+        <item quantity="other">%1$d भिडियोहरू</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d क्लिप</item>
+        <item quantity="other">%d क्लिप</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d फोटो वा भिडियो</item>
+        <item quantity="other">%d फोटो वा भिडियो</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d फोटो</item>
+        <item quantity="other">%d फोटो</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">करिब %d सेकेन्ड बाँकी</item>
+        <item quantity="other">करिब %d सेकेन्ड बाँकी</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d गीत</item>
+        <item quantity="other">%d गीत</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">%d क्लिप पढिँदैछ</item>
+        <item quantity="other">%d क्लिप पढिँदैछन्</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">%d फोटो पढिँदैछ</item>
+        <item quantity="other">%d फोटो पढिँदैछन्</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d भिडियो</item>
+        <item quantity="other">%d भिडियो</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d भिडियो</item>
+        <item quantity="other">%d भिडियो</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">%d सुरक्षित स्टाटस खाली गर्ने?</item>
+        <item quantity="other">%d सुरक्षित स्टाटसहरू खाली गर्ने?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d घण्टा</item>
+        <item quantity="other">%d घण्टा</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d मिनेट</item>
+        <item quantity="other">%d मिनेट</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d वस्तु</item>
+        <item quantity="other">%d वस्तुहरू</item>
+    </plurals>
+</resources>

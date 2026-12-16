@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="country_names">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>עברית</item>
+        <item>한국어</item>
+        <item>čeština</item>
+        <item>Polskie</item>
+        <item>Ελληνικά</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Türkçe</item>
+        <item>українська</item>
+        <item>svenska</item>
+        <item>Tiếng Việt</item>
+        <item>Filipino</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>ਪੰਜਾਬੀ</item>
+        <item>മലയാളം</item>
+        <item>ಕನ್ನಡ</item>
+        <item>ગુજરાતી</item>
+        <item>Azərbaycanca</item>
+        <item>Català</item>
+        <item>Dansk</item>
+        <item>Eesti</item>
+        <item>Euskara</item>
+        <item>Hrvatski</item>
+        <item>Latviešu</item>
+        <item>Norsk</item>
+        <item>OShqip</item>
+        <item>Slovenčina</item>
+        <item>Slovenščina</item>
+        <item>Suomi</item>
+        <item>Tagalog</item>
+        <item>Беларуская</item>
+        <item>Български</item>
+        <item>Српски</item>
+        <item>татар теле</item>
+        <item>فارسی</item>
+        <item> کوردی</item>
+        <item>नेपाली</item>
+        <item>मैथिली</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>ພາສາລາວ</item>
+        <item>မြန်မာဘာသာ</item>
+    </array>
+    <array name="decoder">
+        <item>Yazılım Çözücü</item>
+        <item>Donanım Kod Çözücü</item>
+    </array>
+    <array name="default_decoder_list">
+        <item>Otomatik</item>
+        <item>Donanım (HW)</item>
+        <item>Yazılım (SW)</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0,25x</item>
+        <item>0,5x</item>
+        <item>0,75x</item>
+        <item>Normal</item>
+        <item>1,25x</item>
+        <item>1,5x</item>
+        <item>2x</item>
+    </array>
+    <array name="gesture_sensitivity_list">
+        <item>Düşük</item>
+        <item>Orta</item>
+        <item>Yüksek</item>
+    </array>
+    <array name="ijk_dual_audio_language_name">
+        <item>İngilizce (ABD)</item>
+        <item>Endonezce</item>
+        <item>İspanyolca</item>
+        <item>Tayca</item>
+        <item>Fransızca</item>
+        <item>Portekizce</item>
+        <item>Arapça</item>
+        <item>Hintçe</item>
+        <item>Rusça</item>
+        <item>Malayca</item>
+        <item>Romence</item>
+        <item>İtalyanca</item>
+        <item>Çince</item>
+        <item>Çince (Geleneksel)</item>
+        <item>Almanca</item>
+        <item>Afrikaans</item>
+        <item>Bengalce</item>
+        <item>Japonca</item>
+        <item>Marathice</item>
+        <item>Svahili</item>
+        <item>Zuluca</item>
+        <item>Urduca</item>
+        <item>Korece</item>
+    </array>
+    <array name="music_audio_balance_list">
+        <item>Sol</item>
+        <item>Ortada</item>
+        <item>Sağ</item>
+    </array>
+    <array name="music_duration_list">
+        <item>Hiçbiri</item>
+        <item>30 saniye</item>
+        <item>60 saniye</item>
+        <item>90 saniye</item>
+        <item>120 saniye</item>
+    </array>
+    <array name="music_skip_interval_list">
+        <item>5 sn</item>
+        <item>10 sn</item>
+        <item>15 sn</item>
+        <item>30 sn</item>
+    </array>
+    <array name="music_sleep_timer_list">
+        <item>Kapalı</item>
+        <item>15 dk</item>
+        <item>30 dk</item>
+        <item>45 dk</item>
+        <item>60 dk</item>
+    </array>
+    <array name="orientation_list">
+        <item>Sensör</item>
+        <item>Manzara</item>
+        <item>Vesika</item>
+    </array>
+    <array name="resume_list">
+        <item>Tüm videoların özeti</item>
+        <item>1 dakikadan uzun videoların özeti</item>
+        <item>5 dakikadan uzun videoların özeti</item>
+        <item>Devam asla</item>
+    </array>
+    <array name="reverb_arrays">
+        <item>Yok</item>
+        <item>Küçük Oda</item>
+        <item>Orta Oda</item>
+        <item>Büyük Oda</item>
+        <item>Orta Salon</item>
+        <item>Büyük Salon</item>
+        <item>Plaka</item>
+    </array>
+    <array name="skip_list">
+        <item>Hiçbiri</item>
+        <item>10 saniye</item>
+        <item>15 saniye</item>
+        <item>20 saniye</item>
+        <item>25 saniye</item>
+        <item>30 saniye</item>
+        <item>35 saniye</item>
+    </array>
+    <array name="starting_level_list">
+        <item>Varsayılan</item>
+        <item>Son kullanılan</item>
+    </array>
+    <array name="subtitle_language_name">
+        <item>English(US)</item>
+        <item>Indonesia</item>
+        <item>Española</item>
+        <item>ไทย</item>
+        <item>français</item>
+        <item>Portuguese</item>
+        <item>عربى</item>
+        <item>हिंदी</item>
+        <item>русский</item>
+        <item>Melayu</item>
+        <item>Română</item>
+        <item>italiano</item>
+        <item>中国（简体）</item>
+        <item>中國（繁體）</item>
+        <item>Deutsche</item>
+        <item>Afrikaans</item>
+        <item>বাংলা</item>
+        <item>日本語</item>
+        <item>मराठी</item>
+        <item>Kiswahili</item>
+        <item>IsiZulu</item>
+        <item>اردو</item>
+        <item>한국어</item>
+    </array>
+    <array name="videourl_filters">
+        <item>mp4</item>
+        <item>video</item>
+        <item>mov</item>
+        <item>wmv</item>
+        <item>avi</item>
+        <item>flv</item>
+        <item>mp3</item>
+    </array>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rocks.themelibrary.CustomRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bannerLayoutC"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginLeft="@dimen/spacing8"
+    android:layout_marginRight="@dimen/spacing8"
+    android:layout_marginHorizontal="@dimen/spacing8">
+    <com.rocks.themelibrary.ui.RoundCornerImageView
+        android:id="@+id/bannerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:scaleType="centerCrop"
+        android:layout_centerHorizontal="true"
+        app:corner_radius="8dp"/>
+    <ImageView
+        android:id="@+id/bannerCross"
+        android:background="?attr/selectableItemBackground"
+        android:padding="8dp"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="8dp"
+        android:src="@drawable/back_ovel"
+        android:rotation="-180"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_alignEnd="@+id/bannerLayout"/>
+</com.rocks.themelibrary.CustomRelativeLayout>

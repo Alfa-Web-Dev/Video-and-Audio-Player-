@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/yt_cat_detail_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/size_48"
+        app:titleTextAppearance="@style/Toolbar.TitleText">
+        <LinearLayout
+            android:layout_gravity="end|center_vertical"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/img_search"
+                android:layout_width="@dimen/spacing24"
+                android:layout_height="@dimen/spacing24"
+                android:src="?attr/action_search_image"
+                app:tint="?attr/menu_item_tint_color"/>
+            <ImageView
+                android:id="@+id/img_fav"
+                android:layout_width="@dimen/spacing24"
+                android:layout_height="@dimen/spacing24"
+                android:src="@drawable/fav_icon_grey"
+                android:layout_marginStart="@dimen/spacing16"
+                android:layout_marginEnd="@dimen/spacing16"
+                app:tint="?attr/menu_item_tint_color"/>
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+    <FrameLayout
+        android:id="@+id/category_detail_fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</LinearLayout>

@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.rocks.music.videoplayer'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.rocks.music.videoplayer'
+        minSdk 24
+        targetSdk 36
+        versionCode 1220
+        versionName 'v12.1.486'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Dependency declarations and original Gradle modules were not recoverable
+// from the APK. This scaffold is intentionally not marked build-verified.

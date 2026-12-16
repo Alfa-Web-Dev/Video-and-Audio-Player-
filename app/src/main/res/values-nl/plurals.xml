@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">1 nummer is verwijderd.</item>
+        <item quantity="other">%d nummers zijn verwijderd.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 nummer toegevoegd aan de afspeellijst.</item>
+        <item quantity="other">%d nummers toegevoegd aan de afspeellijst.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 nummer toegevoegd aan wachtrij.</item>
+        <item quantity="other">%d nummers toegevoegd aan afspeellijst.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d kanaal</item>
+        <item quantity="other">%1$d kanalen</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">Geniet %1$s dag zonder advertenties</item>
+        <item quantity="other">Geniet %1$s dagen zonder advertenties</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Dankzij de uitnodiging van je vriend krijg je %1$s dag zonder advertenties</item>
+        <item quantity="other">Dankzij de uitnodiging van je vriend krijg je %1$s dagen zonder advertenties</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Je hebt %1$s munt verdiend</item>
+        <item quantity="other">Je hebt %1$s munten verdiend</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">%d seconde vooruitspoelen</item>
+        <item quantity="other">%d seconden vooruitspoelen</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">%d seconde terugspoelen</item>
+        <item quantity="other">%d seconden terugspoelen</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d video</item>
+        <item quantity="other">%1$s · %2$d video&apos;s</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">%1$d afbeelding groter dan %2$s kan worden opgeruimd</item>
+        <item quantity="other">%1$d afbeeldingen groter dan %2$s kunnen worden opgeruimd</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d foto groter dan %2$s</item>
+        <item quantity="other">%1$d foto&apos;s groter dan %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">%1$d video groter dan %2$s kan worden opgeruimd</item>
+        <item quantity="other">%1$d video&apos;s groter dan %2$s kunnen worden opgeruimd</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d video groter dan %2$s</item>
+        <item quantity="other">%1$d video&apos;s groter dan %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d mediabestand</item>
+        <item quantity="other">%1$d mediabestanden</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nieuwe melding</item>
+        <item quantity="other">%d nieuwe meldingen</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d nummer</item>
+        <item quantity="other">%1$d nummers</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">%1$d nieuwe foto toegevoegd</item>
+        <item quantity="other">%1$d nieuwe foto&apos;s toegevoegd</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foto&apos;s</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="other">%1$d foto&apos;s</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d seconde</item>
+        <item quantity="other">%1$d seconden</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video&apos;s</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d nummer</item>
+        <item quantity="other">%1$d nummers</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d afspeellijst</item>
+        <item quantity="other">%d afspeellijsten</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d nummer</item>
+        <item quantity="other">%d nummers</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video&apos;s</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d submap</item>
+        <item quantity="other">%1$d submappen</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video&apos;s</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">%1$d video toegevoegd</item>
+        <item quantity="other">%1$d video&apos;s toegevoegd</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d video</item>
+        <item quantity="other">%1$d video&apos;s</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">%d clip</item>
+        <item quantity="other">%d clips</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">%d foto of video</item>
+        <item quantity="other">%d foto&apos;s of video&apos;s</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d foto&apos;s</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Nog ongeveer %d seconde</item>
+        <item quantity="other">Nog ongeveer %d seconden</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">%d nummer</item>
+        <item quantity="other">%d nummers</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">%d clip lezen</item>
+        <item quantity="other">%d clips lezen</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">%d foto lezen</item>
+        <item quantity="other">%d foto&apos;s lezen</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video&apos;s</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video&apos;s</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagen</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">%d opgeslagen status wissen?</item>
+        <item quantity="other">%d opgeslagen statussen wissen?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d uur</item>
+        <item quantity="other">%d uur</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d minuut</item>
+        <item quantity="other">%d minuten</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+</resources>

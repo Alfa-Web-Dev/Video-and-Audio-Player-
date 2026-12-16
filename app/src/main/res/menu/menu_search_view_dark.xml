@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="?attr/action_search_image"
+        android:id="@+id/action_search"
+        android:title="@string/search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:iconTint="@color/white"
+        app:showAsAction="collapseActionView|ifRoom"/>
+    <item
+        android:icon="?attr/shuffle_icon"
+        android:id="@+id/action_shuffle"
+        android:orderInCategory="100"
+        android:title="@string/shuffle_all"
+        app:iconTint="@color/white"
+        app:showAsAction="always"/>
+</menu>

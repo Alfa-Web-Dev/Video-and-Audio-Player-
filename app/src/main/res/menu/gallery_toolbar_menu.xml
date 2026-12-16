@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/gallery_ic_clean_line"
+        android:id="@+id/action_gallery_clean"
+        android:title="@string/clean"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/gallery_ic_crop_line"
+        android:id="@+id/action_gallery_crop"
+        android:title="@string/crop"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/gallery_ic_camera_line"
+        android:id="@+id/action_gallery_camera"
+        android:title="@string/permissions_toast_text_camera"
+        app:iconTint="?attr/menu_item_tint_color"
+        app:showAsAction="always"/>
+</menu>

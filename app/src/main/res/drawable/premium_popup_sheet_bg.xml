@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="28dp"
+                android:topRightRadius="28dp"/>
+            <solid android:color="#0c0a16"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="top|left"
+        android:left="-70dp"
+        android:top="-70dp">
+        <shape android:shape="oval">
+            <size
+                android:height="230dp"
+                android:width="230dp"/>
+            <gradient
+                android:startColor="#663f1c7a"
+                android:endColor="@android:color/transparent"
+                android:angle="0"
+                android:type="radial"
+                android:gradientRadius="115dp"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="top|right"
+        android:top="-55dp"
+        android:right="-60dp">
+        <shape android:shape="oval">
+            <size
+                android:height="220dp"
+                android:width="220dp"/>
+            <gradient
+                android:startColor="#554f351b"
+                android:endColor="@android:color/transparent"
+                android:angle="0"
+                android:type="radial"
+                android:gradientRadius="110dp"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="bottom|left"
+        android:left="-80dp"
+        android:bottom="-80dp">
+        <shape android:shape="oval">
+            <size
+                android:height="260dp"
+                android:width="260dp"/>
+            <gradient
+                android:startColor="#331e1346"
+                android:endColor="@android:color/transparent"
+                android:angle="0"
+                android:type="radial"
+                android:gradientRadius="130dp"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="bottom|right"
+        android:right="-60dp"
+        android:bottom="-70dp">
+        <shape android:shape="oval">
+            <size
+                android:height="320dp"
+                android:width="320dp"/>
+            <gradient
+                android:startColor="#8a6617d8"
+                android:endColor="@android:color/transparent"
+                android:angle="0"
+                android:type="radial"
+                android:gradientRadius="160dp"
+                android:centerColor="#404b1498"/>
+        </shape>
+    </item>
+</layer-list>

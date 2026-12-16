@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/profile_image"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginTop="44dp"
+        android:src="0x7f080dcd"
+        android:scaleType="fitCenter"/>
+    <TextView
+        android:textSize="28sp"
+        android:textColor="?attr/textcolorsecondrycustom"
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/profile_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:text="@string/enter_your_pin"
+        android:maxLines="1"
+        android:fontFamily="sans-serif-thin"/>
+    <TextView
+        android:textSize="@dimen/text_big"
+        android:textStyle="bold"
+        android:textColor="@color/nit_common_color"
+        android:gravity="center"
+        android:id="@+id/forgetpin"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:text="@string/FORGET_PIN"/>
+</LinearLayout>

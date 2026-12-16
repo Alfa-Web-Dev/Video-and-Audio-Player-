@@ -1,0 +1,13 @@
+package com.google.android.gms.internal.cast;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class zzrq {
+    public static final /* synthetic */ int zza = 0;
+    private static volatile int zzb = 100;
+
+    static {
+    }
+
+    /* synthetic */ zzrq(zzrp r3) {
+    }
+}

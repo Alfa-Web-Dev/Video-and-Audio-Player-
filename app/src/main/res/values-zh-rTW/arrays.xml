@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="country_names">
+        <item>英語（美國）</item>
+        <item>印尼</item>
+        <item>西班牙</item>
+        <item>ไทย</item>
+        <item>法國人</item>
+        <item>葡萄牙語</item>
+        <item>噗噗噗</item>
+        <item>हिंदी</item>
+        <item>俄羅斯</item>
+        <item>馬來語</item>
+        <item>羅馬語</item>
+        <item>義大利語</item>
+        <item>中國（簡體）</item>
+        <item>中國（繁體）</item>
+        <item>德文</item>
+        <item>南非荷蘭語</item>
+        <item>বাংলা</item>
+        <item>日本</item>
+        <item>मराठी</item>
+        <item>斯瓦希里語</item>
+        <item>伊西祖魯語</item>
+        <item>阿魯多</item>
+        <item>奧古斯都</item>
+        <item>한국어</item>
+        <item>切什蒂納</item>
+        <item>波蘭</item>
+        <item>Ελλnνικά</item>
+        <item>馬札爾人</item>
+        <item>荷蘭</item>
+        <item>圖爾克切</item>
+        <item>Країнська</item>
+        <item>斯文斯卡</item>
+        <item>越南</item>
+        <item>菲律賓人</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>ਪੰਜਾਬੀ</item>
+        <item>മലയാളം</item>
+        <item>ಕನ್ನಡ</item>
+        <item>ગુજરાતી</item>
+        <item>阿茲爾拜坎卡</item>
+        <item>加泰隆尼亞</item>
+        <item>丹麥語</item>
+        <item>埃斯蒂</item>
+        <item>巴斯克語</item>
+        <item>赫爾瓦茨基</item>
+        <item>拉脫維蘇</item>
+        <item>挪威語</item>
+        <item>奧什奇普</item>
+        <item>斯洛維尼亞</item>
+        <item>斯洛維尼亞</item>
+        <item>芬蘭</item>
+        <item>他加祿語</item>
+        <item>Беларуская</item>
+        <item>Български</item>
+        <item>Српски</item>
+        <item>塔塔爾·泰萊</item>
+        <item>阿爾斯</item>
+        <item>烏魯木齊</item>
+        <item>नेपाली</item>
+        <item>मैथिली</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>ພາສາລາວ</item>
+        <item>မြန်မာဘာသာ</item>
+    </array>
+    <array name="decoder">
+        <item>軟體解碼器</item>
+        <item>硬體解碼器</item>
+    </array>
+    <array name="default_decoder_list">
+        <item>汽車</item>
+        <item>硬體（HW）</item>
+        <item>軟體（軟體）</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0.25 倍</item>
+        <item>0.5 倍</item>
+        <item>0.75 倍</item>
+        <item>正常</item>
+        <item>1.25 倍</item>
+        <item>1.5 倍</item>
+        <item>2 倍</item>
+    </array>
+    <array name="gesture_sensitivity_list">
+        <item>低的</item>
+        <item>中等的</item>
+        <item>高的</item>
+    </array>
+    <array name="ijk_dual_audio_language_name">
+        <item>英語（美國）</item>
+        <item>印尼</item>
+        <item>西班牙語</item>
+        <item>泰國</item>
+        <item>法語</item>
+        <item>葡萄牙語</item>
+        <item>阿拉伯</item>
+        <item>印地語</item>
+        <item>俄文</item>
+        <item>馬來語</item>
+        <item>羅馬尼亞</item>
+        <item>義大利人</item>
+        <item>中國</item>
+        <item>中國（繁體）</item>
+        <item>德文</item>
+        <item>南非荷蘭語</item>
+        <item>孟加拉</item>
+        <item>日本人</item>
+        <item>馬拉地語</item>
+        <item>斯瓦希里語</item>
+        <item>伊西祖魯語</item>
+        <item>烏爾都語</item>
+        <item>韓國人</item>
+    </array>
+    <array name="music_audio_balance_list">
+        <item>左邊</item>
+        <item>居中</item>
+        <item>正確的</item>
+    </array>
+    <array name="music_duration_list">
+        <item>無</item>
+        <item>30 秒</item>
+        <item>60 秒</item>
+        <item>90 秒</item>
+        <item>120 秒</item>
+    </array>
+    <array name="music_skip_interval_list">
+        <item>5秒</item>
+        <item>10秒</item>
+        <item>15秒</item>
+        <item>30秒</item>
+    </array>
+    <array name="music_sleep_timer_list">
+        <item>離開</item>
+        <item>15分鐘</item>
+        <item>30分鐘</item>
+        <item>45分鐘</item>
+        <item>60分鐘</item>
+    </array>
+    <array name="orientation_list">
+        <item>感應器</item>
+        <item>橫向</item>
+        <item>縱向</item>
+    </array>
+    <array name="resume_list">
+        <item>所有影片繼續播放</item>
+        <item>繼續播放超過 1 分鐘的影片</item>
+        <item>繼續播放超過 5 分鐘的影片</item>
+        <item>從不繼續播放</item>
+    </array>
+    <array name="reverb_arrays">
+        <item>沒有任何</item>
+        <item>小房間</item>
+        <item>中型房</item>
+        <item>大房間</item>
+        <item>中廳</item>
+        <item>大廳</item>
+        <item>盤子</item>
+    </array>
+    <array name="skip_list">
+        <item>無</item>
+        <item>10 秒</item>
+        <item>15 秒</item>
+        <item>20 秒</item>
+        <item>25 秒</item>
+        <item>30 秒</item>
+        <item>35 秒</item>
+    </array>
+    <array name="starting_level_list">
+        <item>預設</item>
+        <item>上次使用</item>
+    </array>
+    <array name="subtitle_language_name">
+        <item>英語（美國）</item>
+        <item>印尼</item>
+        <item>西班牙</item>
+        <item>ไทย</item>
+        <item>法國人</item>
+        <item>葡萄牙語</item>
+        <item>噗噗噗</item>
+        <item>हिंदी</item>
+        <item>俄羅斯</item>
+        <item>馬來語</item>
+        <item>羅馬語</item>
+        <item>義大利語</item>
+        <item>中國（簡體）</item>
+        <item>中國（繁體）</item>
+        <item>德文</item>
+        <item>南非荷蘭語</item>
+        <item>বাংলা</item>
+        <item>日本語</item>
+        <item>मराठी</item>
+        <item>斯瓦希里語</item>
+        <item>伊西祖魯語</item>
+        <item>阿魯多</item>
+        <item>한국어</item>
+    </array>
+    <array name="videourl_filters">
+        <item>mp4</item>
+        <item>影片</item>
+        <item>移動</item>
+        <item>音樂影片</item>
+        <item>影片</item>
+        <item>電影</item>
+        <item>mp3</item>
+    </array>
+</resources>

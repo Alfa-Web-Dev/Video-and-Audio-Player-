@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:background="?attr/selectableItemBackground"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:paddingStart="16dp">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/icon"
+        android:background="@drawable/folder_item_bg"
+        android:padding="10dp"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:src="@drawable/folder_home_img"/>
+    <ImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/thumb"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/bt_nav_video_h"/>
+    <LinearLayout
+        android:layout_gravity="center_vertical"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp">
+        <TextView
+            android:textSize="14sp"
+            android:textColor="?attr/textcolorprimarycustom"
+            android:id="@+id/titile"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:textAlignment="viewStart"
+            app:fontFamily="@font/poppins_medium"/>
+        <TextView
+            android:textSize="11sp"
+            android:textColor="@color/material_gray_500"
+            android:id="@+id/subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="4dp"
+            android:textAlignment="viewStart"/>
+    </LinearLayout>
+</LinearLayout>

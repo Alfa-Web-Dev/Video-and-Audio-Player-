@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="12dp"
+        android:textColor="?attr/textcolorprimarycustom"
+        android:id="@+id/popular_Categories"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/popular_categories"
+        android:fontFamily="@font/poppins_medium"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:orientation="vertical"
+        android:id="@+id/rv_yt_categories"
+        android:paddingLeft="@dimen/spacing10"
+        android:paddingRight="@dimen/spacing10"
+        android:paddingBottom="40dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:paddingHorizontal="@dimen/spacing10"
+        app:layoutManager="com.rocks.themelibrary.WrappableGridLayoutManager"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/popular_Categories"
+        app:spanCount="2"/>
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/image_empty_categories"
+        android:background="@color/transparent"
+        android:visibility="gone"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:src="@drawable/youtube_zrp"
+        android:scaleType="centerInside"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

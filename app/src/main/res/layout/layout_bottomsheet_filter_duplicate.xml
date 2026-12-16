@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.rocks.themelibrary.CustomRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="14dp">
+    <ImageView
+        android:id="@+id/image_duplicate"
+        android:layout_width="60dp"
+        android:layout_height="60dp"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="8dp"
+        android:layout_toStartOf="@+id/duplicate_checkbox"
+        android:layout_toEndOf="@+id/image_duplicate">
+        <TextView
+            android:textSize="13sp"
+            android:id="@+id/duplicate_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:fontFamily="?attr/textcolorprimarycustom"
+            app:fontFamily="@font/poppins_medium"/>
+        <TextView
+            android:textSize="11sp"
+            android:ellipsize="end"
+            android:id="@+id/duplicate_path"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:fontFamily="?attr/textcolorsecondrycustom"
+            android:layout_marginEnd="12dp"
+            app:fontFamily="@font/poppins_medium"/>
+    </LinearLayout>
+    <com.rocks.themelibrary.ui.CheckView
+        android:id="@+id/duplicate_checkbox"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/spacing8"
+        android:layout_alignParentEnd="true"/>
+</com.rocks.themelibrary.CustomRelativeLayout>

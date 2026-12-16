@@ -1,0 +1,21 @@
+package androidx.media3.extractor.mp4;
+
+import androidx.media3.common.util.UnstableApi;
+import androidx.media3.extractor.SniffFailure;
+
+/* JADX INFO: loaded from: classes2.dex */
+@UnstableApi
+public final class NoDeclaredBrandSniffFailure implements SniffFailure {
+    public static final NoDeclaredBrandSniffFailure INSTANCE = null;
+
+    static {
+        INSTANCE = new NoDeclaredBrandSniffFailure();
+    }
+
+    private NoDeclaredBrandSniffFailure() {
+    }
+
+    public String toString() {
+        return "NoDeclaredBrand";
+    }
+}

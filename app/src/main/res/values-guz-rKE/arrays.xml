@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="decoder">
+        <item>Mchezaji wa S/W</item>
+        <item>Mchezaji wa H/W</item>
+    </array>
+    <array name="music_duration_list">
+        <item>Hakuna</item>
+        <item>Sekunde 30</item>
+        <item>Sekunde 60</item>
+        <item>Sekunde 90</item>
+        <item>Sekunde 120</item>
+    </array>
+    <array name="orientation_list">
+        <item>Sensor</item>
+        <item>Mandhari</item>
+        <item>Wima</item>
+    </array>
+    <array name="resume_list">
+        <item>Rudia kwa video zote</item>
+        <item>Rudia video zinazodumu zaidi ya dakika 1</item>
+        <item>Rudia video zinazodumu zaidi ya dakika 5</item>
+        <item>Rudia kamwe</item>
+    </array>
+    <array name="skip_list">
+        <item>Hakuna</item>
+        <item>Sekunde 10</item>
+        <item>Sekunde 15</item>
+        <item>Sekunde 20</item>
+        <item>Sekunde 25</item>
+        <item>Sekunde 30</item>
+        <item>Sekunde 35</item>
+    </array>
+</resources>

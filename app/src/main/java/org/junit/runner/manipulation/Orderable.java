@@ -1,0 +1,5 @@
+package org.junit.runner.manipulation;
+
+/* JADX INFO: loaded from: classes3.dex */
+public interface Orderable extends Sortable {
+}

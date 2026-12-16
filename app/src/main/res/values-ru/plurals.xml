@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtracksdeleted">
+        <item quantity="one">Удалена 1 песня.</item>
+        <item quantity="few">Удалено песен: %d.</item>
+        <item quantity="many">Удалено песен: %d.</item>
+        <item quantity="other">Удалено песен: %d.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">1 песня добавлена в плейлист.</item>
+        <item quantity="few">%d песни добавлены в плейлист.</item>
+        <item quantity="many">%d песен добавлено в плейлист.</item>
+        <item quantity="other">%d песен добавлено в плейлист.</item>
+    </plurals>
+    <plurals name="NNNtrackstoqueue">
+        <item quantity="one">1 песня добавлена в очередь.</item>
+        <item quantity="few">%d песни добавлено в плейлист.</item>
+        <item quantity="many">%d песен добавлено в плейлист.</item>
+        <item quantity="other">%d песни добавлено в плейлист.</item>
+    </plurals>
+    <plurals name="audio_channels_count">
+        <item quantity="one">%1$d канал</item>
+        <item quantity="few">%1$d канала</item>
+        <item quantity="many">%1$d каналов</item>
+        <item quantity="other">%1$d канала</item>
+    </plurals>
+    <plurals name="core_days_count">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="core_enjoy_days_ad_free">
+        <item quantity="one">%1$s день без рекламы</item>
+        <item quantity="few">%1$s дня без рекламы</item>
+        <item quantity="many">%1$s дней без рекламы</item>
+        <item quantity="other">%1$s дня без рекламы</item>
+    </plurals>
+    <plurals name="core_referral_rewarded_ad_free_days">
+        <item quantity="one">Благодаря приглашению друга вы получили %1$s день без рекламы</item>
+        <item quantity="few">Благодаря приглашению друга вы получили %1$s дня без рекламы</item>
+        <item quantity="many">Благодаря приглашению друга вы получили %1$s дней без рекламы</item>
+        <item quantity="other">Благодаря приглашению друга вы получили %1$s дня без рекламы</item>
+    </plurals>
+    <plurals name="core_you_have_earned_coins">
+        <item quantity="one">Вы заработали %1$s монету</item>
+        <item quantity="few">Вы заработали %1$s монеты</item>
+        <item quantity="many">Вы заработали %1$s монет</item>
+        <item quantity="other">Вы заработали %1$s монеты</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">%d элемент</item>
+        <item quantity="few">%d элемента</item>
+        <item quantity="many">%d элементов</item>
+        <item quantity="other">%d элемента</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Перемотать на %d секунду вперед</item>
+        <item quantity="few">Перемотать на %d секунды вперед</item>
+        <item quantity="many">Перемотать на %d секунд вперед</item>
+        <item quantity="other">Перемотать на %d секунды вперед</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Перемотать на %d секунду назад</item>
+        <item quantity="few">Перемотать на %d секунды назад</item>
+        <item quantity="many">Перемотать на %d секунд назад</item>
+        <item quantity="other">Перемотать на %d секунды назад</item>
+    </plurals>
+    <plurals name="home_overview_layout_videos">
+        <item quantity="one">%1$s · %2$d видео</item>
+        <item quantity="few">%1$s · %2$d видео</item>
+        <item quantity="many">%1$s · %2$d видео</item>
+        <item quantity="other">%1$s · %2$d видео</item>
+    </plurals>
+    <plurals name="large_images_can_be_cleaned">
+        <item quantity="one">Можно очистить %1$d изображение размером более %2$s</item>
+        <item quantity="few">Можно очистить %1$d изображения размером более %2$s</item>
+        <item quantity="many">Можно очистить %1$d изображений размером более %2$s</item>
+        <item quantity="other">Можно очистить %1$d изображения размером более %2$s</item>
+    </plurals>
+    <plurals name="large_photos_count_over_size">
+        <item quantity="one">%1$d фото больше %2$s</item>
+        <item quantity="few">%1$d фото больше %2$s</item>
+        <item quantity="many">%1$d фото больше %2$s</item>
+        <item quantity="other">%1$d фото больше %2$s</item>
+    </plurals>
+    <plurals name="large_videos_can_be_cleaned">
+        <item quantity="one">Можно очистить %1$d видео размером более %2$s</item>
+        <item quantity="few">Можно очистить %1$d видео размером более %2$s</item>
+        <item quantity="many">Можно очистить %1$d видео размером более %2$s</item>
+        <item quantity="other">Можно очистить %1$d видео размером более %2$s</item>
+    </plurals>
+    <plurals name="large_videos_count_over_size">
+        <item quantity="one">%1$d видео больше %2$s</item>
+        <item quantity="few">%1$d видео больше %2$s</item>
+        <item quantity="many">%1$d видео больше %2$s</item>
+        <item quantity="other">%1$d видео больше %2$s</item>
+    </plurals>
+    <plurals name="media_files_count">
+        <item quantity="one">%1$d медиафайл</item>
+        <item quantity="few">%1$d медиафайла</item>
+        <item quantity="many">%1$d медиафайлов</item>
+        <item quantity="other">%1$d медиафайла</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d новое уведомление</item>
+        <item quantity="few">%d новых уведомления</item>
+        <item quantity="many">%d новых уведомлений</item>
+        <item quantity="other">%d нового уведомления</item>
+    </plurals>
+    <plurals name="music_count">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d трека</item>
+        <item quantity="many">%1$d треков</item>
+        <item quantity="other">%1$d трека</item>
+    </plurals>
+    <plurals name="new_photos_added_count">
+        <item quantity="one">Добавлено %1$d новое фото</item>
+        <item quantity="few">Добавлено %1$d новых фото</item>
+        <item quantity="many">Добавлено %1$d новых фото</item>
+        <item quantity="other">Добавлено %1$d новых фото</item>
+    </plurals>
+    <plurals name="photo_count">
+        <item quantity="one">%1$d фото</item>
+        <item quantity="few">%1$d фото</item>
+        <item quantity="many">%1$d фото</item>
+        <item quantity="other">%1$d фото</item>
+    </plurals>
+    <plurals name="photos_count_plural">
+        <item quantity="one">%1$d фото</item>
+        <item quantity="few">%1$d фото</item>
+        <item quantity="many">%1$d фото</item>
+        <item quantity="other">%1$d фото</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$d секунда</item>
+        <item quantity="few">%1$d секунды</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунды</item>
+    </plurals>
+    <plurals name="selected_videos_count_caps">
+        <item quantity="one">%1$d видео</item>
+        <item quantity="few">%1$d видео</item>
+        <item quantity="many">%1$d видео</item>
+        <item quantity="other">%1$d видео</item>
+    </plurals>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d песня</item>
+        <item quantity="few">%1$d песни</item>
+        <item quantity="many">%1$d песен</item>
+        <item quantity="other">%1$d песни</item>
+    </plurals>
+    <plurals name="sp_items">
+        <item quantity="one">%d элемент</item>
+        <item quantity="few">%d элемента</item>
+        <item quantity="many">%d элементов</item>
+        <item quantity="other">%d элементов</item>
+    </plurals>
+    <plurals name="sp_playlists_count">
+        <item quantity="one">%d плейлист</item>
+        <item quantity="few">%d плейлиста</item>
+        <item quantity="many">%d плейлистов</item>
+        <item quantity="other">%d плейлиста</item>
+    </plurals>
+    <plurals name="sp_songs">
+        <item quantity="one">%d песня</item>
+        <item quantity="few">%d песни</item>
+        <item quantity="many">%d песен</item>
+        <item quantity="other">%d песен</item>
+    </plurals>
+    <plurals name="sp_videos">
+        <item quantity="one">%d видео</item>
+        <item quantity="few">%d видео</item>
+        <item quantity="many">%d видео</item>
+        <item quantity="other">%d видео</item>
+    </plurals>
+    <plurals name="subfolders_count">
+        <item quantity="one">%1$d подпапка</item>
+        <item quantity="few">%1$d подпапки</item>
+        <item quantity="many">%1$d подпапок</item>
+        <item quantity="other">%1$d подпапки</item>
+    </plurals>
+    <plurals name="video_count">
+        <item quantity="one">%1$d видео</item>
+        <item quantity="few">%1$d видео</item>
+        <item quantity="many">%1$d видео</item>
+        <item quantity="other">%1$d видео</item>
+    </plurals>
+    <plurals name="videos_added_count">
+        <item quantity="one">Добавлено %1$d видео</item>
+        <item quantity="few">Добавлено %1$d видео</item>
+        <item quantity="many">Добавлено %1$d видео</item>
+        <item quantity="other">Добавлено %1$d видео</item>
+    </plurals>
+    <plurals name="videos_count_plural">
+        <item quantity="one">%1$d видео</item>
+        <item quantity="few">%1$d видео</item>
+        <item quantity="many">%1$d видео</item>
+        <item quantity="other">%1$d видео</item>
+    </plurals>
+    <plurals name="vs_clips">
+        <item quantity="one">Клипов: %d</item>
+        <item quantity="other">Клипов: %d</item>
+    </plurals>
+    <plurals name="vs_media">
+        <item quantity="one">Фото или видео: %d</item>
+        <item quantity="other">Фото или видео: %d</item>
+    </plurals>
+    <plurals name="vs_photos">
+        <item quantity="one">Фото: %d</item>
+        <item quantity="other">Фото: %d</item>
+    </plurals>
+    <plurals name="vs_seconds_left">
+        <item quantity="one">Осталось примерно %d с</item>
+        <item quantity="other">Осталось примерно %d с</item>
+    </plurals>
+    <plurals name="vs_songs_count">
+        <item quantity="one">Песен: %d</item>
+        <item quantity="other">Песен: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_clips">
+        <item quantity="one">Читаем клипы: %d</item>
+        <item quantity="other">Читаем клипы: %d</item>
+    </plurals>
+    <plurals name="vs_step_reading_photos">
+        <item quantity="one">Читаем фото: %d</item>
+        <item quantity="other">Читаем фото: %d</item>
+    </plurals>
+    <plurals name="vs_videos">
+        <item quantity="one">Видео: %d</item>
+        <item quantity="other">Видео: %d</item>
+    </plurals>
+    <plurals name="vs_videos_count">
+        <item quantity="one">Видео: %d</item>
+        <item quantity="other">Видео: %d</item>
+    </plurals>
+    <plurals name="wp_auto_clean_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="wp_auto_clean_decision_title_count">
+        <item quantity="one">Очистить %d сохранённый статус?</item>
+        <item quantity="few">Очистить %d сохранённых статуса?</item>
+        <item quantity="many">Очистить %d сохранённых статусов?</item>
+        <item quantity="other">Очистить %d сохранённого статуса?</item>
+    </plurals>
+    <plurals name="wp_auto_clean_hours">
+        <item quantity="one">%d час</item>
+        <item quantity="few">%d часа</item>
+        <item quantity="many">%d часов</item>
+        <item quantity="other">%d часа</item>
+    </plurals>
+    <plurals name="wp_auto_clean_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+    <plurals name="wp_folder_item_count">
+        <item quantity="one">%d элемент</item>
+        <item quantity="few">%d элемента</item>
+        <item quantity="many">%d элементов</item>
+        <item quantity="other">%d элемента</item>
+    </plurals>
+</resources>

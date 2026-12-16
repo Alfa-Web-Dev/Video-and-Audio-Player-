@@ -1,0 +1,25 @@
+package com.google.common.hash;
+
+import com.google.common.annotations.GwtIncompatible;
+import java.nio.Buffer;
+
+/* JADX INFO: loaded from: classes4.dex */
+@GwtIncompatible
+@ElementTypesAreNonnullByDefault
+final class Java8Compatibility {
+    static void a(Buffer r3) {
+        r3.clear();
+    }
+
+    static void b(Buffer r3) {
+        r3.flip();
+    }
+
+    static void c(Buffer r3, int r4) {
+        r3.limit(r4);
+    }
+
+    static void d(Buffer r3, int r4) {
+        r3.position(r4);
+    }
+}

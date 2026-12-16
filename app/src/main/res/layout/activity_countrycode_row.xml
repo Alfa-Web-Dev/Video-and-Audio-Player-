@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardview"
+    android:clickable="true"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="4dp"
+    android:layout_marginEnd="4dp"
+    card_view:cardCornerRadius="16dp"
+    card_view:cardElevation="0dp">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:id="@+id/viewtop"
+        android:background="?attr/player_bg"
+        android:padding="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/flag"
+            android:layout_width="24dp"
+            android:layout_height="18dp"
+            android:src="@drawable/country_flag_placeholder"
+            android:scaleType="fitXY"
+            android:contentDescription="@string/flag_content_description"
+            android:layout_marginEnd="12dp"/>
+        <TextView
+            android:textSize="14dp"
+            android:textColor="@color/black"
+            android:id="@+id/name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/sample_language_name"
+            android:layout_weight="1"
+            android:textAlignment="viewStart"
+            android:layout_marginStart="4dp"/>
+        <ImageView
+            android:id="@+id/check_icon"
+            android:visibility="gone"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_right_tick"
+            card_view:tint="?attr/textcolorprimarycustom"/>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
