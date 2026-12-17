@@ -1,9 +1,0 @@
-package org.chromium.support_lib_boundary;
-
-import org.jspecify.annotations.NullMarked;
-
-/* JADX INFO: loaded from: classes7.dex */
-@NullMarked
-public interface VisualStateCallbackBoundaryInterface {
-    void onComplete(long r3);
-}

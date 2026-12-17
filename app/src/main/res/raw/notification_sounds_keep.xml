@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Notification sounds are read by name (NotificationTone.uri), so shrinkResources cannot see
-     that they are used. Keep them. -->
-<resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@raw/notif_smart_alert,@raw/notif_battery_alert,@raw/notif_crystal_tone,@raw/notif_digital_ping,@raw/notif_pop_delight,@raw/notif_soft_melody" />
-

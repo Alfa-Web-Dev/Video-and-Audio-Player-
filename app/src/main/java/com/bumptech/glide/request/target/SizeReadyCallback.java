@@ -1,6 +1,0 @@
-package com.bumptech.glide.request.target;
-
-/* JADX INFO: loaded from: classes2.dex */
-public interface SizeReadyCallback {
-    void d(int r3, int r4);
-}

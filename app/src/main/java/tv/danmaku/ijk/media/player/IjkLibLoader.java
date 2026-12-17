@@ -1,6 +1,0 @@
-package tv.danmaku.ijk.media.player;
-
-/* JADX INFO: loaded from: classes8.dex */
-public interface IjkLibLoader {
-    void loadLibrary(String r3) throws UnsatisfiedLinkError, SecurityException;
-}

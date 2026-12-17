@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<paths>
-    <external-files-path
-        name="vs_exports"
-        path="video_studio/"/>
-    <files-path
-        name="vs_files"
-        path="video_studio/"/>
-</paths>

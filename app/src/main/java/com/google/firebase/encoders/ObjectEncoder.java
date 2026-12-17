@@ -1,6 +1,0 @@
-package com.google.firebase.encoders;
-
-/* JADX INFO: loaded from: classes4.dex */
-public interface ObjectEncoder<T> extends Encoder<T, ObjectEncoderContext> {
-    /* synthetic */ void encode(Object r3, Object r4);
-}

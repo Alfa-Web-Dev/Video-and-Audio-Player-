@@ -1,6 +1,0 @@
-package org.reactivestreams;
-
-/* JADX INFO: loaded from: classes4.dex */
-public interface Publisher<T> {
-    void a(Subscriber r3);
-}
