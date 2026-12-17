@@ -2,6 +2,11 @@ package com.alfawebdev.myplayer
 
 import android.app.PendingIntent
 import android.content.Intent
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import com.alfawebdev.myplayer.eq.EqualizerAudioSink
+import com.alfawebdev.myplayer.eq.EqStore
+import android.content.Context
 import androidx.media3.common.Player
 import android.os.Looper
 import android.os.Handler
@@ -27,8 +32,6 @@ class MusicService : MediaSessionService() {
         sleepAt = 0L
     }
 
-    val audioSessionId: Int get() = exoPlayer?.audioSessionId ?: 0
-
     /** Pauses the music after [minutes]; 0 cancels the timer. */
     fun setSleepTimer(minutes: Int) {
         handler.removeCallbacks(sleep)
@@ -51,7 +54,16 @@ class MusicService : MediaSessionService() {
         setMediaNotificationProvider(
             DefaultMediaNotificationProvider.Builder(this).setNotificationId(2001).build()
         )
-        val player = ExoPlayer.Builder(this)
+        EqStore.load(this)
+        val renderers = object : DefaultRenderersFactory(this) {
+            override fun buildAudioSink(
+                context: Context,
+                enableFloatOutput: Boolean,
+                enableAudioTrackPlaybackParams: Boolean,
+            ): AudioSink? = super.buildAudioSink(context, enableFloatOutput, enableAudioTrackPlaybackParams)
+                ?.let { EqualizerAudioSink(it, EqStore.settings) }
+        }
+        val player = ExoPlayer.Builder(this, renderers)
             .setAudioAttributes(AudioAttributes.DEFAULT, true)
             .setHandleAudioBecomingNoisy(true)
             .setWakeMode(C.WAKE_MODE_LOCAL)

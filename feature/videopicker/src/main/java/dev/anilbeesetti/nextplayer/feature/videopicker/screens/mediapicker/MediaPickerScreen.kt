@@ -170,7 +170,7 @@ internal fun MediaPickerScreenContent(
             state.folderName != null || !selectionManager.isInSelectionMode,
     )
 
-    if (state.folderName == null) {
+    if (state.folderName == null && !showAudio) {
         BindTopLevelFab(
             key = TopLevelFabKey.MEDIA,
             icon = NextIcons.Play,

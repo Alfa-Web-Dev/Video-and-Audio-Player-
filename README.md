@@ -14,5 +14,8 @@ Based on [Next Player](https://github.com/anilbeesetti/nextplayer) by Anil Kumar
 starting from commit 5197261. Changed in December 2026: new name and icon, new About screen links,
 and an added music player.
 
+The 10-band equalizer (`app/src/main/java/com/alfawebdev/myplayer/eq`) comes from
+[PixelPlayer OSS](https://github.com/PixelPlayerHQ/PixelPlayerOSS) by Theo Vilardo, GPL-3.0-or-later.
+
 Licensed under the GNU GPL v3.0 (see `LICENSE`). If you share the app, you must share its source code
 under the same licence.

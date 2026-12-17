@@ -1,12 +1,8 @@
 package com.alfawebdev.myplayer
 
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
-import android.media.audiofx.AudioEffect
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import com.alfawebdev.myplayer.eq.EqualizerSheet
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -101,7 +97,8 @@ fun NowPlayingSheet(
     var showQueue by remember { mutableStateOf(false) }
     var speedMenu by remember { mutableStateOf(false) }
     var sleepMenu by remember { mutableStateOf(false) }
-    val equalizer = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
+    var showEqualizer by remember { mutableStateOf(false) }
+    if (showEqualizer) EqualizerSheet(onDismiss = { showEqualizer = false })
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -206,17 +203,7 @@ fun NowPlayingSheet(
                         }
                     }
                 }
-                Control(NextIcons.MusicEqualizer, "Equalizer") {
-                    val intent = Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL)
-                        .putExtra(AudioEffect.EXTRA_AUDIO_SESSION, MusicService.instance?.audioSessionId ?: 0)
-                        .putExtra(AudioEffect.EXTRA_PACKAGE_NAME, context.packageName)
-                        .putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC)
-                    try {
-                        equalizer.launch(intent)
-                    } catch (e: ActivityNotFoundException) {
-                        toast(context, "This phone has no equalizer app")
-                    }
-                }
+                Control(NextIcons.MusicEqualizer, "Equalizer") { showEqualizer = true }
                 Control(NextIcons.MusicQueue, "Queue", showQueue) { showQueue = !showQueue }
             }
         }

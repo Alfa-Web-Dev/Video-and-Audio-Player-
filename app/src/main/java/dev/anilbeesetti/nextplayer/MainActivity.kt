@@ -316,7 +316,7 @@ fun NavigationLayout(
         block = fabStates::get,
     )
     var displayedFabState by remember { mutableStateOf<TopLevelFabState?>(value = null) }
-    LaunchedEffect(key1 = selectedFabState) { selectedFabState?.let { displayedFabState = it } }
+    LaunchedEffect(key1 = selectedFabState) { displayedFabState = selectedFabState }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(

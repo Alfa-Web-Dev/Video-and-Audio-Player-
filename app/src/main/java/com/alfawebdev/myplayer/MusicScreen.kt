@@ -124,6 +124,7 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
     var sortBy by rememberSaveable { mutableStateOf(SortBy.TITLE) }
     var hideShort by remember { mutableStateOf(prefs.getBoolean("hide_short", false)) }
     var sortMenu by remember { mutableStateOf(false) }
+    var searching by rememberSaveable { mutableStateOf(false) }
     var showNowPlaying by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(granted) {
@@ -199,28 +200,33 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
             .padding(bottom = LocalNavigationBottomPadding.current),
     ) {
         if (granted) {
+            Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier.weight(1f),
-                    singleLine = true,
-                    shape = RoundedCornerShape(28.dp),
-                    placeholder = { Text("Search music") },
-                    leadingIcon = { Icon(NextIcons.MusicSearch, contentDescription = null) },
-                    trailingIcon = if (query.isEmpty()) {
-                        null
-                    } else {
-                        {
-                            IconButton(onClick = { query = "" }) {
-                                Icon(NextIcons.MusicClose, contentDescription = "Clear")
-                            }
-                        }
+                Library.entries.forEach { option ->
+                    FilterChip(
+                        selected = library == option,
+                        onClick = {
+                            library = option
+                            group = null
+                        },
+                        label = { Text(option.label) },
+                    )
+                }
+            }
+                IconButton(
+                    onClick = {
+                        searching = !searching
+                        if (!searching) query = ""
                     },
-                )
+                ) {
+                    Icon(
+                        if (searching) NextIcons.MusicClose else NextIcons.MusicSearch,
+                        contentDescription = "Search",
+                    )
+                }
                 Box {
                     IconButton(onClick = { sortMenu = true }) {
                         Icon(NextIcons.MusicSort, contentDescription = "Sort")
@@ -246,20 +252,25 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
                     }
                 }
             }
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Library.entries.forEach { option ->
-                    FilterChip(
-                        selected = library == option,
-                        onClick = {
-                            library = option
-                            group = null
-                        },
-                        label = { Text(option.label) },
-                    )
-                }
+            if (searching) {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                    singleLine = true,
+                    shape = RoundedCornerShape(28.dp),
+                    placeholder = { Text("Search music") },
+                    leadingIcon = { Icon(NextIcons.MusicSearch, contentDescription = null) },
+                    trailingIcon = if (query.isEmpty()) {
+                        null
+                    } else {
+                        {
+                            IconButton(onClick = { query = "" }) {
+                                Icon(NextIcons.MusicClose, contentDescription = "Clear")
+                            }
+                        }
+                    },
+                )
             }
         }
 
