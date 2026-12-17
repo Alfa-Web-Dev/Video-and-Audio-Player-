@@ -15,8 +15,8 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         applicationId = "com.alfawebdev.myplayer"
-        versionCode = 105
-        versionName = "1.5.0"
+        versionCode = 106
+        versionName = "1.6.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }
@@ -138,6 +138,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtimeCompose)
 
     implementation(libs.google.android.material)
+
+    // Photo viewer with pinch to zoom (Apache-2.0)
+    implementation("me.saket.telephoto:zoomable-image-coil3:0.19.0")
 
     // Music player
     implementation(libs.androidx.media3.exoplayer)

@@ -10,6 +10,11 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -345,8 +350,9 @@ fun MusicSection(state: MusicUiState) {
                             }
                         }
                     }
-                    itemsIndexed(visible) { index, song ->
+                    itemsIndexed(visible, key = { _, song -> song.uri }) { index, song ->
                         SongRow(
+                            modifier = Modifier.animateItem(),
                             song = song,
                             current = ui.id == song.uri,
                             favourite = song.uri in favourites,
@@ -372,8 +378,12 @@ fun MusicSection(state: MusicUiState) {
             }
         }
 
-        if (controller != null && ui.id != null) {
-            MiniPlayer(ui = ui, player = controller, onOpen = { showNowPlaying = true })
+        AnimatedVisibility(
+            visible = controller != null && ui.id != null,
+            enter = slideInVertically { it } + fadeIn(),
+            exit = slideOutVertically { it } + fadeOut(),
+        ) {
+            controller?.let { MiniPlayer(ui = ui, player = it, onOpen = { showNowPlaying = true }) }
         }
     }
 
@@ -390,6 +400,7 @@ fun MusicSection(state: MusicUiState) {
 
 @Composable
 private fun SongRow(
+    modifier: Modifier,
     song: Song,
     current: Boolean,
     favourite: Boolean,
@@ -401,7 +412,10 @@ private fun SongRow(
 ) {
     var menu by remember { mutableStateOf(false) }
     ListItem(
-        modifier = Modifier.clickable(onClick = onPlay),
+        modifier = modifier
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onPlay),
         colors = ListItemDefaults.colors(
             containerColor = if (current) {
                 MaterialTheme.colorScheme.secondaryContainer

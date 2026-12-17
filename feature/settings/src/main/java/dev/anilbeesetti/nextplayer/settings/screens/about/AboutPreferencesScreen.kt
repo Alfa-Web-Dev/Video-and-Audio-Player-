@@ -63,7 +63,6 @@ import dev.anilbeesetti.nextplayer.core.ui.components.tvListFocus
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 
 private const val GITHUB_URL = "https://github.com/Alfa-Web-Dev/Video-and-Audio-Player-"
-private const val UPSTREAM_URL = "https://github.com/anilbeesetti/nextplayer"
 
 @Composable
 fun AboutPreferencesScreen(viewModel: AboutPreferencesViewModel) {
@@ -127,13 +126,13 @@ private fun AboutPreferencesScreenContent(
                 },
                 onLibrariesClick = { onAction(AboutPreferencesAction.OpenLibraries) },
             )
-            ListSectionTitle(text = "Credits")
+            ListSectionTitle(text = "Legal")
             ClickablePreferenceItem(
-                title = "Based on Next Player",
-                description = "By Anil Kumar Beesetti and contributors, GPL-3.0",
+                title = "Open source licence",
+                description = "GNU GPL v3.0",
                 icon = ImageVector.vectorResource(R.drawable.ic_github),
                 onClick = {
-                    uriHandler.openUriOrShowToast(uri = UPSTREAM_URL, context = context)
+                    uriHandler.openUriOrShowToast(uri = "$GITHUB_URL/blob/main/LICENSE", context = context)
                 },
                 isFirstItem = true,
                 isLastItem = true,

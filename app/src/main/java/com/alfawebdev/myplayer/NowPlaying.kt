@@ -3,7 +3,9 @@ package com.alfawebdev.myplayer
 import android.content.Context
 import android.widget.Toast
 import com.alfawebdev.myplayer.eq.EqualizerSheet
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.scale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -111,7 +113,8 @@ fun NowPlayingSheet(
             if (showQueue) {
                 Queue(ui, player, Modifier.height(280.dp))
             } else {
-                Artwork(ui.artwork, 280.dp)
+                val scale by animateFloatAsState(if (ui.playing) 1f else 0.85f, label = "artwork")
+                Artwork(ui.artwork, 280.dp, Modifier.scale(scale))
             }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 20.dp),

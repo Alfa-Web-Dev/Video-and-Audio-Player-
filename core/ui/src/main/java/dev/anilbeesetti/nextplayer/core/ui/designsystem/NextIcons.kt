@@ -1,5 +1,7 @@
 package dev.anilbeesetti.nextplayer.core.ui.designsystem
 
+import androidx.compose.material.icons.rounded.Collections
+import androidx.compose.material.icons.rounded.Photo
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
@@ -114,6 +116,11 @@ object NextIcons {
     val ArrowDownward = Icons.Rounded.ArrowDownward
     val ArrowUpward = Icons.Rounded.ArrowUpward
     val Audio = Icons.Rounded.Audiotrack
+    val PhotoSection = Icons.Rounded.Photo
+    val PhotoAlbums = Icons.Rounded.Collections
+    val PhotoDelete = Icons.Rounded.Delete
+    val PhotoInfo = Icons.Rounded.Info
+    val PhotoShare = Icons.Rounded.Share
     val MusicFavorite = Icons.Rounded.Favorite
     val MusicFavoriteBorder = Icons.Rounded.FavoriteBorder
     val MusicEqualizer = Icons.Rounded.Equalizer

@@ -1,12 +1,18 @@
 package dev.anilbeesetti.nextplayer
 
+import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
 import com.alfawebdev.myplayer.MusicActions
 import com.alfawebdev.myplayer.MusicSection
+import com.alfawebdev.myplayer.PhotoActions
+import com.alfawebdev.myplayer.PhotosSection
+import com.alfawebdev.myplayer.rememberPhotosUiState
 import com.alfawebdev.myplayer.rememberMusicUiState
-import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.HomeAudioSection
-import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.LocalHomeAudioSection
+import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.HomeSection
+import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.HomeSections
+import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.LocalHomeSections
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
@@ -183,6 +189,8 @@ class MainActivity : FragmentActivity() {
                     }
 
                     val musicUi = rememberMusicUiState()
+                    val photosUi = rememberPhotosUiState()
+                    val audioLabel = stringResource(dev.anilbeesetti.nextplayer.core.ui.R.string.audio)
                     val mediaStack = navState.backStacks.getValue(TopLevelDestination.MEDIA.route)
                     val playlistStack = navState.backStacks.getValue(
                         TopLevelDestination.PLAYLISTS.route,
@@ -244,12 +252,26 @@ class MainActivity : FragmentActivity() {
                             }
                         }
                         CompositionLocalProvider(
-                            LocalHomeAudioSection provides HomeAudioSection(
-                                openRequested = openMusic,
-                                onOpened = { openMusic = false },
-                                searching = musicUi.searching,
-                                actions = { MusicActions(musicUi) },
-                                content = { MusicSection(musicUi) },
+                            LocalHomeSections provides HomeSections(
+                                extras = listOf(
+                                    HomeSection(
+                                        id = "audio",
+                                        label = audioLabel,
+                                        icon = NextIcons.Audio,
+                                        searching = musicUi.searching,
+                                        actions = { MusicActions(musicUi) },
+                                        content = { MusicSection(musicUi) },
+                                    ),
+                                    HomeSection(
+                                        id = "photos",
+                                        label = "Photos",
+                                        icon = NextIcons.PhotoSection,
+                                        actions = { PhotoActions(photosUi) },
+                                        content = { PhotosSection(photosUi) },
+                                    ),
+                                ),
+                                requested = if (openMusic) "audio" else null,
+                                onRequestHandled = { openMusic = false },
                             ),
                             LocalNavigationBottomPadding provides
                                 layoutPaddingValues.calculateBottomPadding(),

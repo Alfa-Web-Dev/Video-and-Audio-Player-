@@ -1,5 +1,11 @@
 package dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker
 
+import androidx.compose.runtime.key
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.Alignment
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenu
@@ -114,24 +120,23 @@ internal fun MediaPickerScreenContent(
         ?.let { it.folders.isNotEmpty() || it.videos.isNotEmpty() } == true
     val navigationBottomPadding = LocalNavigationBottomPadding.current
 
-    val audioSection = LocalHomeAudioSection.current.takeIf { state.folderName == null }
+    val sections = LocalHomeSections.current.takeIf { state.folderName == null }
     val homePrefs = remember { context.getSharedPreferences("home", android.content.Context.MODE_PRIVATE) }
-    var audioSelected by rememberSaveable { mutableStateOf(value = homePrefs.getBoolean("audio", false)) }
+    var sectionId by rememberSaveable { mutableStateOf(value = homePrefs.getString("section", "video") ?: "video") }
     var sectionMenu by remember { mutableStateOf(value = false) }
-    fun selectSection(audio: Boolean) {
-        audioSelected = audio
+    val section = sections?.extras?.firstOrNull { it.id == sectionId }
+    fun selectSection(id: String) {
+        sectionId = id
         sectionMenu = false
-        homePrefs.edit().putBoolean("audio", audio).apply()
+        homePrefs.edit().putString("section", id).apply()
     }
-    val showAudio = audioSection != null && audioSelected
-    LaunchedEffect(audioSection?.openRequested) {
-        if (audioSection?.openRequested == true) {
+    LaunchedEffect(sections?.requested) {
+        sections?.requested?.let {
             selectionManager.exitSelectionMode()
-            selectSection(audio = true)
-            audioSection.onOpened()
+            selectSection(it)
+            sections.onRequestHandled()
         }
     }
-
     // Re-enter the content region so its previously focused item is restored.
     val topBarDownModifier = if (isTv && hasMedia) {
         Modifier.focusProperties { down = focusState.requester }
@@ -179,7 +184,7 @@ internal fun MediaPickerScreenContent(
             state.folderName != null || !selectionManager.isInSelectionMode,
     )
 
-    if (state.folderName == null && !showAudio) {
+    if (state.folderName == null && section == null) {
         BindTopLevelFab(
             key = TopLevelFabKey.MEDIA,
             icon = NextIcons.Play,
@@ -195,9 +200,9 @@ internal fun MediaPickerScreenContent(
         topBarDownModifier = topBarDownModifier.tvFocusRing(isTv = isTv),
         onAction = onAction,
         topBar = {
-            if (!(showAudio && audioSection?.searching == true)) NextTopAppBar(
+            if (section?.searching != true) NextTopAppBar(
                 title = {
-                    if (audioSection == null) {
+                    if (sections == null) {
                         Text(
                             text = state.folderName ?: stringResource(R.string.app_name),
                             maxLines = 1,
@@ -222,22 +227,22 @@ internal fun MediaPickerScreenContent(
                                     Icon(imageVector = NextIcons.MusicDown, contentDescription = null)
                                 }
                                 Text(
-                                    text = stringResource(if (audioSelected) R.string.audio else R.string.video),
+                                    text = section?.label ?: stringResource(R.string.video),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             DropdownMenu(expanded = sectionMenu, onDismissRequest = { sectionMenu = false }) {
-                                listOf(false, true).forEach { audio ->
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.video)) },
+                                    leadingIcon = { Icon(NextIcons.Player, contentDescription = null) },
+                                    onClick = { selectSection("video") },
+                                )
+                                sections.extras.forEach { extra ->
                                     DropdownMenuItem(
-                                        text = { Text(stringResource(if (audio) R.string.audio else R.string.video)) },
-                                        leadingIcon = {
-                                            Icon(
-                                                imageVector = if (audio) NextIcons.Audio else NextIcons.Player,
-                                                contentDescription = null,
-                                            )
-                                        },
-                                        onClick = { selectSection(audio) },
+                                        text = { Text(extra.label) },
+                                        leadingIcon = { Icon(extra.icon, contentDescription = null) },
+                                        onClick = { selectSection(extra.id) },
                                     )
                                 }
                             }
@@ -258,8 +263,8 @@ internal fun MediaPickerScreenContent(
                     }
                 },
                 actions = {
-                    if (showAudio) audioSection?.actions?.invoke()
-                    if (!showAudio) {
+                    section?.actions?.invoke()
+                    if (section == null) {
                         IconButton(
                             onClick = { onAction(MediaPickerAction.OnSearchClick) },
                             modifier = topBarDownModifier.tvFocusRing(isTv = isTv),
@@ -270,7 +275,7 @@ internal fun MediaPickerScreenContent(
                             )
                         }
                     }
-                    if (!showAudio) {
+                    if (section == null) {
                         IconButton(
                             onClick = { showQuickSettingsDialog = true },
                             modifier = topBarDownModifier.tvFocusRing(isTv = isTv),
@@ -322,8 +327,14 @@ internal fun MediaPickerScreenContent(
                 )
                 .background(MaterialTheme.colorScheme.background),
         ) {
-            if (showAudio) {
-                audioSection?.content?.invoke()
+            if (section != null) {
+                key(section.id) {
+                    val appear = remember { MutableTransitionState(false).apply { targetState = true } }
+                    AnimatedVisibility(
+                        visibleState = appear,
+                        enter = fadeIn(tween(250)) + slideInVertically(tween(250)) { it / 16 },
+                    ) { section.content() }
+                }
                 return@MediaSelectionScaffold
             }
             if (!permissionState.status.isGranted) {
