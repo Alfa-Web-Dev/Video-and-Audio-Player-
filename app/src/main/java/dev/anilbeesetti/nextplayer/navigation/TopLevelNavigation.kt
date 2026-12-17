@@ -124,6 +124,11 @@ enum class TopLevelDestination(
         R.string.home,
         TopLevelFabKey.MEDIA,
     ),
+    MUSIC(
+        MusicRoute,
+        NextIcons.Audio,
+        R.string.music,
+    ),
     PLAYLISTS(
         PlaylistListRoute,
         NextIcons.Playlist,

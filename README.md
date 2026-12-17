@@ -1,6 +1,6 @@
 # My Player
 
-Video and music player for Android, with no ads and no premium locks.
+Video and music player in one app for Android, with no ads and no premium locks.
 
 ## Get the APK
 Open **Actions** > **Build APK** > the latest green run, then download **MyPlayer-arm64** under Artifacts.

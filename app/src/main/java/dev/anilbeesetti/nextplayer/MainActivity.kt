@@ -1,6 +1,9 @@
 package dev.anilbeesetti.nextplayer
 
 import android.content.Intent
+import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
+import com.alfawebdev.myplayer.MusicRoute
+import com.alfawebdev.myplayer.MusicScreen
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
@@ -97,10 +100,12 @@ class MainActivity : FragmentActivity() {
 
     private var pendingPlaylistId by mutableStateOf<Long?>(value = null)
     private var darkSystemBars = false
+    private var openMusic by mutableStateOf(value = false)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        openMusic = intent.getBooleanExtra(EXTRA_OPEN_MUSIC, false)
         pendingPlaylistId = PlaylistShortcut.playlistId(intent = intent)
     }
 
@@ -108,6 +113,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
+            openMusic = intent.getBooleanExtra(EXTRA_OPEN_MUSIC, false)
             pendingPlaylistId = PlaylistShortcut.playlistId(intent = intent)
         }
         systemService.initialize(activity = this@MainActivity)
@@ -158,6 +164,13 @@ class MainActivity : FragmentActivity() {
                 ) {
                     val navState = rememberTopLevelNavState()
 
+                    LaunchedEffect(key1 = openMusic) {
+                        if (openMusic) {
+                            navState.switchTo(MusicRoute)
+                            openMusic = false
+                        }
+                    }
+
                     LaunchedEffect(key1 = pendingPlaylistId) {
                         pendingPlaylistId?.let { playlistId ->
                             navState.openPlaylist(playlistId = playlistId)
@@ -179,6 +192,7 @@ class MainActivity : FragmentActivity() {
                             context = this@MainActivity,
                             backStack = mediaStack,
                         )
+                        entry<MusicRoute> { MusicScreen() }
                         playlistNavGraph(
                             context = this@MainActivity,
                             backStack = playlistStack,

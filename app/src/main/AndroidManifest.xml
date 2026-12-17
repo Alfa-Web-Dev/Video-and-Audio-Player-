@@ -62,18 +62,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_provider_paths" />
         </provider>
-        <activity
-            android:name="com.alfawebdev.myplayer.MusicActivity"
-            android:exported="true"
-            android:label="My Music"
-            android:taskAffinity="com.alfawebdev.myplayer.music"
-            android:theme="@android:style/Theme.Material.NoActionBar">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
         <service
             android:name="com.alfawebdev.myplayer.MusicService"
             android:exported="true"

@@ -1,5 +1,11 @@
 package dev.anilbeesetti.nextplayer.core.ui.designsystem
 
+import androidx.compose.material.icons.rounded.RepeatOne
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -101,6 +107,12 @@ object NextIcons {
     val ArrowDownward = Icons.Rounded.ArrowDownward
     val ArrowUpward = Icons.Rounded.ArrowUpward
     val Audio = Icons.Rounded.Audiotrack
+    val MusicPause = Icons.Rounded.Pause
+    val MusicSkipNext = Icons.Rounded.SkipNext
+    val MusicSkipPrevious = Icons.Rounded.SkipPrevious
+    val MusicShuffle = Icons.Rounded.Shuffle
+    val MusicRepeat = Icons.Rounded.Repeat
+    val MusicRepeatOne = Icons.Rounded.RepeatOne
     val Background = Icons.Rounded.FlipToBack
     val Bold = Icons.Rounded.FormatBold
     val Brightness = Icons.Rounded.BrightnessHigh

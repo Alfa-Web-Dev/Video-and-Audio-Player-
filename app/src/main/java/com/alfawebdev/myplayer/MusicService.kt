@@ -2,6 +2,7 @@ package com.alfawebdev.myplayer
 
 import android.app.PendingIntent
 import android.content.Intent
+import dev.anilbeesetti.nextplayer.MainActivity
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -28,7 +29,8 @@ class MusicService : MediaSessionService() {
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
         val open = PendingIntent.getActivity(
-            this, 0, Intent(this, MusicActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+            this, 0, Intent(this, MainActivity::class.java).putExtra(EXTRA_OPEN_MUSIC, true),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         session = MediaSession.Builder(this, player)
             .setId("music")
