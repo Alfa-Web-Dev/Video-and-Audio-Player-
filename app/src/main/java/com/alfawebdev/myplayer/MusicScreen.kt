@@ -87,6 +87,7 @@ data class PlayerUi(
     val shuffle: Boolean = false,
     val repeat: Int = Player.REPEAT_MODE_OFF,
     val speed: Float = 1f,
+    val queueSize: Int = 0,
 )
 
 private fun Player.snapshot() = PlayerUi(
@@ -100,6 +101,7 @@ private fun Player.snapshot() = PlayerUi(
     shuffle = shuffleModeEnabled,
     repeat = repeatMode,
     speed = playbackParameters.speed,
+    queueSize = mediaItemCount,
 )
 
 /** The Audio section of the Home screen. */
