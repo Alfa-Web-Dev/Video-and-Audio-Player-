@@ -1,5 +1,5 @@
 // From PixelPlayer OSS (https://github.com/PixelPlayerHQ/PixelPlayerOSS)
-// Copyright 2026 Theo Vilardo. GPL-3.0-or-later. Package name changed for My Player, December 2026.
+// Copyright 2026 Theo Vilardo. GPL-3.0-or-later. Package name changed (and updated for Media3 1.12) for My Player, December 2026.
 package com.alfawebdev.myplayer.eq
 
 import androidx.annotation.OptIn
@@ -40,14 +40,15 @@ class EqualizerAudioSink(
     private var pendingInput: ByteBuffer? = null
     private var pendingForwarded: ByteBuffer? = null
 
-    override fun configure(inputFormat: Format, specifiedBufferSize: Int, outputChannels: IntArray?) {
+    override fun configure(audioSinkConfig: AudioSink.AudioSinkConfig) {
+        val inputFormat: Format = audioSinkConfig.format
         val isPcm = inputFormat.sampleMimeType == MimeTypes.AUDIO_RAW &&
             bytesPerSample(inputFormat.pcmEncoding) > 0 &&
             inputFormat.channelCount > 0
         encoding = if (isPcm) inputFormat.pcmEncoding else C.ENCODING_INVALID
         channelCount = inputFormat.channelCount
         if (isPcm) dsp.configure(inputFormat.sampleRate, channelCount)
-        super.configure(inputFormat, specifiedBufferSize, outputChannels)
+        super.configure(audioSinkConfig)
     }
 
     override fun handleBuffer(buffer: ByteBuffer, presentationTimeUs: Long, encodedAccessUnitCount: Int): Boolean {
