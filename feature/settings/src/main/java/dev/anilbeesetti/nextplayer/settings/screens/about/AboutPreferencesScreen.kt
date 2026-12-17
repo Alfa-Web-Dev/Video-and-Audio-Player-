@@ -85,8 +85,6 @@ private fun AboutPreferencesScreenContent(
 ) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
 
     val listFocusRequester = rememberTvListFocusRequester()
     Scaffold(
