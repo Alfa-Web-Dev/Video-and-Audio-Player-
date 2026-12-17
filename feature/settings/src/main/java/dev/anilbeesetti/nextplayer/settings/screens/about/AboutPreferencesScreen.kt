@@ -62,7 +62,7 @@ import dev.anilbeesetti.nextplayer.core.ui.components.tvFocusDown
 import dev.anilbeesetti.nextplayer.core.ui.components.tvListFocus
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 
-private const val GITHUB_URL = "https://github.com/Alfa-Web-Dev/Video-and-audio-and-downloader"
+private const val GITHUB_URL = "https://github.com/Alfa-Web-Dev/Video-and-Audio-Player-"
 private const val UPSTREAM_URL = "https://github.com/anilbeesetti/nextplayer"
 
 @Composable
