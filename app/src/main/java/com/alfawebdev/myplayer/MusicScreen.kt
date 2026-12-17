@@ -23,11 +23,11 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -46,27 +45,20 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
-import androidx.navigation3.runtime.NavKey
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
-import dev.anilbeesetti.nextplayer.core.ui.R
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalNavigationBottomPadding
-import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
 
 const val EXTRA_OPEN_MUSIC = "com.alfawebdev.myplayer.OPEN_MUSIC"
 
-/** The Music tab in the bottom bar. */
-@Serializable
-data object MusicRoute : NavKey
-
+/** The Audio section of the Home screen. */
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
-fun MusicScreen() {
+fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
     val context = LocalContext.current
     val permission = rememberPermissionState(
         if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO
@@ -93,16 +85,26 @@ fun MusicScreen() {
     }
     val current = version.let { controller?.currentMediaItem }
 
-    Scaffold(
-        topBar = { NextTopAppBar(title = stringResource(R.string.music)) },
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = padding.calculateTopPadding())
-                .padding(bottom = LocalNavigationBottomPadding.current),
-        ) {
+    SideEffect {
+        setPlayAll {
+            val list = songs
+            if (!list.isNullOrEmpty()) {
+                controller?.run {
+                    setMediaItems(list)
+                    prepare()
+                    play()
+                }
+            } else if (!granted) {
+                permission.launchPermissionRequest()
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = LocalNavigationBottomPadding.current),
+    ) {
             val list = songs
             Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 when {
@@ -125,7 +127,7 @@ fun MusicScreen() {
                                 colors = ListItemDefaults.colors(
                                     containerColor =
                                     if (playing) MaterialTheme.colorScheme.secondaryContainer
-                                    else MaterialTheme.colorScheme.surfaceContainer,
+                                    else MaterialTheme.colorScheme.background,
                                 ),
                                 leadingContent = { Icon(NextIcons.Audio, contentDescription = null) },
                                 headlineContent = {
@@ -140,7 +142,6 @@ fun MusicScreen() {
                 }
             }
             if (controller != null && current != null) NowPlaying(controller)
-        }
     }
 }
 

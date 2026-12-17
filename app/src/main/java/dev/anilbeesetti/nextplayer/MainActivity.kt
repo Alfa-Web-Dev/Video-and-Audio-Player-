@@ -2,8 +2,9 @@ package dev.anilbeesetti.nextplayer
 
 import android.content.Intent
 import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
-import com.alfawebdev.myplayer.MusicRoute
-import com.alfawebdev.myplayer.MusicScreen
+import com.alfawebdev.myplayer.MusicSection
+import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.HomeAudioSection
+import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.LocalHomeAudioSection
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
@@ -166,8 +167,9 @@ class MainActivity : FragmentActivity() {
 
                     LaunchedEffect(key1 = openMusic) {
                         if (openMusic) {
-                            navState.switchTo(MusicRoute)
-                            openMusic = false
+                            navState.switchTo(TopLevelDestination.MEDIA.route)
+                            val stack = navState.currentStack
+                            while (stack.size > 1) stack.removeAt(stack.lastIndex)
                         }
                     }
 
@@ -192,7 +194,6 @@ class MainActivity : FragmentActivity() {
                             context = this@MainActivity,
                             backStack = mediaStack,
                         )
-                        entry<MusicRoute> { MusicScreen() }
                         playlistNavGraph(
                             context = this@MainActivity,
                             backStack = playlistStack,
@@ -240,6 +241,11 @@ class MainActivity : FragmentActivity() {
                             }
                         }
                         CompositionLocalProvider(
+                            LocalHomeAudioSection provides HomeAudioSection(
+                                openRequested = openMusic,
+                                onOpened = { openMusic = false },
+                                content = { setPlayAll -> MusicSection(setPlayAll) },
+                            ),
                             LocalNavigationBottomPadding provides
                                 layoutPaddingValues.calculateBottomPadding(),
                             LocalTopLevelBottomBarVisibleSetter provides

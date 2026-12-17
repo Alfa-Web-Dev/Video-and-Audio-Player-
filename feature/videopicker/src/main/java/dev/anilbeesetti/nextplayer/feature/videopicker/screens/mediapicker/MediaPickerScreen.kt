@@ -1,5 +1,8 @@
 package dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker
 
+import androidx.compose.material3.Tab
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.foundation.layout.Column
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -108,6 +111,18 @@ internal fun MediaPickerScreenContent(
         ?.let { it.folders.isNotEmpty() || it.videos.isNotEmpty() } == true
     val navigationBottomPadding = LocalNavigationBottomPadding.current
 
+    val audioSection = LocalHomeAudioSection.current.takeIf { state.folderName == null }
+    var audioSelected by rememberSaveable { mutableStateOf(value = false) }
+    var playAllAudio by remember { mutableStateOf<() -> Unit>({}) }
+    val showAudio = audioSection != null && audioSelected
+    LaunchedEffect(audioSection?.openRequested) {
+        if (audioSection?.openRequested == true) {
+            selectionManager.exitSelectionMode()
+            audioSelected = true
+            audioSection.onOpened()
+        }
+    }
+
     // Re-enter the content region so its previously focused item is restored.
     val topBarDownModifier = if (isTv && hasMedia) {
         Modifier.focusProperties { down = focusState.requester }
@@ -159,7 +174,7 @@ internal fun MediaPickerScreenContent(
         BindTopLevelFab(
             key = TopLevelFabKey.MEDIA,
             icon = NextIcons.Play,
-            onClick = onFabClick,
+            onClick = { if (showAudio) playAllAudio() else onFabClick() },
         )
     }
 
@@ -171,6 +186,7 @@ internal fun MediaPickerScreenContent(
         topBarDownModifier = topBarDownModifier.tvFocusRing(isTv = isTv),
         onAction = onAction,
         topBar = {
+          Column {
             NextTopAppBar(
                 title = {
                     Text(
@@ -194,23 +210,27 @@ internal fun MediaPickerScreenContent(
                     }
                 },
                 actions = {
-                    IconButton(
-                        onClick = { onAction(MediaPickerAction.OnSearchClick) },
-                        modifier = topBarDownModifier.tvFocusRing(isTv = isTv),
-                    ) {
-                        Icon(
-                            imageVector = NextIcons.Search,
-                            contentDescription = stringResource(id = R.string.search),
-                        )
+                    if (!showAudio) {
+                        IconButton(
+                            onClick = { onAction(MediaPickerAction.OnSearchClick) },
+                            modifier = topBarDownModifier.tvFocusRing(isTv = isTv),
+                        ) {
+                            Icon(
+                                imageVector = NextIcons.Search,
+                                contentDescription = stringResource(id = R.string.search),
+                            )
+                        }
                     }
-                    IconButton(
-                        onClick = { showQuickSettingsDialog = true },
-                        modifier = topBarDownModifier.tvFocusRing(isTv = isTv),
-                    ) {
-                        Icon(
-                            imageVector = NextIcons.DashBoard,
-                            contentDescription = stringResource(id = R.string.menu),
-                        )
+                    if (!showAudio) {
+                        IconButton(
+                            onClick = { showQuickSettingsDialog = true },
+                            modifier = topBarDownModifier.tvFocusRing(isTv = isTv),
+                        ) {
+                            Icon(
+                                imageVector = NextIcons.DashBoard,
+                                contentDescription = stringResource(id = R.string.menu),
+                            )
+                        }
                     }
                     IconButton(
                         onClick = { onAction(MediaPickerAction.OnSettingsClick) },
@@ -223,6 +243,24 @@ internal fun MediaPickerScreenContent(
                     }
                 },
             )
+            if (audioSection != null) {
+                PrimaryTabRow(
+                    selectedTabIndex = if (audioSelected) 1 else 0,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ) {
+                    Tab(
+                        selected = !audioSelected,
+                        onClick = { audioSelected = false },
+                        text = { Text(stringResource(R.string.video)) },
+                    )
+                    Tab(
+                        selected = audioSelected,
+                        onClick = { audioSelected = true },
+                        text = { Text(stringResource(R.string.audio)) },
+                    )
+                }
+            }
+          }
         },
         floatingActionButton = {
             if (state.folderName != null && !selectionManager.isInSelectionMode) {
@@ -253,6 +291,10 @@ internal fun MediaPickerScreenContent(
                 )
                 .background(MaterialTheme.colorScheme.background),
         ) {
+            if (showAudio) {
+                audioSection?.content?.invoke { playAllAudio = it }
+                return@MediaSelectionScaffold
+            }
             if (!permissionState.status.isGranted) {
                 PermissionMissingView(
                     isGranted = permissionState.status.isGranted,

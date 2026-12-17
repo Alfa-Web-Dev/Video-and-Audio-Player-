@@ -3,7 +3,6 @@ package dev.anilbeesetti.nextplayer.navigation
 import android.os.Build
 import android.view.RoundedCorner
 import androidx.annotation.StringRes
-import com.alfawebdev.myplayer.MusicRoute
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.ContentTransform
@@ -124,11 +123,6 @@ enum class TopLevelDestination(
         NextIcons.Home,
         R.string.home,
         TopLevelFabKey.MEDIA,
-    ),
-    MUSIC(
-        MusicRoute,
-        NextIcons.Audio,
-        R.string.music,
     ),
     PLAYLISTS(
         PlaylistListRoute,
