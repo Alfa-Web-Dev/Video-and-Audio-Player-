@@ -1,7 +1,10 @@
 package dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker
 
-import androidx.compose.material3.Tab
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -112,13 +115,19 @@ internal fun MediaPickerScreenContent(
     val navigationBottomPadding = LocalNavigationBottomPadding.current
 
     val audioSection = LocalHomeAudioSection.current.takeIf { state.folderName == null }
-    var audioSelected by rememberSaveable { mutableStateOf(value = false) }
-    var playAllAudio by remember { mutableStateOf<() -> Unit>({}) }
+    val homePrefs = remember { context.getSharedPreferences("home", android.content.Context.MODE_PRIVATE) }
+    var audioSelected by rememberSaveable { mutableStateOf(value = homePrefs.getBoolean("audio", false)) }
+    var sectionMenu by remember { mutableStateOf(value = false) }
+    fun selectSection(audio: Boolean) {
+        audioSelected = audio
+        sectionMenu = false
+        homePrefs.edit().putBoolean("audio", audio).apply()
+    }
     val showAudio = audioSection != null && audioSelected
     LaunchedEffect(audioSection?.openRequested) {
         if (audioSection?.openRequested == true) {
             selectionManager.exitSelectionMode()
-            audioSelected = true
+            selectSection(audio = true)
             audioSection.onOpened()
         }
     }
@@ -174,7 +183,7 @@ internal fun MediaPickerScreenContent(
         BindTopLevelFab(
             key = TopLevelFabKey.MEDIA,
             icon = NextIcons.Play,
-            onClick = { if (showAudio) playAllAudio() else onFabClick() },
+            onClick = onFabClick,
         )
     }
 
@@ -186,15 +195,54 @@ internal fun MediaPickerScreenContent(
         topBarDownModifier = topBarDownModifier.tvFocusRing(isTv = isTv),
         onAction = onAction,
         topBar = {
-          Column {
-            NextTopAppBar(
+            if (!(showAudio && audioSection?.searching == true)) NextTopAppBar(
                 title = {
-                    Text(
-                        text = state.folderName ?: stringResource(R.string.app_name),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        fontWeight = FontWeight.Bold.takeIf { state.folderName == null },
-                    )
+                    if (audioSection == null) {
+                        Text(
+                            text = state.folderName ?: stringResource(R.string.app_name),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            fontWeight = FontWeight.Bold.takeIf { state.folderName == null },
+                        )
+                    } else {
+                        Box {
+                            Column(
+                                modifier = Modifier
+                                    .tvFocusRing(isTv = isTv)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable { sectionMenu = true }
+                                    .padding(end = 8.dp),
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = stringResource(R.string.app_name),
+                                        maxLines = 1,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                    Icon(imageVector = NextIcons.MusicDown, contentDescription = null)
+                                }
+                                Text(
+                                    text = stringResource(if (audioSelected) R.string.audio else R.string.video),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            DropdownMenu(expanded = sectionMenu, onDismissRequest = { sectionMenu = false }) {
+                                listOf(false, true).forEach { audio ->
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(if (audio) R.string.audio else R.string.video)) },
+                                        leadingIcon = {
+                                            Icon(
+                                                imageVector = if (audio) NextIcons.Audio else NextIcons.Player,
+                                                contentDescription = null,
+                                            )
+                                        },
+                                        onClick = { selectSection(audio) },
+                                    )
+                                }
+                            }
+                        }
+                    }
                 },
                 navigationIcon = {
                     if (state.folderName != null) {
@@ -210,6 +258,7 @@ internal fun MediaPickerScreenContent(
                     }
                 },
                 actions = {
+                    if (showAudio) audioSection?.actions?.invoke()
                     if (!showAudio) {
                         IconButton(
                             onClick = { onAction(MediaPickerAction.OnSearchClick) },
@@ -243,24 +292,6 @@ internal fun MediaPickerScreenContent(
                     }
                 },
             )
-            if (audioSection != null) {
-                PrimaryTabRow(
-                    selectedTabIndex = if (audioSelected) 1 else 0,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ) {
-                    Tab(
-                        selected = !audioSelected,
-                        onClick = { audioSelected = false },
-                        text = { Text(stringResource(R.string.video)) },
-                    )
-                    Tab(
-                        selected = audioSelected,
-                        onClick = { audioSelected = true },
-                        text = { Text(stringResource(R.string.audio)) },
-                    )
-                }
-            }
-          }
         },
         floatingActionButton = {
             if (state.folderName != null && !selectionManager.isInSelectionMode) {
@@ -292,7 +323,7 @@ internal fun MediaPickerScreenContent(
                 .background(MaterialTheme.colorScheme.background),
         ) {
             if (showAudio) {
-                audioSection?.content?.invoke { playAllAudio = it }
+                audioSection?.content?.invoke()
                 return@MediaSelectionScaffold
             }
             if (!permissionState.status.isGranted) {

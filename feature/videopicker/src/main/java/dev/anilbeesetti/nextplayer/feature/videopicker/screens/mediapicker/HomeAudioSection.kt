@@ -7,7 +7,10 @@ import androidx.compose.runtime.compositionLocalOf
 class HomeAudioSection(
     val openRequested: Boolean,
     val onOpened: () -> Unit,
-    val content: @Composable (setPlayAll: (() -> Unit) -> Unit) -> Unit,
+    /** True while the audio search page is open; it brings its own header. */
+    val searching: Boolean,
+    val actions: @Composable () -> Unit,
+    val content: @Composable () -> Unit,
 )
 
 val LocalHomeAudioSection = compositionLocalOf<HomeAudioSection?> { null }

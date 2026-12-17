@@ -3,6 +3,9 @@ package com.alfawebdev.myplayer
 import android.Manifest
 import android.content.ComponentName
 import android.content.Context
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import android.content.SharedPreferences
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -37,7 +40,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -71,7 +73,7 @@ private enum class Library(val label: String) {
     SONGS("Songs"), ALBUMS("Albums"), ARTISTS("Artists"), FOLDERS("Folders"), FAVOURITES("Favourites")
 }
 
-private enum class SortBy(val label: String) {
+enum class SortBy(val label: String) {
     TITLE("Title"), ARTIST("Artist"), NEWEST("Date added"), LONGEST("Duration")
 }
 
@@ -104,10 +106,66 @@ private fun Player.snapshot() = PlayerUi(
     queueSize = mediaItemCount,
 )
 
+/** Search and sort choices, shared between the Home top bar and the song list. */
+class MusicUiState(private val prefs: SharedPreferences) {
+    var searching by mutableStateOf(false)
+    var sortBy by mutableStateOf(SortBy.entries.getOrElse(prefs.getInt("sort", 0)) { SortBy.TITLE })
+        private set
+    var hideShort by mutableStateOf(prefs.getBoolean("hide_short", false))
+        private set
+
+    fun sort(option: SortBy) {
+        sortBy = option
+        prefs.edit().putInt("sort", option.ordinal).apply()
+    }
+
+    fun toggleShort() {
+        hideShort = !hideShort
+        prefs.edit().putBoolean("hide_short", hideShort).apply()
+    }
+}
+
+@Composable
+fun rememberMusicUiState(): MusicUiState {
+    val context = LocalContext.current
+    return remember { MusicUiState(context.getSharedPreferences("music", Context.MODE_PRIVATE)) }
+}
+
+@Composable
+fun MusicActions(state: MusicUiState) {
+    var sortMenu by remember { mutableStateOf(false) }
+    IconButton(onClick = { state.searching = true }) {
+        Icon(NextIcons.MusicSearch, contentDescription = "Search")
+    }
+    Box {
+        IconButton(onClick = { sortMenu = true }) {
+            Icon(NextIcons.MusicSort, contentDescription = "Sort")
+        }
+        DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+            SortBy.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(if (option == state.sortBy) "✓ ${option.label}" else option.label) },
+                    onClick = {
+                        state.sort(option)
+                        sortMenu = false
+                    },
+                )
+            }
+            DropdownMenuItem(
+                text = { Text(if (state.hideShort) "✓ Hide clips under 30 s" else "Hide clips under 30 s") },
+                onClick = {
+                    state.toggleShort()
+                    sortMenu = false
+                },
+            )
+        }
+    }
+}
+
 /** The Audio section of the Home screen. */
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
-fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
+fun MusicSection(state: MusicUiState) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("music", Context.MODE_PRIVATE) }
     val permission = rememberPermissionState(
@@ -118,13 +176,13 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
     val controller = rememberMusicController()
     var songs by remember { mutableStateOf<List<Song>?>(null) }
     var favourites by remember { mutableStateOf(prefs.getStringSet("favourites", emptySet()).orEmpty().toSet()) }
-    var library by rememberSaveable { mutableStateOf(Library.SONGS) }
+    var library by rememberSaveable { mutableStateOf(Library.ALBUMS) }
     var group by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
-    var sortBy by rememberSaveable { mutableStateOf(SortBy.TITLE) }
-    var hideShort by remember { mutableStateOf(prefs.getBoolean("hide_short", false)) }
-    var sortMenu by remember { mutableStateOf(false) }
-    var searching by rememberSaveable { mutableStateOf(false) }
+    val searching = state.searching
+    val focus = remember { FocusRequester() }
+    // The Home list always shows every song; the other views belong to the search page.
+    val view = if (searching) library else Library.SONGS
     var showNowPlaying by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(granted) {
@@ -156,24 +214,24 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
         prefs.edit().putStringSet("favourites", favourites).apply()
     }
 
-    val all = songs.orEmpty().filter { !hideShort || it.duration >= 30_000 }.let { list ->
-        when (sortBy) {
+    val all = songs.orEmpty().filter { !state.hideShort || it.duration >= 30_000 }.let { list ->
+        when (state.sortBy) {
             SortBy.TITLE -> list.sortedBy { it.title.lowercase() }
             SortBy.ARTIST -> list.sortedBy { it.artist.lowercase() }
             SortBy.NEWEST -> list.sortedByDescending { it.added }
             SortBy.LONGEST -> list.sortedByDescending { it.duration }
         }
     }
-    val groupOf: ((Song) -> String)? = when (library) {
+    val groupOf: ((Song) -> String)? = when (view) {
         Library.ALBUMS -> { song -> song.album }
         Library.ARTISTS -> { song -> song.artist }
         Library.FOLDERS -> { song -> song.folder }
         else -> null
     }
     val visible = all.filter { song ->
-        (library != Library.FAVOURITES || song.uri in favourites) &&
+        (view != Library.FAVOURITES || song.uri in favourites) &&
             (groupOf == null || group == null || groupOf(song) == group) &&
-            (query.isBlank() || listOf(song.title, song.artist, song.album).any { it.contains(query.trim(), true) })
+            (!searching || query.isBlank() || listOf(song.title, song.artist, song.album, song.folder).any { it.contains(query.trim(), true) })
     }
     val showGroups = groupOf != null && group == null
 
@@ -186,23 +244,48 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
         }
     }
 
-    SideEffect {
-        setPlayAll {
-            if (visible.isNotEmpty()) play(visible, 0) else if (!granted) permission.launchPermissionRequest()
-        }
+    fun closeSearch() {
+        state.searching = false
+        query = ""
+        group = null
     }
 
-    BackHandler(enabled = group != null) { group = null }
+    BackHandler(enabled = searching) { if (group != null) group = null else closeSearch() }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(bottom = LocalNavigationBottomPadding.current),
     ) {
-        if (granted) {
-            Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (searching) {
+            LaunchedEffect(Unit) { focus.requestFocus() }
             Row(
-                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(onClick = { closeSearch() }) {
+                    Icon(NextIcons.MusicBack, contentDescription = "Back")
+                }
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.weight(1f).focusRequester(focus),
+                    singleLine = true,
+                    shape = RoundedCornerShape(28.dp),
+                    placeholder = { Text("Search music") },
+                    trailingIcon = if (query.isEmpty()) {
+                        null
+                    } else {
+                        {
+                            IconButton(onClick = { query = "" }) {
+                                Icon(NextIcons.MusicClose, contentDescription = "Clear")
+                            }
+                        }
+                    },
+                )
+            }
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Library.entries.forEach { option ->
@@ -216,62 +299,6 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
                     )
                 }
             }
-                IconButton(
-                    onClick = {
-                        searching = !searching
-                        if (!searching) query = ""
-                    },
-                ) {
-                    Icon(
-                        if (searching) NextIcons.MusicClose else NextIcons.MusicSearch,
-                        contentDescription = "Search",
-                    )
-                }
-                Box {
-                    IconButton(onClick = { sortMenu = true }) {
-                        Icon(NextIcons.MusicSort, contentDescription = "Sort")
-                    }
-                    DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
-                        SortBy.entries.forEach { option ->
-                            DropdownMenuItem(
-                                text = { Text(if (option == sortBy) "✓ ${option.label}" else option.label) },
-                                onClick = {
-                                    sortBy = option
-                                    sortMenu = false
-                                },
-                            )
-                        }
-                        DropdownMenuItem(
-                            text = { Text(if (hideShort) "✓ Hide clips under 30 s" else "Hide clips under 30 s") },
-                            onClick = {
-                                hideShort = !hideShort
-                                prefs.edit().putBoolean("hide_short", hideShort).apply()
-                                sortMenu = false
-                            },
-                        )
-                    }
-                }
-            }
-            if (searching) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                    singleLine = true,
-                    shape = RoundedCornerShape(28.dp),
-                    placeholder = { Text("Search music") },
-                    leadingIcon = { Icon(NextIcons.MusicSearch, contentDescription = null) },
-                    trailingIcon = if (query.isEmpty()) {
-                        null
-                    } else {
-                        {
-                            IconButton(onClick = { query = "" }) {
-                                Icon(NextIcons.MusicClose, contentDescription = "Clear")
-                            }
-                        }
-                    },
-                )
-            }
         }
 
         Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -281,7 +308,7 @@ fun MusicSection(setPlayAll: (() -> Unit) -> Unit) {
                 }
                 songs == null -> Text("Loading songs…")
                 visible.isEmpty() -> Text(
-                    if (library == Library.FAVOURITES) "No favourites yet" else "No songs found",
+                    if (view == Library.FAVOURITES) "No favourites yet" else "No songs found",
                 )
                 showGroups -> LazyColumn(modifier = Modifier.fillMaxSize()) {
                     val groups = visible.groupBy(groupOf!!).toList().sortedBy { it.first.lowercase() }

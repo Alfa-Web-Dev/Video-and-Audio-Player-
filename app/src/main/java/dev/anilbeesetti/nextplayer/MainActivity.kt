@@ -2,7 +2,9 @@ package dev.anilbeesetti.nextplayer
 
 import android.content.Intent
 import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
+import com.alfawebdev.myplayer.MusicActions
 import com.alfawebdev.myplayer.MusicSection
+import com.alfawebdev.myplayer.rememberMusicUiState
 import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.HomeAudioSection
 import dev.anilbeesetti.nextplayer.feature.videopicker.screens.mediapicker.LocalHomeAudioSection
 import android.content.res.Configuration
@@ -180,6 +182,7 @@ class MainActivity : FragmentActivity() {
                         }
                     }
 
+                    val musicUi = rememberMusicUiState()
                     val mediaStack = navState.backStacks.getValue(TopLevelDestination.MEDIA.route)
                     val playlistStack = navState.backStacks.getValue(
                         TopLevelDestination.PLAYLISTS.route,
@@ -244,7 +247,9 @@ class MainActivity : FragmentActivity() {
                             LocalHomeAudioSection provides HomeAudioSection(
                                 openRequested = openMusic,
                                 onOpened = { openMusic = false },
-                                content = { setPlayAll -> MusicSection(setPlayAll) },
+                                searching = musicUi.searching,
+                                actions = { MusicActions(musicUi) },
+                                content = { MusicSection(musicUi) },
                             ),
                             LocalNavigationBottomPadding provides
                                 layoutPaddingValues.calculateBottomPadding(),
