@@ -2,6 +2,9 @@ package com.alfawebdev.myplayer
 
 import android.app.PendingIntent
 import android.content.Intent
+import androidx.media3.common.Player
+import android.os.Looper
+import android.os.Handler
 import dev.anilbeesetti.nextplayer.MainActivity
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -17,6 +20,31 @@ import com.google.common.util.concurrent.ListenableFuture
 /** Keeps music playing when the app is in the background. */
 class MusicService : MediaSessionService() {
     private var session: MediaSession? = null
+    private var exoPlayer: ExoPlayer? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private val sleep = Runnable {
+        exoPlayer?.pause()
+        sleepAt = 0L
+    }
+
+    val audioSessionId: Int get() = exoPlayer?.audioSessionId ?: 0
+
+    /** Pauses the music after [minutes]; 0 cancels the timer. */
+    fun setSleepTimer(minutes: Int) {
+        handler.removeCallbacks(sleep)
+        sleepAt = 0L
+        if (minutes > 0) {
+            sleepAt = System.currentTimeMillis() + minutes * 60_000L
+            handler.postDelayed(sleep, minutes * 60_000L)
+        }
+    }
+
+    companion object {
+        var instance: MusicService? = null
+            private set
+        var sleepAt = 0L
+            private set
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -28,6 +56,22 @@ class MusicService : MediaSessionService() {
             .setHandleAudioBecomingNoisy(true)
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
+        exoPlayer = player
+        instance = this
+        QueueStore.restore(this, player)
+        player.addListener(object : Player.Listener {
+            override fun onEvents(player: Player, events: Player.Events) {
+                if (events.containsAny(
+                        Player.EVENT_IS_PLAYING_CHANGED,
+                        Player.EVENT_MEDIA_ITEM_TRANSITION,
+                        Player.EVENT_TIMELINE_CHANGED,
+                        Player.EVENT_POSITION_DISCONTINUITY,
+                    )
+                ) {
+                    QueueStore.save(this@MusicService, player)
+                }
+            }
+        })
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java).putExtra(EXTRA_OPEN_MUSIC, true)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
@@ -52,6 +96,11 @@ class MusicService : MediaSessionService() {
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo) = session
 
     override fun onDestroy() {
+        handler.removeCallbacks(sleep)
+        sleepAt = 0L
+        instance = null
+        exoPlayer?.let { QueueStore.save(this, it) }
+        exoPlayer = null
         session?.let {
             it.player.release()
             it.release()

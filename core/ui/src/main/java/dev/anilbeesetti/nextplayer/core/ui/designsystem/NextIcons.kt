@@ -1,5 +1,12 @@
 package dev.anilbeesetti.nextplayer.core.ui.designsystem
 
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
+import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Equalizer
+import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Shuffle
@@ -107,6 +114,18 @@ object NextIcons {
     val ArrowDownward = Icons.Rounded.ArrowDownward
     val ArrowUpward = Icons.Rounded.ArrowUpward
     val Audio = Icons.Rounded.Audiotrack
+    val MusicFavorite = Icons.Rounded.Favorite
+    val MusicFavoriteBorder = Icons.Rounded.FavoriteBorder
+    val MusicEqualizer = Icons.Rounded.Equalizer
+    val MusicSleep = Icons.Rounded.Bedtime
+    val MusicSpeed = Icons.Rounded.Speed
+    val MusicQueue = Icons.AutoMirrored.Rounded.QueueMusic
+    val MusicMore = Icons.Rounded.MoreVert
+    val MusicSort = Icons.AutoMirrored.Rounded.Sort
+    val MusicDown = Icons.Rounded.KeyboardArrowDown
+    val MusicSearch = Icons.Rounded.Search
+    val MusicClose = Icons.Rounded.Close
+    val MusicBack = Icons.AutoMirrored.Rounded.ArrowBack
     val MusicPause = Icons.Rounded.Pause
     val MusicSkipNext = Icons.Rounded.SkipNext
     val MusicSkipPrevious = Icons.Rounded.SkipPrevious
