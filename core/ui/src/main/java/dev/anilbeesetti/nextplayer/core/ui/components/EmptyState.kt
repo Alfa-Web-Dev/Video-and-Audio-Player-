@@ -34,8 +34,8 @@ import androidx.compose.ui.unit.dp
 fun EmptyState(
     icon: ImageVector,
     title: String,
-    modifier: Modifier = Modifier,
     subtitle: String? = null,
+    modifier: Modifier = Modifier,
     action: @Composable () -> Unit = {},
 ) {
     var shown by remember { mutableStateOf(false) }
