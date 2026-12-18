@@ -69,7 +69,7 @@ object DownloadEngine {
             }
             ready = true
             // Sites change often; keep the extractor fresh in the background.
-            scope.launch { runCatching { YoutubeDL.getInstance().updateYoutubeDL(app, YoutubeDL.UpdateChannel._STABLE) } }
+            scope.launch { runCatching { YoutubeDL.getInstance().updateYoutubeDL(context.applicationContext, YoutubeDL.UpdateChannel._STABLE) } }
         }
     }
 
