@@ -1,6 +1,13 @@
 package dev.anilbeesetti.nextplayer.core.ui.components
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +49,14 @@ fun EmptyState(
     LaunchedEffect(Unit) { shown = true }
     val progress by animateFloatAsState(if (shown) 1f else 0f, tween(400), label = "empty_in")
 
+    val float = rememberInfiniteTransition(label = "float")
+    val bobDp by float.animateFloat(
+        initialValue = -6f,
+        targetValue = 6f,
+        animationSpec = infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "bob",
+    )
+    val bob = bobDp * LocalDensity.current.density
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -52,14 +67,10 @@ fun EmptyState(
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(136.dp)) {
+            SpinningBlob(136.dp, MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f), seconds = 30)
             Box(
                 Modifier
-                    .size(136.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)),
-            )
-            Box(
-                Modifier
+                    .graphicsLayer { translationY = bob }
                     .size(96.dp)
                     .clip(RoundedCornerShape(32.dp))
                     .background(MaterialTheme.colorScheme.primaryContainer),

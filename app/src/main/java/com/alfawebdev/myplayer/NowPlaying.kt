@@ -27,7 +27,13 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Slider
+import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import dev.anilbeesetti.nextplayer.core.ui.components.SpinningBlob
+import dev.anilbeesetti.nextplayer.core.ui.components.WavySeekBar
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -61,7 +67,10 @@ fun MiniPlayer(ui: PlayerUi, player: Player, onOpen: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp)
+            .clip(RoundedCornerShape(28.dp))
             .clickable(onClick = onOpen),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
     ) {
         Row(
             modifier = Modifier.padding(8.dp),
@@ -114,7 +123,10 @@ fun NowPlayingSheet(
                 Queue(ui, player, Modifier.height(280.dp))
             } else {
                 val scale by animateFloatAsState(if (ui.playing) 1f else 0.85f, label = "artwork")
-                Artwork(ui.artwork, 280.dp, Modifier.scale(scale))
+                Box(modifier = Modifier.size(320.dp).scale(scale), contentAlignment = Alignment.Center) {
+                    SpinningBlob(320.dp, MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f))
+                    Artwork(ui.artwork, 260.dp)
+                }
             }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
@@ -131,14 +143,15 @@ fun NowPlayingSheet(
                     onFavourite,
                 )
             }
-            Slider(
+            WavySeekBar(
                 value = drag ?: ui.position.toFloat().coerceAtMost(ui.duration.toFloat()),
+                max = ui.duration.toFloat(),
+                playing = ui.playing,
                 onValueChange = { drag = it },
                 onValueChangeFinished = {
                     drag?.let { player.seekTo(it.toLong()) }
                     drag = null
                 },
-                valueRange = 0f..ui.duration.toFloat().coerceAtLeast(1f),
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(time(drag?.toLong() ?: ui.position), style = MaterialTheme.typography.labelMedium)

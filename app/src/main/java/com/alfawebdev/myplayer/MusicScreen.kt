@@ -36,6 +36,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import dev.anilbeesetti.nextplayer.core.ui.components.PlayingBars
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -404,7 +405,17 @@ private fun SongRow(
                 MaterialTheme.colorScheme.background
             },
         ),
-        leadingContent = { Artwork(song.artwork, 52.dp) },
+        leadingContent = {
+            Box(contentAlignment = Alignment.Center) {
+                Artwork(song.artwork, 52.dp)
+                if (current) {
+                    Box(
+                        Modifier.size(52.dp).clip(RoundedCornerShape(6.dp)).background(Color.Black.copy(alpha = 0.45f)),
+                        contentAlignment = Alignment.Center,
+                    ) { PlayingBars(color = Color.White) }
+                }
+            }
+        },
         headlineContent = { Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         supportingContent = {
             Text("${song.artist} • ${time(song.duration)}", maxLines = 1, overflow = TextOverflow.Ellipsis)
