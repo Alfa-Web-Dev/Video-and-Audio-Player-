@@ -49,3 +49,11 @@
 -dontwarn org.ietf.jgss.**
 -dontwarn org.openjsse.**
 -dontwarn java.rmi.UnmarshalException
+
+# The downloader reads yt-dlp JSON through reflection (Jackson); R8 must not strip it.
+-keep class com.yausername.** { *; }
+-keep class com.fasterxml.jackson.** { *; }
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-dontwarn com.fasterxml.jackson.**
+-dontwarn org.apache.commons.compress.**
+-dontwarn org.tukaani.xz.**
