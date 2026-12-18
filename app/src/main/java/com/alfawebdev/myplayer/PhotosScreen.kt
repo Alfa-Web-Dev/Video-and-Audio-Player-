@@ -92,6 +92,8 @@ data class Photo(
 /** Shared between the Home top bar and the photo grid. */
 class PhotosUiState {
     var albums by mutableStateOf(false)
+    var searching by mutableStateOf(false)
+    var query by mutableStateOf("")
 }
 
 @Composable
@@ -99,6 +101,9 @@ fun rememberPhotosUiState(): PhotosUiState = remember { PhotosUiState() }
 
 @Composable
 fun PhotoActions(state: PhotosUiState) {
+    IconButton(onClick = { state.searching = true }) {
+        Icon(imageVector = NextIcons.MusicSearch, contentDescription = "Search")
+    }
     IconButton(onClick = { state.albums = !state.albums }) {
         Icon(
             imageVector = if (state.albums) NextIcons.PhotoSection else NextIcons.PhotoAlbums,
@@ -126,7 +131,11 @@ fun PhotosSection(state: PhotosUiState) {
     LaunchedEffect(granted, refresh) {
         if (granted) photos = withContext(Dispatchers.IO) { loadPhotos(context) }
     }
-    BackHandler(enabled = album != null) { album = null }
+    BackHandler(enabled = state.searching) {
+        state.searching = false
+        state.query = ""
+    }
+    BackHandler(enabled = album != null && !state.searching) { album = null }
 
     val bottom = PaddingValues(bottom = LocalNavigationBottomPadding.current + 16.dp)
     val all = photos
@@ -137,8 +146,11 @@ fun PhotosSection(state: PhotosUiState) {
         all == null -> Message("Loading photos…")
         all.isEmpty() -> Message("No photos yet")
         else -> {
-            val shown = if (album == null) all else all.filter { it.albumId == album }
-            val albumsPage = state.albums && album == null
+            val needle = state.query.trim()
+            val shown = all
+                .filter { album == null || it.albumId == album }
+                .filter { needle.isEmpty() || it.name.contains(needle, true) || it.album.contains(needle, true) }
+            val albumsPage = state.albums && album == null && !state.searching
             AnimatedContent(
                 targetState = albumsPage,
                 transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.96f)) togetherWith fadeOut() },

@@ -126,17 +126,6 @@ private fun AboutPreferencesScreenContent(
                 },
                 onLibrariesClick = { onAction(AboutPreferencesAction.OpenLibraries) },
             )
-            ListSectionTitle(text = "Legal")
-            ClickablePreferenceItem(
-                title = "Open source licence",
-                description = "GNU GPL v3.0",
-                icon = ImageVector.vectorResource(R.drawable.ic_github),
-                onClick = {
-                    uriHandler.openUriOrShowToast(uri = "$GITHUB_URL/blob/main/LICENSE", context = context)
-                },
-                isFirstItem = true,
-                isLastItem = true,
-            )
         }
     }
 }

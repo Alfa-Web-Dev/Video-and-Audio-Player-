@@ -454,61 +454,73 @@ fun NextNavigationBar(
                 Spacer(Modifier.weight(weight = 1f))
             }
 
-            fabState?.let { fab ->
-                FloatingActionButton(
-                    onClick = fab.onClick,
-                    modifier = Modifier
-                        .testTag(tag = "top_level_fab")
-                        .focusRequester(focusRequester = fabFocusRequester)
-                        .tvFocusRing(shape = MaterialTheme.shapes.large)
-                        .focusProperties {
-                            if (isTv) {
-                                up =
-                                    fab.upFocusRequester.takeUnless { it == FocusRequester.Default }
-                                        ?: contentFocusRequester
-                            }
-                        },
-                    shape = MaterialTheme.shapes.large,
-                ) {
-                    AnimatedContent(
-                        targetState = fab,
-                        transitionSpec = {
-                            fadeIn(
-                                animationSpec = tween(
-                                    durationMillis = 250,
-                                    easing = FastOutSlowInEasing,
-                                ),
-                            ) +
-                                scaleIn(
-                                    animationSpec = tween(
-                                        durationMillis = 250,
-                                        easing = FastOutSlowInEasing,
-                                    ),
-                                    initialScale = 0.25f,
-                                ) togetherWith
-                                fadeOut(
-                                    animationSpec = tween(
-                                        durationMillis = 250,
-                                        easing = FastOutSlowInEasing,
-                                    ),
-                                ) +
-                                scaleOut(
-                                    animationSpec = tween(
-                                        durationMillis = 250,
-                                        easing = FastOutSlowInEasing,
-                                    ),
-                                    targetScale = 0.25f,
-                                )
-                        },
-                        label = "fab_icon_swap",
-                    ) { fab ->
-                        Icon(
-                            imageVector = fab.icon,
-                            contentDescription = null,
-                        )
-                    }
+            if (showFabOnly) {
+                fabState?.let { fab ->
+                    TopLevelFabButton(fab, contentFocusRequester, fabFocusRequester)
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun TopLevelFabButton(
+    fab: TopLevelFabState,
+    contentFocusRequester: FocusRequester,
+    fabFocusRequester: FocusRequester,
+) {
+    val isTv = LocalContext.current.isTelevision
+    FloatingActionButton(
+        onClick = fab.onClick,
+        modifier = Modifier
+            .testTag(tag = "top_level_fab")
+            .focusRequester(focusRequester = fabFocusRequester)
+            .tvFocusRing(shape = MaterialTheme.shapes.large)
+            .focusProperties {
+                if (isTv) {
+                    up =
+                        fab.upFocusRequester.takeUnless { it == FocusRequester.Default }
+                            ?: contentFocusRequester
+                }
+            },
+        shape = MaterialTheme.shapes.large,
+    ) {
+        AnimatedContent(
+            targetState = fab,
+            transitionSpec = {
+                fadeIn(
+                    animationSpec = tween(
+                        durationMillis = 250,
+                        easing = FastOutSlowInEasing,
+                    ),
+                ) +
+                    scaleIn(
+                        animationSpec = tween(
+                            durationMillis = 250,
+                            easing = FastOutSlowInEasing,
+                        ),
+                        initialScale = 0.25f,
+                    ) togetherWith
+                    fadeOut(
+                        animationSpec = tween(
+                            durationMillis = 250,
+                            easing = FastOutSlowInEasing,
+                        ),
+                    ) +
+                    scaleOut(
+                        animationSpec = tween(
+                            durationMillis = 250,
+                            easing = FastOutSlowInEasing,
+                        ),
+                        targetScale = 0.25f,
+                    )
+            },
+            label = "fab_icon_swap",
+        ) { fab ->
+            Icon(
+                imageVector = fab.icon,
+                contentDescription = null,
+            )
         }
     }
 }

@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
 import com.alfawebdev.myplayer.MusicActions
+import dev.anilbeesetti.nextplayer.core.ui.components.AppSearchTopBar
 import com.alfawebdev.myplayer.MusicSection
 import com.alfawebdev.myplayer.PhotoActions
 import com.alfawebdev.myplayer.PhotosSection
@@ -20,6 +21,10 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedVisibility
+import dev.anilbeesetti.nextplayer.navigation.TopLevelFabButton
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -258,7 +263,21 @@ class MainActivity : FragmentActivity() {
                                         id = "audio",
                                         label = audioLabel,
                                         icon = NextIcons.Audio,
-                                        searching = musicUi.searching,
+                                        searchBar = if (musicUi.searching) {
+                                            {
+                                                AppSearchTopBar(
+                                                    query = musicUi.query,
+                                                    onQueryChange = { musicUi.query = it },
+                                                    placeholder = "Search songs, albums and artists",
+                                                    onBack = {
+                                                        musicUi.searching = false
+                                                        musicUi.query = ""
+                                                    },
+                                                )
+                                            }
+                                        } else {
+                                            null
+                                        },
                                         actions = { MusicActions(musicUi) },
                                         content = { MusicSection(musicUi) },
                                     ),
@@ -266,6 +285,21 @@ class MainActivity : FragmentActivity() {
                                         id = "photos",
                                         label = "Photos",
                                         icon = NextIcons.PhotoSection,
+                                        searchBar = if (photosUi.searching) {
+                                            {
+                                                AppSearchTopBar(
+                                                    query = photosUi.query,
+                                                    onQueryChange = { photosUi.query = it },
+                                                    placeholder = "Search photos and albums",
+                                                    onBack = {
+                                                        photosUi.searching = false
+                                                        photosUi.query = ""
+                                                    },
+                                                )
+                                            }
+                                        } else {
+                                            null
+                                        },
                                         actions = { PhotoActions(photosUi) },
                                         content = { PhotosSection(photosUi) },
                                     ),
@@ -363,6 +397,17 @@ fun NavigationLayout(
                     )
                 }
             },
+            floatingActionButton = {
+                AnimatedVisibility(
+                    visible = !showNavRail && showNavigation && showBottomBar && displayedFabState != null,
+                    enter = fadeIn() + scaleIn(),
+                    exit = fadeOut() + scaleOut(),
+                ) {
+                    displayedFabState?.let { fab ->
+                        TopLevelFabButton(fab, contentFocusRequester, fabFocusRequester)
+                    }
+                }
+            },
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
             contentWindowInsets = WindowInsets(0.dp),
             content = {
@@ -386,10 +431,14 @@ fun NavigationLayout(
                                 .focusGroup()
                         },
                 ) {
+                    val fabRoom by animateDpAsState(
+                        targetValue = if (!showNavRail && showBottomBar && displayedFabState != null) 80.dp else 0.dp,
+                        label = "fab_room",
+                    )
                     content(
                         PaddingValues(
                             start = if (showNavRail) railWidth else 0.dp,
-                            bottom = it.calculateBottomPadding(),
+                            bottom = it.calculateBottomPadding() + fabRoom,
                         ),
                     )
                 }

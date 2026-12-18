@@ -9,8 +9,8 @@ class HomeSection(
     val id: String,
     val label: String,
     val icon: ImageVector,
-    /** True while the section shows its own full header, such as a search page. */
-    val searching: Boolean = false,
+    /** Shown in place of the normal top bar while the section is searching. */
+    val searchBar: (@Composable () -> Unit)? = null,
     val actions: @Composable () -> Unit,
     val content: @Composable () -> Unit,
 )

@@ -3,8 +3,6 @@ package com.alfawebdev.myplayer
 import android.Manifest
 import android.content.ComponentName
 import android.content.Context
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.FocusRequester
 import android.content.SharedPreferences
 import android.content.Intent
 import android.net.Uri
@@ -114,6 +112,7 @@ private fun Player.snapshot() = PlayerUi(
 /** Search and sort choices, shared between the Home top bar and the song list. */
 class MusicUiState(private val prefs: SharedPreferences) {
     var searching by mutableStateOf(false)
+    var query by mutableStateOf("")
     var sortBy by mutableStateOf(SortBy.entries.getOrElse(prefs.getInt("sort", 0)) { SortBy.TITLE })
         private set
     var hideShort by mutableStateOf(prefs.getBoolean("hide_short", false))
@@ -183,9 +182,8 @@ fun MusicSection(state: MusicUiState) {
     var favourites by remember { mutableStateOf(prefs.getStringSet("favourites", emptySet()).orEmpty().toSet()) }
     var library by rememberSaveable { mutableStateOf(Library.ALBUMS) }
     var group by rememberSaveable { mutableStateOf<String?>(null) }
-    var query by rememberSaveable { mutableStateOf("") }
     val searching = state.searching
-    val focus = remember { FocusRequester() }
+    val query = state.query
     // The Home list always shows every song; the other views belong to the search page.
     val view = if (searching) library else Library.SONGS
     var showNowPlaying by rememberSaveable { mutableStateOf(false) }
@@ -251,7 +249,7 @@ fun MusicSection(state: MusicUiState) {
 
     fun closeSearch() {
         state.searching = false
-        query = ""
+        state.query = ""
         group = null
     }
 
@@ -263,34 +261,8 @@ fun MusicSection(state: MusicUiState) {
             .padding(bottom = LocalNavigationBottomPadding.current),
     ) {
         if (searching) {
-            LaunchedEffect(Unit) { focus.requestFocus() }
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconButton(onClick = { closeSearch() }) {
-                    Icon(NextIcons.MusicBack, contentDescription = "Back")
-                }
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier.weight(1f).focusRequester(focus),
-                    singleLine = true,
-                    shape = RoundedCornerShape(28.dp),
-                    placeholder = { Text("Search music") },
-                    trailingIcon = if (query.isEmpty()) {
-                        null
-                    } else {
-                        {
-                            IconButton(onClick = { query = "" }) {
-                                Icon(NextIcons.MusicClose, contentDescription = "Clear")
-                            }
-                        }
-                    },
-                )
-            }
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+                modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Library.entries.forEach { option ->

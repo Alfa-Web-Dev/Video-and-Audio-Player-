@@ -200,7 +200,7 @@ internal fun MediaPickerScreenContent(
         topBarDownModifier = topBarDownModifier.tvFocusRing(isTv = isTv),
         onAction = onAction,
         topBar = {
-            if (section?.searching != true) NextTopAppBar(
+            if (section?.searchBar != null) section.searchBar.invoke() else NextTopAppBar(
                 title = {
                     if (sections == null) {
                         Text(
