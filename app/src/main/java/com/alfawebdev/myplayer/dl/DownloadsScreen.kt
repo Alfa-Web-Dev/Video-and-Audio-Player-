@@ -1,6 +1,20 @@
 package com.alfawebdev.myplayer.dl
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.ActivityInfo
+import android.view.View
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.AssistChip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
@@ -20,7 +34,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.background
@@ -105,72 +118,142 @@ fun DownloadsScreen() {
         field = target
     }
 
-    BackHandler(enabled = canGoBack) { web?.goBack() }
+    var fullscreen by remember { mutableStateOf<View?>(null) }
+    val fullscreenCallback = remember { arrayOfNulls<WebChromeClient.CustomViewCallback>(1) }
+    val savedOrientation = remember { intArrayOf(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) }
+    fun activity(): Activity? {
+        var c: Context? = context
+        while (c is ContextWrapper) {
+            if (c is Activity) return c
+            c = c.baseContext
+        }
+        return null
+    }
+    fun exitFullscreen() {
+        val view = fullscreen ?: return
+        val act = activity()
+        if (act != null) {
+            (act.window.decorView as ViewGroup).removeView(view)
+            WindowCompat.getInsetsController(act.window, act.window.decorView).show(WindowInsetsCompat.Type.systemBars())
+            act.requestedOrientation = savedOrientation[0]
+        }
+        fullscreen = null
+        fullscreenCallback[0]?.onCustomViewHidden()
+        fullscreenCallback[0] = null
+    }
+    fun enterFullscreen(view: View, callback: WebChromeClient.CustomViewCallback) {
+        val act = activity() ?: run { callback.onCustomViewHidden(); return }
+        if (fullscreen != null) { callback.onCustomViewHidden(); return }
+        fullscreen = view
+        fullscreenCallback[0] = callback
+        view.setBackgroundColor(android.graphics.Color.BLACK)
+        (act.window.decorView as ViewGroup).addView(
+            view,
+            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
+        )
+        WindowCompat.getInsetsController(act.window, act.window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
+        savedOrientation[0] = act.requestedOrientation
+        act.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+    }
+
+    BackHandler(enabled = canGoBack && fullscreen == null) { web?.goBack() }
 
     val canSave = startUrl != null && currentUrl.startsWith("http")
     if (canSave) {
         BindTopLevelFab(key = TopLevelFabKey.DOWNLOADS, icon = NextIcons.Download) { showSave = true }
     }
 
+    BackHandler(enabled = fullscreen != null) { exitFullscreen() }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .statusBarsPadding()
-            .padding(bottom = LocalNavigationBottomPadding.current),
+            .background(MaterialTheme.colorScheme.surfaceContainer),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            if (canGoBack) {
-                FilledTonalIconButton(onClick = { web?.goBack() }) {
-                    Icon(NextIcons.ArrowBack, contentDescription = "Back")
-                }
-            }
-            OutlinedTextField(
-                value = if (editing) field else (if (currentUrl.isBlank()) field else Uri.parse(currentUrl).host.orEmpty().removePrefix("www.")),
-                onValueChange = { field = it; editing = true },
-                modifier = Modifier.weight(1f),
-                placeholder = { Text("Search or paste a link", maxLines = 1) },
-                leadingIcon = { Icon(NextIcons.Globe, contentDescription = null) },
-                trailingIcon = {
-                    if (startUrl != null) {
-                        IconButton(onClick = { if (loading) web?.stopLoading() else web?.reload() }) {
-                            Icon(if (loading) NextIcons.Close else NextIcons.Refresh, contentDescription = null)
+        NextTopAppBar(
+            title = {
+                OutlinedTextField(
+                    value = if (editing) field else (if (currentUrl.isBlank()) field else Uri.parse(currentUrl).host.orEmpty().removePrefix("www.")),
+                    onValueChange = { field = it; editing = true },
+                    modifier = Modifier.fillMaxWidth().onFocusChanged { if (it.isFocused && !editing) { editing = true; field = currentUrl.ifBlank { field } } },
+                    placeholder = { Text("Search or paste a link", maxLines = 1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)) },
+                    leadingIcon = { Icon(NextIcons.Globe, contentDescription = null) },
+                    trailingIcon = {
+                        if (startUrl != null) {
+                            IconButton(onClick = { if (loading) web?.stopLoading() else web?.reload() }) {
+                                Icon(if (loading) NextIcons.Close else NextIcons.Refresh, contentDescription = null)
+                            }
                         }
+                    },
+                    singleLine = true,
+                    shape = CircleShape,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+                    keyboardActions = KeyboardActions(onGo = { editing = false; go(field) }),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                    ),
+                )
+            },
+            navigationIcon = {
+                if (canGoBack) {
+                    FilledTonalIconButton(onClick = { web?.goBack() }) {
+                        Icon(NextIcons.ArrowBack, contentDescription = "Back")
                     }
-                },
-                singleLine = true,
-                shape = CircleShape,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
-                keyboardActions = KeyboardActions(onGo = { editing = false; go(field) }),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    focusedBorderColor = Color.Transparent,
-                    unfocusedBorderColor = Color.Transparent,
-                ),
-            )
-            IconButton(onClick = { showQueue = true }) {
-                Icon(NextIcons.Download, contentDescription = "Downloads")
-            }
-        }
-        if (loading) {
-            LinearWavyProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(8.dp))
-        } else {
-            Spacer(Modifier.height(8.dp))
-        }
+                }
+            },
+            actions = {
+                IconButton(onClick = { showQueue = true }) {
+                    Icon(NextIcons.Download, contentDescription = "Downloads")
+                }
+            },
+        )
 
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+        Box(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(bottom = LocalNavigationBottomPadding.current)
+                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .background(MaterialTheme.colorScheme.background),
+        ) {
             val initial = startUrl
             if (initial == null) {
-                EmptyState(
-                    icon = NextIcons.Download,
-                    illustration = UiR.drawable.illus_download,
-                    title = "Browse and save",
-                    subtitle = "Search or paste a link. When a page has a video, tap the download button.",
-                )
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f)) {
+                        EmptyState(
+                            icon = NextIcons.Download,
+                            illustration = UiR.drawable.illus_download,
+                            title = "Browse and save",
+                            subtitle = "Search or paste a link. When a page has a video, tap the download button.",
+                        )
+                    }
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        AssistChip(onClick = {
+                            val clip = (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+                                .primaryClip?.getItemAt(0)?.text?.toString().orEmpty()
+                            if (clip.isBlank()) Toast.makeText(context, "Nothing copied yet", Toast.LENGTH_SHORT).show() else go(clip)
+                        }, label = { Text("Paste link") })
+                        buildList {
+                            add("Google" to "google.com")
+                            if (!dev.anilbeesetti.nextplayer.BuildConfig.PLAY_BUILD) add("YouTube" to "m.youtube.com")
+                            add("Instagram" to "instagram.com")
+                            add("Facebook" to "facebook.com")
+                            add("Vimeo" to "vimeo.com")
+                            add("Dailymotion" to "dailymotion.com")
+                        }.forEach { (name, host) ->
+                            AssistChip(onClick = { go(host) }, label = { Text(name) })
+                        }
+                    }
+                }
             } else {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
@@ -197,13 +280,24 @@ fun DownloadsScreen() {
                                 override fun onProgressChanged(view: WebView, newProgress: Int) {
                                     progress = newProgress / 100f
                                 }
+
+                                override fun onShowCustomView(view: View, callback: CustomViewCallback) {
+                                    enterFullscreen(view, callback)
+                                }
+
+                                override fun onHideCustomView() {
+                                    exitFullscreen()
+                                }
                             }
                             web = this
                             loadUrl(initial)
                         }
                     },
-                    onRelease = { it.destroy(); web = null },
+                    onRelease = { exitFullscreen(); it.destroy(); web = null },
                 )
+                if (loading) {
+                    LinearWavyProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(6.dp))
+                }
             }
         }
     }

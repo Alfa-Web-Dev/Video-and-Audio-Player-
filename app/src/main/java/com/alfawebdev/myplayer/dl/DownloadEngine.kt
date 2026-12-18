@@ -55,6 +55,7 @@ object DownloadEngine {
     private val blocked = listOf("youtube.com", "youtu.be", "youtube-nocookie.com", "googlevideo.com")
 
     fun isBlocked(url: String): Boolean {
+        if (!dev.anilbeesetti.nextplayer.BuildConfig.PLAY_BUILD) return false
         val host = runCatching { Uri.parse(url).host.orEmpty().lowercase() }.getOrDefault("")
         return blocked.any { host == it || host.endsWith(".$it") }
     }
@@ -67,6 +68,8 @@ object DownloadEngine {
                 FFmpeg.getInstance().init(app)
             }
             ready = true
+            // Sites change often; keep the extractor fresh in the background.
+            scope.launch { runCatching { YoutubeDL.getInstance().updateYoutubeDL(app, YoutubeDL.UpdateChannel._STABLE) } }
         }
     }
 
