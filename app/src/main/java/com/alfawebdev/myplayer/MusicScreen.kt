@@ -65,6 +65,7 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalNavigationBottomPadding
+import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -280,13 +281,21 @@ fun MusicSection(state: MusicUiState) {
 
         Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             when {
-                !granted -> Button(onClick = { permission.launchPermissionRequest() }) {
-                    Text("Allow access to music")
+                !granted -> EmptyState(
+                    icon = NextIcons.Audio,
+                    title = "Play your music",
+                    subtitle = "Allow access to find the songs on this device.",
+                ) {
+                    Button(onClick = { permission.launchPermissionRequest() }) { Text("Allow access") }
                 }
-                songs == null -> Text("Loading songs…")
-                visible.isEmpty() -> Text(
-                    if (view == Library.FAVOURITES) "No favourites yet" else "No songs found",
-                )
+                songs == null -> EmptyState(NextIcons.Audio, "Loading songs…")
+                visible.isEmpty() -> if (view == Library.FAVOURITES) {
+                    EmptyState(NextIcons.Audio, "No favourites yet", "Tap the heart on a song to keep it here.")
+                } else if (searching && query.isNotBlank()) {
+                    EmptyState(NextIcons.MusicSearch, "No results", "Try a different title, artist or album.")
+                } else {
+                    EmptyState(NextIcons.Audio, "No songs found", "Songs on this device will show up here.")
+                }
                 showGroups -> LazyColumn(modifier = Modifier.fillMaxSize()) {
                     val groups = visible.groupBy(groupOf!!).toList().sortedBy { it.first.lowercase() }
                     items(groups) { (name, inside) ->

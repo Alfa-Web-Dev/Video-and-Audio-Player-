@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.anilbeesetti.nextplayer.core.ui.R
+import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 
 const val CIRCULAR_PROGRESS_INDICATOR_TEST_TAG = "circularProgressIndicator"
@@ -41,39 +42,12 @@ fun CenterCircularProgressBar(modifier: Modifier = Modifier) {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NoVideosFound(contentPadding: PaddingValues) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(state = rememberScrollState())
-            .padding(paddingValues = contentPadding)
-            .padding(
-                horizontal = 24.dp,
-                vertical = 40.dp,
-            ),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .clip(MaterialTheme.shapes.large)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .padding(24.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = NextIcons.Video,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(40.dp),
-            )
-        }
-        Spacer(modifier = Modifier.size(16.dp))
-        Text(
-            text = stringResource(id = R.string.no_videos_found),
-            style = MaterialTheme.typography.titleLargeEmphasized,
-        )
-    }
+    EmptyState(
+        icon = NextIcons.Video,
+        title = stringResource(id = R.string.no_videos_found),
+        subtitle = "Videos on this device will show up here.",
+        modifier = Modifier.padding(paddingValues = contentPadding),
+    )
 }

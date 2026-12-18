@@ -73,6 +73,7 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalNavigationBottomPadding
+import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -140,11 +141,15 @@ fun PhotosSection(state: PhotosUiState) {
     val bottom = PaddingValues(bottom = LocalNavigationBottomPadding.current + 16.dp)
     val all = photos
     when {
-        !granted -> Message("See your photos here") {
+        !granted -> EmptyState(
+            icon = NextIcons.PhotoSection,
+            title = "See your photos here",
+            subtitle = "Allow access to browse your photos and albums.",
+        ) {
             Button(onClick = { permission.launchPermissionRequest() }) { Text("Allow access") }
         }
-        all == null -> Message("Loading photos…")
-        all.isEmpty() -> Message("No photos yet")
+        all == null -> EmptyState(NextIcons.PhotoSection, "Loading photos…")
+        all.isEmpty() -> EmptyState(NextIcons.PhotoSection, "No photos yet", "Photos on this device will show up here.")
         else -> {
             val needle = state.query.trim()
             val shown = all
@@ -179,32 +184,6 @@ fun PhotosSection(state: PhotosUiState) {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun Message(text: String, action: @Composable () -> Unit = {}) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(96.dp)
-                .clip(RoundedCornerShape(32.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                NextIcons.PhotoSection,
-                contentDescription = null,
-                modifier = Modifier.size(48.dp),
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-            )
-        }
-        Text(text, style = MaterialTheme.typography.titleMedium)
-        action()
     }
 }
 
