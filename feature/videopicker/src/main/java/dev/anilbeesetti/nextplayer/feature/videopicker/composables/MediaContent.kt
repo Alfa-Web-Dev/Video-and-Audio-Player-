@@ -46,6 +46,7 @@ fun CenterCircularProgressBar(modifier: Modifier = Modifier) {
 fun NoVideosFound(contentPadding: PaddingValues) {
     EmptyState(
         icon = NextIcons.Video,
+        illustration = dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_video,
         title = stringResource(id = R.string.no_videos_found),
         subtitle = "Videos on this device will show up here.",
         modifier = Modifier.padding(paddingValues = contentPadding),

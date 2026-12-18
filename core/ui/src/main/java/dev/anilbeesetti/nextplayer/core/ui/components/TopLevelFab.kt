@@ -11,6 +11,7 @@ object TopLevelFabKey {
     const val MEDIA = "media"
     const val PLAYLISTS = "playlists"
     const val NETWORK = "network"
+    const val DOWNLOADS = "downloads"
     const val MORE = "more"
 }
 

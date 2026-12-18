@@ -143,13 +143,14 @@ fun PhotosSection(state: PhotosUiState) {
     when {
         !granted -> EmptyState(
             icon = NextIcons.PhotoSection,
+            illustration = dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_photos,
             title = "See your photos here",
             subtitle = "Allow access to browse your photos and albums.",
         ) {
             Button(onClick = { permission.launchPermissionRequest() }) { Text("Allow access") }
         }
         all == null -> EmptyState(NextIcons.PhotoSection, "Loading photos…")
-        all.isEmpty() -> EmptyState(NextIcons.PhotoSection, "No photos yet", "Photos on this device will show up here.")
+        all.isEmpty() -> EmptyState(NextIcons.PhotoSection, "No photos yet", "Photos on this device will show up here.", illustration = dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_photos)
         else -> {
             val needle = state.query.trim()
             val shown = all

@@ -4,7 +4,11 @@ import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
+import com.alfawebdev.myplayer.GlobalPlayer
+import com.alfawebdev.myplayer.OnboardingGate
 import com.alfawebdev.myplayer.MusicActions
+import com.alfawebdev.myplayer.dl.downloadsNavGraph
+import androidx.compose.foundation.layout.Column
 import dev.anilbeesetti.nextplayer.core.ui.components.AppSearchTopBar
 import com.alfawebdev.myplayer.MusicSection
 import com.alfawebdev.myplayer.PhotoActions
@@ -177,6 +181,7 @@ class MainActivity : FragmentActivity() {
                     color = MaterialTheme.colorScheme.surfaceContainer,
                 ) {
                     val navState = rememberTopLevelNavState()
+                    OnboardingGate()
 
                     LaunchedEffect(key1 = openMusic) {
                         if (openMusic) {
@@ -200,8 +205,8 @@ class MainActivity : FragmentActivity() {
                     val playlistStack = navState.backStacks.getValue(
                         TopLevelDestination.PLAYLISTS.route,
                     )
-                    val networkStack = navState.backStacks.getValue(
-                        TopLevelDestination.NETWORK.route,
+                    val downloadsStack = navState.backStacks.getValue(
+                        TopLevelDestination.DOWNLOADS.route,
                     )
                     val moreStack = navState.backStacks.getValue(TopLevelDestination.MORE.route)
 
@@ -214,10 +219,7 @@ class MainActivity : FragmentActivity() {
                             context = this@MainActivity,
                             backStack = playlistStack,
                         )
-                        networkNavGraph(
-                            context = this@MainActivity,
-                            backStack = networkStack,
-                        )
+                        downloadsNavGraph()
                         moreNavGraph(
                             context = this@MainActivity,
                             backStack = moreStack,
@@ -383,18 +385,21 @@ fun NavigationLayout(
         Scaffold(
             modifier = modifier,
             bottomBar = {
-                AnimatedVisibility(
-                    visible = showNavigation && showBottomBar,
-                    enter = fadeIn() + slideInVertically { it },
-                    exit = fadeOut() + slideOutVertically { it },
-                ) {
-                    NextNavigationBar(
-                        state = state,
-                        fabState = displayedFabState,
-                        contentFocusRequester = contentFocusRequester,
-                        fabFocusRequester = fabFocusRequester,
-                        showFabOnly = showNavRail,
-                    )
+                Column {
+                    GlobalPlayer()
+                    AnimatedVisibility(
+                        visible = showNavigation && showBottomBar,
+                        enter = fadeIn() + slideInVertically { it },
+                        exit = fadeOut() + slideOutVertically { it },
+                    ) {
+                        NextNavigationBar(
+                            state = state,
+                            fabState = displayedFabState,
+                            contentFocusRequester = contentFocusRequester,
+                            fabFocusRequester = fabFocusRequester,
+                            showFabOnly = showNavRail,
+                        )
+                    }
                 }
             },
             floatingActionButton = {

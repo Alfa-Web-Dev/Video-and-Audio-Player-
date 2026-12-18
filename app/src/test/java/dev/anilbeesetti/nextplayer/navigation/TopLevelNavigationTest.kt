@@ -17,7 +17,7 @@ class TopLevelNavigationTest {
             listOf(
                 TopLevelDestination.MEDIA,
                 TopLevelDestination.PLAYLISTS,
-                TopLevelDestination.NETWORK,
+                TopLevelDestination.DOWNLOADS,
                 TopLevelDestination.MORE,
             ),
             TopLevelDestination.entries,
@@ -63,7 +63,7 @@ class TopLevelNavigationTest {
         stacks.getValue(
             TopLevelDestination.PLAYLISTS.route,
         ).add(element = PlaylistDetailRoute(playlistId = 7))
-        state.switchTo(TopLevelDestination.NETWORK.route)
+        state.switchTo(TopLevelDestination.DOWNLOADS.route)
 
         state.openPlaylist(playlistId = 42)
         state.openPlaylist(playlistId = 42)

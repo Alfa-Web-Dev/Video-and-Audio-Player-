@@ -15,8 +15,8 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         applicationId = "com.alfawebdev.myplayer"
-        versionCode = 110
-        versionName = "2.0.0"
+        versionCode = 111
+        versionName = "2.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }
@@ -87,6 +87,9 @@ android {
     }
 
     packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
         resources {
             excludes.add("/META-INF/{AL2.0,LGPL2.1}")
             // Picnic signature data from Bouncy Castle; SSH never negotiates Picnic.
@@ -109,6 +112,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.youtubedl.library)
+    implementation(libs.youtubedl.ffmpeg)
 
     implementation(project(":core:common"))
     implementation(project(":core:data"))

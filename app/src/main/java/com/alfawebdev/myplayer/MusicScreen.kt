@@ -98,7 +98,7 @@ data class PlayerUi(
     val queueSize: Int = 0,
 )
 
-private fun Player.snapshot() = PlayerUi(
+internal fun Player.snapshot() = PlayerUi(
     id = currentMediaItem?.mediaId,
     title = currentMediaItem?.mediaMetadata?.title?.toString().orEmpty(),
     artist = currentMediaItem?.mediaMetadata?.artist?.toString().orEmpty(),
@@ -182,14 +182,14 @@ fun MusicSection(state: MusicUiState) {
     val granted = permission.status.isGranted
     val controller = rememberMusicController()
     var songs by remember { mutableStateOf<List<Song>?>(null) }
-    var favourites by remember { mutableStateOf(prefs.getStringSet("favourites", emptySet()).orEmpty().toSet()) }
+    val favourites = Favourites.ids
+    LaunchedEffect(Unit) { Favourites.load(context) }
     var library by rememberSaveable { mutableStateOf(Library.ALBUMS) }
     var group by rememberSaveable { mutableStateOf<String?>(null) }
     val searching = state.searching
     val query = state.query
     // The Home list always shows every song; the other views belong to the search page.
     val view = if (searching) library else Library.SONGS
-    var showNowPlaying by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(granted) {
         if (granted) songs = withContext(Dispatchers.IO) { loadSongs(context) }
@@ -215,10 +215,7 @@ fun MusicSection(state: MusicUiState) {
         }
     }
 
-    fun toggleFavourite(uri: String) {
-        favourites = if (uri in favourites) favourites - uri else favourites + uri
-        prefs.edit().putStringSet("favourites", favourites).apply()
-    }
+    fun toggleFavourite(uri: String) = Favourites.toggle(context, uri)
 
     val all = songs.orEmpty().filter { !state.hideShort || it.duration >= 30_000 }.let { list ->
         when (state.sortBy) {
@@ -285,6 +282,7 @@ fun MusicSection(state: MusicUiState) {
             when {
                 !granted -> EmptyState(
                     icon = NextIcons.Audio,
+                    illustration = dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_music,
                     title = "Play your music",
                     subtitle = "Allow access to find the songs on this device.",
                 ) {
@@ -296,7 +294,7 @@ fun MusicSection(state: MusicUiState) {
                 } else if (searching && query.isNotBlank()) {
                     EmptyState(NextIcons.MusicSearch, "No results", "Try a different title, artist or album.")
                 } else {
-                    EmptyState(NextIcons.Audio, "No songs found", "Songs on this device will show up here.")
+                    EmptyState(NextIcons.Audio, "No songs found", "Songs on this device will show up here.", illustration = dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_music)
                 }
                 showGroups -> LazyColumn(modifier = Modifier.fillMaxSize()) {
                     val groups = visible.groupBy(groupOf!!).toList().sortedBy { it.first.lowercase() }
@@ -360,24 +358,6 @@ fun MusicSection(state: MusicUiState) {
                 }
             }
         }
-
-        AnimatedVisibility(
-            visible = controller != null && ui.id != null,
-            enter = slideInVertically { it } + fadeIn(),
-            exit = slideOutVertically { it } + fadeOut(),
-        ) {
-            controller?.let { MiniPlayer(ui = ui, player = it, onOpen = { showNowPlaying = true }) }
-        }
-    }
-
-    if (showNowPlaying && controller != null && ui.id != null) {
-        NowPlayingSheet(
-            ui = ui,
-            player = controller,
-            favourite = ui.id in favourites,
-            onFavourite = { ui.id?.let(::toggleFavourite) },
-            onDismiss = { showNowPlaying = false },
-        )
     }
 }
 
@@ -456,7 +436,11 @@ fun Artwork(uri: Uri?, size: Dp, modifier: Modifier = Modifier) {
             .background(MaterialTheme.colorScheme.surfaceContainerHighest),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(NextIcons.Audio, contentDescription = null, modifier = Modifier.size(size / 2))
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(dev.anilbeesetti.nextplayer.core.ui.R.drawable.ic_cover_music),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+        )
         AsyncImage(
             model = uri,
             contentDescription = null,
@@ -480,7 +464,7 @@ private fun share(context: Context, song: Song) {
 }
 
 @Composable
-private fun rememberMusicController(): MediaController? {
+internal fun rememberMusicController(): MediaController? {
     val context = LocalContext.current.applicationContext
     var controller by remember { mutableStateOf<MediaController?>(null) }
     DisposableEffect(context) {

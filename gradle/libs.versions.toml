@@ -52,6 +52,8 @@ sardineAndroid = "0.9"
 
 
 [libraries]
+youtubedl-library = { group = "io.github.junkfood02.youtubedl-android", name = "library", version = "0.18.1" }
+youtubedl-ffmpeg = { group = "io.github.junkfood02.youtubedl-android", name = "ffmpeg", version = "0.18.1" }
 ktlint-ruleset-core = { module = "com.pinterest.ktlint:ktlint-cli-ruleset-core", version.ref = "ktlintCli" }
 ktlint-rule-engine = { module = "com.pinterest.ktlint:ktlint-rule-engine", version.ref = "ktlintCli" }
 ktlint-ruleset-standard = { module = "com.pinterest.ktlint:ktlint-ruleset-standard", version.ref = "ktlintCli" }

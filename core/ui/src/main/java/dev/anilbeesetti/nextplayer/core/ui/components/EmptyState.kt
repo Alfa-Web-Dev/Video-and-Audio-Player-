@@ -9,7 +9,9 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +45,7 @@ fun EmptyState(
     title: String,
     subtitle: String? = null,
     modifier: Modifier = Modifier,
+    illustration: Int? = null,
     action: @Composable () -> Unit = {},
 ) {
     var shown by remember { mutableStateOf(false) }
@@ -66,22 +69,30 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(136.dp)) {
-            SpinningBlob(136.dp, MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f), seconds = 30)
-            Box(
-                Modifier
-                    .graphicsLayer { translationY = bob }
-                    .size(96.dp)
-                    .clip(RoundedCornerShape(32.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    modifier = Modifier.size(44.dp),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
+        if (illustration != null) {
+            Image(
+                painter = painterResource(illustration),
+                contentDescription = null,
+                modifier = Modifier.size(200.dp).graphicsLayer { translationY = bob },
+            )
+        } else {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(136.dp)) {
+                SpinningBlob(136.dp, MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f), seconds = 30)
+                Box(
+                    Modifier
+                        .graphicsLayer { translationY = bob }
+                        .size(96.dp)
+                        .clip(RoundedCornerShape(32.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(44.dp),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
             }
         }
         Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
