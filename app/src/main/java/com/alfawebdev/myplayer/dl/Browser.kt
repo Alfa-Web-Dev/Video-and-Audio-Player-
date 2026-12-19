@@ -24,10 +24,16 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
+private val mediaPattern = Regex("""\.(mp4|webm|mkv|mov|m4v|3gp|mp3|m4a|aac|ogg|wav|flac|m3u8)$""")
+
 private const val DESKTOP_UA =
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
+class MediaHit(val url: String, val name: String)
+
 class BrowserTab(val id: Int, val web: WebView) {
+    val media = mutableStateListOf<MediaHit>()
+    var barVisible by mutableStateOf(true)
     var url by mutableStateOf("")
     var title by mutableStateOf("")
     var loading by mutableStateOf(false)
@@ -60,6 +66,9 @@ object Browser {
         tabs.add(tab)
         active = tabs.lastIndex
         tab.web.setTabCallbacks(tab)
+        tab.web.setOnScrollChangeListener { _, _, y, _, oldY ->
+            if (y > oldY + 12) tab.barVisible = false else if (y < oldY - 12 || y < 40) tab.barVisible = true
+        }
         if (url != null) {
             tab.url = url
             tab.web.loadUrl(url)
@@ -100,7 +109,20 @@ object Browser {
                 return scheme != "http" && scheme != "https" // keep "open in app" prompts out
             }
 
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): android.webkit.WebResourceResponse? {
+                val u = request.url.toString()
+                val path = request.url.path.orEmpty().lowercase()
+                if (mediaPattern.containsMatchIn(path)) {
+                    val name = Uri.decode(path.substringAfterLast('/')).ifBlank { "video" }
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        if (tab.media.none { it.url == u } && tab.media.size < 12) tab.media.add(MediaHit(u, name))
+                    }
+                }
+                return null
+            }
+
             override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
+                if (tab.url.substringBefore('#') != url.substringBefore('#')) tab.media.clear()
                 tab.loading = true
                 tab.url = url
                 tab.canGoBack = view.canGoBack()

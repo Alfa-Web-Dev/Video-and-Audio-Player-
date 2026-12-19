@@ -15,8 +15,8 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         applicationId = "com.alfawebdev.myplayer"
-        versionCode = 113
-        versionName = "2.3.0"
+        versionCode = 114
+        versionName = "2.4.0"
         // Pass -PplayBuild=true when building for the Play Store: it turns the site restrictions on.
         buildConfigField("boolean", "PLAY_BUILD", (project.findProperty("playBuild") == "true").toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

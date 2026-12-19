@@ -73,6 +73,7 @@ import dev.anilbeesetti.nextplayer.core.ui.components.BindTopLevelBottomBarVisib
 import dev.anilbeesetti.nextplayer.core.ui.components.BindTopLevelFab
 import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalNavigationBottomPadding
+import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
 import dev.anilbeesetti.nextplayer.core.ui.components.TopLevelFabKey
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 
@@ -110,7 +111,7 @@ fun DownloadsScreen() {
         editing = false
     }
 
-    BindTopLevelBottomBarVisible(visible = !immersive)
+    BindTopLevelBottomBarVisible(visible = !immersive && (!started || tab.barVisible))
     LaunchedEffect(immersive) { Browser.activity?.let { Browser.hideSystemBars(it, immersive) } }
     BackHandler(enabled = Browser.customView != null) { Browser.exitFullscreen() }
     BackHandler(enabled = immersive && Browser.customView == null) { Browser.immersive = false }
@@ -122,94 +123,80 @@ fun DownloadsScreen() {
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
         if (!immersive) {
-            Row(
-                modifier = Modifier.statusBarsPadding().fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                // Tab switcher, like Chrome: a small rounded square with the tab count.
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable { showTabs = true }
-                        .background(Color.Transparent),
-                    contentAlignment = Alignment.Center,
-                ) {
+            NextTopAppBar(
+                title = {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(46.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .padding(start = 14.dp, end = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(NextIcons.Globe, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Box(Modifier.weight(1f).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+                            val shown = if (editing) field else if (started) Uri.parse(tab.url).host.orEmpty().removePrefix("www.") else field
+                            if (shown.isEmpty()) {
+                                Text("Search or paste a link", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), maxLines = 1)
+                            }
+                            BasicTextField(
+                                value = shown,
+                                onValueChange = { field = it; editing = true },
+                                modifier = Modifier.fillMaxWidth().onFocusChanged {
+                                    if (it.isFocused && !editing) { editing = true; field = tab.url }
+                                    if (!it.isFocused) editing = false
+                                },
+                                singleLine = true,
+                                textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+                                keyboardActions = KeyboardActions(onGo = { go(field) }),
+                            )
+                        }
+                        if (started) {
+                            IconButton(onClick = { if (tab.loading) tab.web.stopLoading() else tab.web.reload() }, modifier = Modifier.size(38.dp)) {
+                                Icon(if (tab.loading) NextIcons.Close else NextIcons.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
+                            }
+                        }
+                    }
+                },
+                navigationIcon = {
+                    // Tab switcher, like Chrome: a small rounded square with the tab count.
                     Box(
-                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp))
-                            .background(Color.Transparent)
-                            .then(Modifier.padding(0.dp)),
+                        modifier = Modifier.padding(start = 4.dp).size(40.dp).clip(RoundedCornerShape(12.dp)).clickable { showTabs = true },
                         contentAlignment = Alignment.Center,
                     ) {
+                        val outline = MaterialTheme.colorScheme.onSurfaceVariant
                         androidx.compose.foundation.Canvas(Modifier.size(24.dp)) {
                             drawRoundRect(
-                                color = Color.Gray,
+                                color = outline,
                                 cornerRadius = androidx.compose.ui.geometry.CornerRadius(7.dp.toPx()),
                                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx()),
                             )
                         }
-                        Text(
-                            Browser.tabs.size.toString(),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
+                        Text(Browser.tabs.size.toString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
                     }
-                }
-                Row(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(40.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .padding(start = 12.dp, end = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(NextIcons.Globe, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Box(Modifier.weight(1f).padding(horizontal = 10.dp), contentAlignment = Alignment.CenterStart) {
-                        val shown = if (editing) field else if (started) Uri.parse(tab.url).host.orEmpty().removePrefix("www.") else field
-                        if (shown.isEmpty()) {
-                            Text("Search or paste a link", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), maxLines = 1)
-                        }
-                        BasicTextField(
-                            value = shown,
-                            onValueChange = { field = it; editing = true },
-                            modifier = Modifier.fillMaxWidth().onFocusChanged {
-                                if (it.isFocused && !editing) { editing = true; field = tab.url }
-                                if (!it.isFocused) editing = false
-                            },
-                            singleLine = true,
-                            textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
-                            keyboardActions = KeyboardActions(onGo = { go(field) }),
-                        )
-                    }
-                    if (started) {
-                        IconButton(onClick = { if (tab.loading) tab.web.stopLoading() else tab.web.reload() }, modifier = Modifier.size(32.dp)) {
-                            Icon(if (tab.loading) NextIcons.Close else NextIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                },
+                actions = {
+                    Box {
+                        IconButton(onClick = { menu = true }) { Icon(NextIcons.MusicMore, contentDescription = "More") }
+                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            DropdownMenuItem(text = { Text("New tab") }, onClick = { menu = false; Browser.newTab(context) })
+                            DropdownMenuItem(text = { Text("Downloads") }, onClick = { menu = false; showQueue = true })
+                            DropdownMenuItem(text = { Text(if (tab.desktop) "Mobile site" else "Desktop site") }, onClick = { menu = false; Browser.setDesktop(tab, !tab.desktop) })
+                            DropdownMenuItem(text = { Text("Full screen") }, onClick = { menu = false; Browser.immersive = true })
                         }
                     }
-                }
-                Box {
-                    IconButton(onClick = { menu = true }, modifier = Modifier.size(36.dp)) {
-                        Icon(NextIcons.MusicMore, contentDescription = "More")
-                    }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text("New tab") }, onClick = { menu = false; Browser.newTab(context) })
-                        DropdownMenuItem(text = { Text("Downloads") }, onClick = { menu = false; showQueue = true })
-                        DropdownMenuItem(text = { Text(if (tab.desktop) "Mobile site" else "Desktop site") }, onClick = { menu = false; Browser.setDesktop(tab, !tab.desktop) })
-                        DropdownMenuItem(text = { Text("Full screen") }, onClick = { menu = false; Browser.immersive = true })
-                    }
-                }
-            }
+                },
+            )
         }
 
         Box(
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(bottom = if (immersive) androidx.compose.ui.unit.Dp.Hairline else LocalNavigationBottomPadding.current)
+                .padding(bottom = if (immersive || (started && !tab.barVisible)) 0.dp else LocalNavigationBottomPadding.current)
                 .clip(RoundedCornerShape(topStart = if (immersive) 0.dp else 24.dp, topEnd = if (immersive) 0.dp else 24.dp))
                 .background(MaterialTheme.colorScheme.background),
         ) {
@@ -267,7 +254,7 @@ fun DownloadsScreen() {
     }
 
     if (showSave) {
-        SaveSheet(url = tab.url, onDismiss = { showSave = false }, onStarted = {
+        SaveSheet(url = tab.url, hits = tab.media.toList(), onDismiss = { showSave = false }, onStarted = {
             showSave = false
             showQueue = true
         })
@@ -319,7 +306,7 @@ private fun TabsSheet(onDismiss: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SaveSheet(url: String, onDismiss: () -> Unit, onStarted: () -> Unit) {
+private fun SaveSheet(url: String, hits: List<MediaHit>, onDismiss: () -> Unit, onStarted: () -> Unit) {
     val context = LocalContext.current
     var page by remember { mutableStateOf<PageInfo?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -336,17 +323,31 @@ private fun SaveSheet(url: String, onDismiss: () -> Unit, onStarted: () -> Unit)
         runCatching { DownloadEngine.info(context, url) }
             .onSuccess { page = it }
             .onFailure { e ->
-                val detail = e.message?.lineSequence()?.firstOrNull { it.isNotBlank() }?.take(200).orEmpty()
+                val detail = (e.javaClass.simpleName + ": " + e.message.orEmpty().lineSequence().firstOrNull { it.isNotBlank() }.orEmpty()).take(220)
                 error = "Couldn't find a video on this page." + if (detail.isNotEmpty()) "\n\n$detail" else ""
             }
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (hits.isNotEmpty()) {
+                Text("Found on this page", style = MaterialTheme.typography.titleMedium)
+                hits.forEach { hit ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(hit.name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        FilledTonalButton(onClick = {
+                            DownloadEngine.startDirect(context, hit, url)
+                            onStarted()
+                        }) { Text("Download") }
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+            }
             val info = page
             when {
                 error != null -> {
                     Text(error!!, style = MaterialTheme.typography.titleMedium)
+                    if (hits.isNotEmpty()) Text("You can still save the files found above.", style = MaterialTheme.typography.bodyMedium)
                     if (!DownloadEngine.isBlocked(url)) TextButton(onClick = { attempt++ }) { Text("Try again") }
                 }
                 info == null -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {

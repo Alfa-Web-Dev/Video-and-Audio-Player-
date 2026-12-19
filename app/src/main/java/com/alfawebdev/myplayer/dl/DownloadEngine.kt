@@ -115,7 +115,59 @@ object DownloadEngine {
             } catch (e: Throwable) {
                 if (task.status != TaskStatus.CANCELLED) {
                     task.status = TaskStatus.FAILED
-                    task.message = e.message?.lineSequence()?.firstOrNull { it.isNotBlank() }?.take(140) ?: "Download failed"
+                    task.message = "${e.javaClass.simpleName}: ${e.message.orEmpty().lineSequence().firstOrNull { it.isNotBlank() }.orEmpty()}".take(160)
+                }
+            } finally {
+                dir.deleteRecursively()
+            }
+        }
+    }
+
+    @Volatile private var directCancel = emptySet<String>()
+
+    fun startDirect(context: Context, hit: MediaHit, pageUrl: String) {
+        if (hit.url.substringBefore('?').lowercase().endsWith(".m3u8")) {
+            start(context, hit.url, PageInfo(hit.name.removeSuffix(".m3u8"), null, 0), Quality.BEST)
+            return
+        }
+        val app = context.applicationContext
+        val ext = hit.name.substringAfterLast('.', "mp4").lowercase()
+        val audio = ext in setOf("mp3", "m4a", "aac", "ogg", "wav", "flac")
+        val task = DownloadTask(UUID.randomUUID().toString(), hit.name, null, audio)
+        tasks.add(0, task)
+        scope.launch {
+            val dir = File(app.cacheDir, "dl/${task.id}").apply { mkdirs() }
+            try {
+                val file = File(dir, hit.name.replace(Regex("[^A-Za-z0-9._ -]"), "_").take(100))
+                val conn = (java.net.URL(hit.url).openConnection() as java.net.HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 30000
+                    setRequestProperty("User-Agent", android.webkit.WebSettings.getDefaultUserAgent(app))
+                    setRequestProperty("Referer", pageUrl)
+                    android.webkit.CookieManager.getInstance().getCookie(hit.url)?.let { setRequestProperty("Cookie", it) }
+                }
+                conn.inputStream.use { input ->
+                    val total = conn.contentLengthLong
+                    file.outputStream().use { out ->
+                        val buf = ByteArray(64 * 1024)
+                        var done = 0L
+                        while (true) {
+                            if (task.status == TaskStatus.CANCELLED) error("Cancelled")
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            out.write(buf, 0, n)
+                            done += n
+                            if (total > 0) task.progress = done.toFloat() / total
+                        }
+                    }
+                }
+                task.uri = saveToLibrary(app, file, audio)
+                task.progress = 1f
+                task.status = TaskStatus.DONE
+            } catch (e: Throwable) {
+                if (task.status != TaskStatus.CANCELLED) {
+                    task.status = TaskStatus.FAILED
+                    task.message = "${e.javaClass.simpleName}: ${e.message.orEmpty()}".take(160)
                 }
             } finally {
                 dir.deleteRecursively()
