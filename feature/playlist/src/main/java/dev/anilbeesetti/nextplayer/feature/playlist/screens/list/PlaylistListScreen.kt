@@ -96,8 +96,13 @@ internal fun PlaylistListScreenContent(
     Scaffold(
         topBar = {
             NextTopAppBar(
-                title = stringResource(R.string.playlists),
-                fontWeight = FontWeight.Bold,
+                title = {
+                    dev.anilbeesetti.nextplayer.core.ui.components.SectionTitle(
+                        appName = stringResource(R.string.app_name),
+                        subtitle = stringResource(R.string.playlists),
+                        currentId = "playlists",
+                    )
+                },
                 actions = {
                     IconButton(
                         onClick = { onAction(PlaylistUiAction.OnSettingsClick) },

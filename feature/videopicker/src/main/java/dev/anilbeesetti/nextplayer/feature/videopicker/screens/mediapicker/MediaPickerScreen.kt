@@ -210,43 +210,11 @@ internal fun MediaPickerScreenContent(
                             fontWeight = FontWeight.Bold.takeIf { state.folderName == null },
                         )
                     } else {
-                        Box {
-                            Column(
-                                modifier = Modifier
-                                    .tvFocusRing(isTv = isTv)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .clickable { sectionMenu = true }
-                                    .padding(end = 8.dp),
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = stringResource(R.string.app_name),
-                                        maxLines = 1,
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                    Icon(imageVector = NextIcons.MusicDown, contentDescription = null)
-                                }
-                                Text(
-                                    text = section?.label ?: stringResource(R.string.video),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            DropdownMenu(expanded = sectionMenu, onDismissRequest = { sectionMenu = false }) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.video)) },
-                                    leadingIcon = { Icon(NextIcons.Player, contentDescription = null) },
-                                    onClick = { selectSection("video") },
-                                )
-                                sections.extras.forEach { extra ->
-                                    DropdownMenuItem(
-                                        text = { Text(extra.label) },
-                                        leadingIcon = { Icon(extra.icon, contentDescription = null) },
-                                        onClick = { selectSection(extra.id) },
-                                    )
-                                }
-                            }
-                        }
+                        dev.anilbeesetti.nextplayer.core.ui.components.SectionTitle(
+                            appName = stringResource(R.string.app_name),
+                            subtitle = section?.label ?: stringResource(R.string.video),
+                            currentId = section?.id ?: "video",
+                        )
                     }
                 },
                 navigationIcon = {

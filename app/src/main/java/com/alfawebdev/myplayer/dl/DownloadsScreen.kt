@@ -182,6 +182,16 @@ fun DownloadsScreen() {
                     Box {
                         IconButton(onClick = { menu = true }) { Icon(NextIcons.MusicMore, contentDescription = "More") }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            dev.anilbeesetti.nextplayer.core.ui.components.LocalSectionNav.current
+                                .filter { it.id != "downloads" }
+                                .forEach { item ->
+                                    DropdownMenuItem(
+                                        text = { Text(item.label) },
+                                        leadingIcon = { Icon(item.icon, contentDescription = null) },
+                                        onClick = { menu = false; item.onClick() },
+                                    )
+                                }
+                            androidx.compose.material3.HorizontalDivider()
                             DropdownMenuItem(text = { Text("New tab") }, onClick = { menu = false; Browser.newTab(context) })
                             DropdownMenuItem(text = { Text("Downloads") }, onClick = { menu = false; showQueue = true })
                             DropdownMenuItem(text = { Text(if (tab.desktop) "Mobile site" else "Desktop site") }, onClick = { menu = false; Browser.setDesktop(tab, !tab.desktop) })

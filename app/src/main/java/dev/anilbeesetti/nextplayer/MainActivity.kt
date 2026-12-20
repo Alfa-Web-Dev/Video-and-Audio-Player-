@@ -5,6 +5,8 @@ import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
 import com.alfawebdev.myplayer.GlobalPlayer
+import dev.anilbeesetti.nextplayer.core.ui.components.LocalSectionNav
+import dev.anilbeesetti.nextplayer.core.ui.components.SectionNavItem
 import com.alfawebdev.myplayer.OnboardingGate
 import com.alfawebdev.myplayer.MusicActions
 import com.alfawebdev.myplayer.dl.downloadsNavGraph
@@ -119,6 +121,7 @@ class MainActivity : FragmentActivity() {
     private var pendingPlaylistId by mutableStateOf<Long?>(value = null)
     private var darkSystemBars = false
     private var openMusic by mutableStateOf(value = false)
+    private var requestedSection by mutableStateOf<String?>(null)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -183,8 +186,8 @@ class MainActivity : FragmentActivity() {
                     val navState = rememberTopLevelNavState()
                     OnboardingGate()
 
-                    LaunchedEffect(key1 = openMusic) {
-                        if (openMusic) {
+                    LaunchedEffect(key1 = openMusic, key2 = requestedSection) {
+                        if (openMusic || requestedSection != null) {
                             navState.switchTo(TopLevelDestination.MEDIA.route)
                             val stack = navState.currentStack
                             while (stack.size > 1) stack.removeAt(stack.lastIndex)
@@ -306,8 +309,22 @@ class MainActivity : FragmentActivity() {
                                         content = { PhotosSection(photosUi) },
                                     ),
                                 ),
-                                requested = if (openMusic) "audio" else null,
-                                onRequestHandled = { openMusic = false },
+                                requested = requestedSection ?: if (openMusic) "audio" else null,
+                                onRequestHandled = {
+                                    openMusic = false
+                                    requestedSection = null
+                                },
+                            ),
+                            LocalSectionNav provides listOf(
+                                SectionNavItem("video", "Video", NextIcons.Player) { requestedSection = "video" },
+                                SectionNavItem("audio", "Audio", NextIcons.Audio) { requestedSection = "audio" },
+                                SectionNavItem("photos", "Photos", NextIcons.PhotoSection) { requestedSection = "photos" },
+                                SectionNavItem("playlists", "Playlists", NextIcons.Playlist) {
+                                    navState.switchTo(TopLevelDestination.PLAYLISTS.route)
+                                },
+                                SectionNavItem("downloads", "Downloads", NextIcons.Download) {
+                                    navState.switchTo(TopLevelDestination.DOWNLOADS.route)
+                                },
                             ),
                             LocalNavigationBottomPadding provides
                                 layoutPaddingValues.calculateBottomPadding(),
@@ -388,7 +405,8 @@ fun NavigationLayout(
                 Column {
                     GlobalPlayer()
                     AnimatedVisibility(
-                        visible = showNavigation && showBottomBar,
+                        // Phones navigate from the title menu; only wide screens keep a bar.
+                        visible = showNavRail && showNavigation && showBottomBar,
                         enter = fadeIn() + slideInVertically { it },
                         exit = fadeOut() + slideOutVertically { it },
                     ) {
