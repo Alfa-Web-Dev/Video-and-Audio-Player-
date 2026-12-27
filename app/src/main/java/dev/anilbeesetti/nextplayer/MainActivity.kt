@@ -5,6 +5,8 @@ import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import com.alfawebdev.myplayer.EXTRA_OPEN_MUSIC
 import com.alfawebdev.myplayer.GlobalPlayer
+import dev.anilbeesetti.nextplayer.core.ui.components.AppDrawer
+import dev.anilbeesetti.nextplayer.settings.navigation.navigateToSettings
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalSectionNav
 import dev.anilbeesetti.nextplayer.core.ui.components.SectionNavItem
 import com.alfawebdev.myplayer.OnboardingGate
@@ -230,6 +232,36 @@ class MainActivity : FragmentActivity() {
                         settingsNavGraph(backStack = navState.currentStack)
                     }
 
+                    val navItems = listOf(
+                        SectionNavItem("video", "Video", NextIcons.Player) {
+                            requestedSection = "video"
+                        },
+                        SectionNavItem("audio", "Audio", NextIcons.Audio) { requestedSection = "audio" },
+                        SectionNavItem("photos", "Photos", NextIcons.PhotoSection) { requestedSection = "photos" },
+                        SectionNavItem("downloads", "Downloads", NextIcons.Download) {
+                            navState.switchTo(TopLevelDestination.DOWNLOADS.route)
+                        },
+                        SectionNavItem("playlists", "Playlists", NextIcons.Playlist) {
+                            navState.switchTo(TopLevelDestination.PLAYLISTS.route)
+                        },
+                    )
+                    val settingsItem = SectionNavItem("settings", "Settings", NextIcons.Settings) {
+                        navState.currentStack.navigateToSettings()
+                    }
+                    val homePrefs = remember { getSharedPreferences("home", MODE_PRIVATE) }
+                    val dest = navState.destinations[navState.selectedIndex]
+                    val selected = when (dest) {
+                        TopLevelDestination.PLAYLISTS -> "playlists"
+                        TopLevelDestination.DOWNLOADS -> "downloads"
+                        else -> requestedSection ?: homePrefs.getString("section", "video") ?: "video"
+                    }
+                    AppDrawer(
+                        appName = stringResource(dev.anilbeesetti.nextplayer.core.ui.R.string.app_name),
+                        sections = navItems,
+                        extras = listOf(settingsItem),
+                        selectedId = { selected },
+                        enabled = navState.currentStack.size <= 1,
+                    ) {
                     val topLevelFabStates =
                         remember { mutableStateMapOf<String, TopLevelFabState>() }
                     var showTopLevelBottomBar by remember { mutableStateOf(value = true) }
@@ -315,17 +347,7 @@ class MainActivity : FragmentActivity() {
                                     requestedSection = null
                                 },
                             ),
-                            LocalSectionNav provides listOf(
-                                SectionNavItem("video", "Video", NextIcons.Player) { requestedSection = "video" },
-                                SectionNavItem("audio", "Audio", NextIcons.Audio) { requestedSection = "audio" },
-                                SectionNavItem("photos", "Photos", NextIcons.PhotoSection) { requestedSection = "photos" },
-                                SectionNavItem("playlists", "Playlists", NextIcons.Playlist) {
-                                    navState.switchTo(TopLevelDestination.PLAYLISTS.route)
-                                },
-                                SectionNavItem("downloads", "Downloads", NextIcons.Download) {
-                                    navState.switchTo(TopLevelDestination.DOWNLOADS.route)
-                                },
-                            ),
+                            LocalSectionNav provides navItems,
                             LocalNavigationBottomPadding provides
                                 layoutPaddingValues.calculateBottomPadding(),
                             LocalTopLevelBottomBarVisibleSetter provides
@@ -365,6 +387,7 @@ class MainActivity : FragmentActivity() {
                                 },
                             )
                         }
+                    }
                     }
                 }
             }

@@ -35,39 +35,23 @@ class SectionNavItem(
 
 val LocalSectionNav = compositionLocalOf<List<SectionNavItem>> { emptyList() }
 
-/** The same "My Player ▾" title used on every screen, with the full list of places. */
+/** The same header title everywhere: a menu icon that opens the drawer, then the app name and place. */
 @Composable
-fun SectionTitle(appName: String, subtitle: String, currentId: String? = null) {
-    var open by remember { mutableStateOf(false) }
-    val items = LocalSectionNav.current
-    Box {
-        Column(
-            modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .clickable(enabled = items.isNotEmpty()) { open = true }
-                .padding(end = 8.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text = appName, maxLines = 1, fontWeight = FontWeight.Bold)
-                if (items.isNotEmpty()) Icon(imageVector = NextIcons.MusicDown, contentDescription = null)
+fun SectionTitle(appName: String, subtitle: String, currentId: String? = null, showMenu: Boolean = true) {
+    val openDrawer = LocalOpenDrawer.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (showMenu) {
+            androidx.compose.material3.IconButton(onClick = openDrawer) {
+                Icon(imageVector = NextIcons.Menu, contentDescription = "Menu")
             }
+        }
+        Column(modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = showMenu, onClick = openDrawer).padding(end = 8.dp)) {
+            Text(text = appName, maxLines = 1, fontWeight = FontWeight.Bold)
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            items.forEach { item ->
-                DropdownMenuItem(
-                    text = { Text(item.label) },
-                    leadingIcon = { Icon(item.icon, contentDescription = null) },
-                    onClick = {
-                        open = false
-                        if (item.id != currentId) item.onClick()
-                    },
-                )
-            }
         }
     }
 }

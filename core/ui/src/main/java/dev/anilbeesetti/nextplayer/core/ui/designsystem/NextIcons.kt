@@ -59,6 +59,7 @@ import androidx.compose.material.icons.rounded.FlipToBack
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.FontDownload
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
@@ -171,6 +172,7 @@ object NextIcons {
     val HomeOutline = Icons.Outlined.Home
     val Network = Icons.Rounded.Lan
     val Download = Icons.Rounded.Download
+    val Menu = Icons.Rounded.Menu
     val Globe = Icons.Rounded.Public
     val Refresh = Icons.Rounded.Refresh
     val Cloud = Icons.Rounded.Cloud

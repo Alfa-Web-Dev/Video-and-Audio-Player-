@@ -214,6 +214,7 @@ internal fun MediaPickerScreenContent(
                             appName = stringResource(R.string.app_name),
                             subtitle = section?.label ?: stringResource(R.string.video),
                             currentId = section?.id ?: "video",
+                            showMenu = state.folderName == null,
                         )
                     }
                 },
