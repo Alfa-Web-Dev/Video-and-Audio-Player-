@@ -19,6 +19,8 @@ class ExploreItem(
     val source: String,
     val embedUrl: String? = null,
     val html: String? = null,
+    /** PeerTube videos can be played natively: this is the page of the video on its own server. */
+    val peerTubeUrl: String? = null,
 )
 
 /** Where the curated Instagram / Facebook / X posts come from: a plain JSON file in the repo. */
@@ -37,17 +39,31 @@ object ExploreData {
         return conn.inputStream.bufferedReader().use { it.readText() }
     }
 
+    class Category(val label: String, val dailymotion: String?, val sepia: Int?)
+
+    val categories = listOf(
+        Category("For you", null, null),
+        Category("Music", "music", 1),
+        Category("Sports", "sport", 5),
+        Category("News", "news", 11),
+        Category("Gaming", "videogames", 7),
+        Category("Comedy", "fun", 9),
+        Category("Tech", "tech", 15),
+        Category("Travel", "travel", 6),
+        Category("Films", "shortfilms", 2),
+    )
+
     /** Every source loads on its own, so one being down never empties the feed. */
-    suspend fun load(): List<ExploreItem> = withContext(Dispatchers.IO) {
+    suspend fun load(query: String, category: Category): List<ExploreItem> = withContext(Dispatchers.IO) {
         coroutineScope {
+            val q = query.trim()
             val jobs = listOf(
-                async { runCatching { dailymotion() }.getOrDefault(emptyList()) },
-                async { runCatching { peertube() }.getOrDefault(emptyList()) },
-                async { runCatching { youtube() }.getOrDefault(emptyList()) },
-                async { runCatching { curated() }.getOrDefault(emptyList()) },
+                async { runCatching { dailymotion(q, category) }.getOrDefault(emptyList()) },
+                async { runCatching { peertube(q, category) }.getOrDefault(emptyList()) },
+                async { runCatching { youtube(q, category) }.getOrDefault(emptyList()) },
+                async { if (q.isEmpty() && category.dailymotion == null) runCatching { curated() }.getOrDefault(emptyList()) else emptyList() },
             )
             val lists = jobs.map { it.await() }
-            // Interleave so no single source fills the top of the feed.
             buildList {
                 var i = 0
                 while (lists.any { i < it.size }) {
@@ -58,10 +74,12 @@ object ExploreData {
         }
     }
 
-    private fun dailymotion(): List<ExploreItem> {
-        val url = "https://api.dailymotion.com/videos?fields=id,title,thumbnail_480_url,duration,owner.screenname" +
-            "&sort=trending&limit=24&family_filter=true"
-        val list = JSONObject(get(url)).getJSONArray("list")
+    private fun dailymotion(q: String, c: Category): List<ExploreItem> {
+        val sb = StringBuilder("https://api.dailymotion.com/videos?fields=id,title,thumbnail_480_url,duration,owner.screenname")
+        sb.append("&limit=24&family_filter=true&languages=hi,en")
+        if (q.isNotEmpty()) sb.append("&search=").append(Uri.encode(q)).append("&sort=relevance") else sb.append("&sort=trending")
+        c.dailymotion?.let { sb.append("&channel=").append(it) }
+        val list = JSONObject(get(sb.toString())).getJSONArray("list")
         return (0 until list.length()).map {
             val o = list.getJSONObject(it)
             ExploreItem(
@@ -75,19 +93,48 @@ object ExploreData {
         }
     }
 
-    private fun peertube(): List<ExploreItem> {
-        val data = JSONObject(get("$PEERTUBE/api/v1/videos?sort=-trending&count=24&nsfw=false")).getJSONArray("data")
-        return (0 until data.length()).map {
+    /** Searches the whole PeerTube network at once through Sepia Search. */
+    private fun peertube(q: String, c: Category): List<ExploreItem> {
+        val sb = StringBuilder("https://sepiasearch.org/api/v1/search/videos?count=24&nsfw=false&languageOneOf=hi&languageOneOf=en")
+        sb.append("&search=").append(Uri.encode(q))
+        sb.append(if (q.isEmpty()) "&sort=-trending" else "&sort=-match")
+        c.sepia?.let { sb.append("&categoryOneOf=").append(it) }
+        val data = JSONObject(get(sb.toString())).getJSONArray("data")
+        return (0 until data.length()).mapNotNull {
             val o = data.getJSONObject(it)
+            val page = o.optString("url").ifBlank { return@mapNotNull null }
             ExploreItem(
                 id = "pt_" + o.getString("uuid"),
                 title = o.getString("name"),
-                thumbnail = PEERTUBE + o.optString("thumbnailPath"),
+                thumbnail = o.optString("thumbnailUrl").ifBlank { null },
                 durationSeconds = o.optInt("duration"),
                 source = "PeerTube",
-                embedUrl = "$PEERTUBE/videos/embed/${o.getString("uuid")}?autoplay=1",
+                embedUrl = o.optString("embedUrl").ifBlank { null },
+                peerTubeUrl = page,
             )
         }
+    }
+
+    /** Resolves a PeerTube page to a direct stream (mp4 or HLS) that the app's own player can play. */
+    suspend fun peerTubeStream(pageUrl: String): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val u = Uri.parse(pageUrl)
+            val uuid = u.lastPathSegment ?: return@runCatching null
+            val api = "${u.scheme}://${u.host}/api/v1/videos/$uuid"
+            val o = JSONObject(get(api))
+            val files = o.optJSONArray("files")
+            var best: String? = null
+            var bestRes = -1
+            if (files != null) {
+                for (i in 0 until files.length()) {
+                    val f = files.getJSONObject(i)
+                    val res = f.optJSONObject("resolution")?.optInt("id") ?: 0
+                    val ok = res in 1..1080
+                    if (ok && res > bestRes) { bestRes = res; best = f.optString("fileUrl") }
+                }
+            }
+            best ?: o.optJSONArray("streamingPlaylists")?.optJSONObject(0)?.optString("playlistUrl")?.ifBlank { null }
+        }.getOrNull()
     }
 
     private fun isoSeconds(iso: String): Int {
@@ -96,12 +143,21 @@ object ExploreData {
         return (h.toIntOrNull() ?: 0) * 3600 + (mi.toIntOrNull() ?: 0) * 60 + (s.toIntOrNull() ?: 0)
     }
 
-    private fun youtube(): List<ExploreItem> {
+    private fun youtube(q: String, c: Category): List<ExploreItem> {
         val key = BuildConfig.YT_API_KEY
         if (key.isBlank()) return emptyList()
-        val url = "https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&chart=mostPopular" +
-            "&regionCode=IN&maxResults=24&key=$key"
-        val items = JSONObject(get(url)).getJSONArray("items")
+        val items: org.json.JSONArray
+        if (q.isEmpty()) {
+            val cat = mapOf("Music" to 10, "Sports" to 17, "Gaming" to 20, "Comedy" to 23, "News" to 25, "Tech" to 28, "Travel" to 19, "Films" to 1)[c.label]
+            val url = "https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&chart=mostPopular&regionCode=IN&maxResults=24&key=$key" +
+                (cat?.let { "&videoCategoryId=$it" } ?: "")
+            items = JSONObject(get(url)).getJSONArray("items")
+        } else {
+            val ids = JSONObject(get("https://www.googleapis.com/youtube/v3/search?part=id&type=video&videoEmbeddable=true&maxResults=20&q=${Uri.encode(q)}&key=$key"))
+                .getJSONArray("items")
+            val joined = (0 until ids.length()).joinToString(",") { ids.getJSONObject(it).getJSONObject("id").getString("videoId") }
+            items = JSONObject(get("https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=$joined&key=$key")).getJSONArray("items")
+        }
         return (0 until items.length()).map {
             val o = items.getJSONObject(it)
             val sn = o.getJSONObject("snippet")

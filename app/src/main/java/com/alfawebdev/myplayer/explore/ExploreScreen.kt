@@ -50,7 +50,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import dev.anilbeesetti.nextplayer.core.ui.R as UiR
+import dev.anilbeesetti.nextplayer.core.ui.components.AppSearchTopBar
 import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
+import kotlinx.coroutines.launch
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalNavigationBottomPadding
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalSectionNav
 import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
@@ -59,29 +61,76 @@ import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 
 private object Feed {
     var items by mutableStateOf<List<ExploreItem>?>(null)
+    var query by mutableStateOf("")
+    var category by mutableStateOf(ExploreData.categories.first())
 }
 
 @Composable
 fun ExploreScreen() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     var attempt by remember { mutableStateOf(0) }
-    var filter by remember { mutableStateOf("All") }
+    var searching by remember { mutableStateOf(Feed.query.isNotEmpty()) }
     var playing by remember { mutableStateOf<ExploreItem?>(null) }
+    var opening by remember { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val settings = LocalSectionNav.current.firstOrNull { it.id == "settings" }
 
-    LaunchedEffect(attempt) {
-        if (Feed.items == null || attempt > 0) Feed.items = ExploreData.load()
+    LaunchedEffect(Feed.query, Feed.category, attempt) {
+        if (Feed.items != null && attempt == 0 && Feed.query.isEmpty()) {
+            // already showing the default feed
+        }
+        Feed.items = null
+        if (Feed.query.isNotEmpty()) kotlinx.coroutines.delay(450)
+        Feed.items = ExploreData.load(Feed.query, Feed.category)
     }
     val all = Feed.items
 
+    fun open(item: ExploreItem) {
+        val page = item.peerTubeUrl
+        if (page == null) {
+            playing = item
+            return
+        }
+        opening = true
+        scope.launch {
+            val stream = ExploreData.peerTubeStream(page)
+            opening = false
+            if (stream != null) {
+                val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
+                    .setClassName(context, "dev.anilbeesetti.nextplayer.feature.player.PlayerActivity")
+                    .setDataAndType(android.net.Uri.parse(stream), "video/*")
+                    .putExtra("title", item.title)
+                runCatching { context.startActivity(intent) }.onFailure { playing = item }
+            } else {
+                playing = item
+            }
+        }
+    }
+
+    BackHandler(enabled = searching) {
+        searching = false
+        Feed.query = ""
+    }
+
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
-        NextTopAppBar(
-            title = { SectionTitle(appName = "My Player", subtitle = "Explore", currentId = "downloads") },
-            actions = {
-                settings?.let {
-                    IconButton(onClick = it.onClick) { Icon(NextIcons.Settings, contentDescription = "Settings") }
-                }
-            },
-        )
+        if (searching) {
+            AppSearchTopBar(
+                query = Feed.query,
+                onQueryChange = { Feed.query = it },
+                placeholder = "Search videos",
+                onBack = { searching = false; Feed.query = "" },
+            )
+        } else {
+            NextTopAppBar(
+                title = { SectionTitle(appName = "My Player", subtitle = "Explore", currentId = "downloads") },
+                actions = {
+                    IconButton(onClick = { searching = true }) { Icon(NextIcons.MusicSearch, contentDescription = "Search") }
+                    settings?.let {
+                        IconButton(onClick = it.onClick) { Icon(NextIcons.Settings, contentDescription = "Settings") }
+                    }
+                },
+            )
+        }
         Box(
             Modifier
                 .weight(1f)
@@ -89,36 +138,39 @@ fun ExploreScreen() {
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .background(MaterialTheme.colorScheme.background),
         ) {
-            when {
-                all == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                all.isEmpty() -> EmptyState(
-                    icon = NextIcons.Globe,
-                    illustration = UiR.drawable.illus_video,
-                    title = "Nothing to show",
-                    subtitle = "Check your connection and try again.",
+            Column(Modifier.fillMaxSize()) {
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Button(onClick = { Feed.items = null; attempt++ }) { Text("Retry") }
+                    ExploreData.categories.forEach { c ->
+                        FilterChip(selected = Feed.category == c, onClick = { Feed.category = c }, label = { Text(c.label) })
+                    }
                 }
-                else -> {
-                    val sources = listOf("All") + all.map { it.source }.distinct()
-                    val shown = if (filter == "All") all else all.filter { it.source == filter }
-                    Column(Modifier.fillMaxSize()) {
-                        Row(
-                            Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    when {
+                        all == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                        all.isEmpty() -> EmptyState(
+                            icon = NextIcons.Globe,
+                            illustration = UiR.drawable.illus_video,
+                            title = if (Feed.query.isNotEmpty()) "No results" else "Nothing to show",
+                            subtitle = if (Feed.query.isNotEmpty()) "Try a different search." else "Check your connection and try again.",
                         ) {
-                            sources.forEach { s ->
-                                FilterChip(selected = filter == s, onClick = { filter = s }, label = { Text(s) })
-                            }
+                            if (Feed.query.isEmpty()) Button(onClick = { attempt++ }) { Text("Retry") }
                         }
-                        LazyColumn(
+                        else -> LazyColumn(
                             Modifier.fillMaxSize(),
                             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                                start = 16.dp, end = 16.dp, bottom = 24.dp + LocalNavigationBottomPadding.current,
+                                start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp + LocalNavigationBottomPadding.current,
                             ),
                             verticalArrangement = Arrangement.spacedBy(20.dp),
                         ) {
-                            items(shown, key = { it.id }) { item -> Card(item) { playing = item } }
+                            items(all, key = { it.id }) { item -> Card(item) { open(item) } }
+                        }
+                    }
+                    if (opening) {
+                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator()
                         }
                     }
                 }
@@ -205,6 +257,11 @@ private fun PlayerDialog(item: ExploreItem, onClose: () -> Unit) {
                                 callback?.onCustomViewHidden()
                                 this@apply.visibility = View.VISIBLE
                             }
+                        }
+                        val direct = item.embedUrl != null && item.html == null && !item.embedUrl.contains("youtube.com")
+                        if (direct) {
+                            loadUrl(item.embedUrl!!)
+                            return@apply
                         }
                         val page = item.html?.let {
                             """<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#000;display:flex;justify-content:center">$it</body></html>"""
