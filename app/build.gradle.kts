@@ -15,10 +15,11 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         applicationId = "com.alfawebdev.myplayer"
-        versionCode = 117
-        versionName = "2.7.0"
+        versionCode = 118
+        versionName = "2.8.0"
         // Pass -PplayBuild=true when building for the Play Store: it turns the site restrictions on.
-        buildConfigField("boolean", "PLAY_BUILD", (project.findProperty("playBuild") == "true").toString())
+        // Optional YouTube Data API key (set as the YT_API_KEY secret). Without it the feed skips YouTube.
+        buildConfigField("String", "YT_API_KEY", "\"" + (System.getenv("YT_API_KEY") ?: project.findProperty("ytKey")?.toString() ?: "") + "\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }

@@ -16,6 +16,8 @@ jobs:
         with:
           validate-wrappers: true
       - run: ./gradlew assembleRelease-with-debug-signing --stacktrace
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - uses: actions/upload-artifact@v7
         with:
           name: MyPlayer-arm64 (most phones)

@@ -1,0 +1,226 @@
+package com.alfawebdev.myplayer.explore
+
+import android.annotation.SuppressLint
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import coil3.compose.AsyncImage
+import dev.anilbeesetti.nextplayer.core.ui.R as UiR
+import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
+import dev.anilbeesetti.nextplayer.core.ui.components.LocalNavigationBottomPadding
+import dev.anilbeesetti.nextplayer.core.ui.components.LocalSectionNav
+import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
+import dev.anilbeesetti.nextplayer.core.ui.components.SectionTitle
+import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
+
+private object Feed {
+    var items by mutableStateOf<List<ExploreItem>?>(null)
+}
+
+@Composable
+fun ExploreScreen() {
+    var attempt by remember { mutableStateOf(0) }
+    var filter by remember { mutableStateOf("All") }
+    var playing by remember { mutableStateOf<ExploreItem?>(null) }
+    val settings = LocalSectionNav.current.firstOrNull { it.id == "settings" }
+
+    LaunchedEffect(attempt) {
+        if (Feed.items == null || attempt > 0) Feed.items = ExploreData.load()
+    }
+    val all = Feed.items
+
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
+        NextTopAppBar(
+            title = { SectionTitle(appName = "My Player", subtitle = "Explore", currentId = "downloads") },
+            actions = {
+                settings?.let {
+                    IconButton(onClick = it.onClick) { Icon(NextIcons.Settings, contentDescription = "Settings") }
+                }
+            },
+        )
+        Box(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .background(MaterialTheme.colorScheme.background),
+        ) {
+            when {
+                all == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                all.isEmpty() -> EmptyState(
+                    icon = NextIcons.Globe,
+                    illustration = UiR.drawable.illus_video,
+                    title = "Nothing to show",
+                    subtitle = "Check your connection and try again.",
+                ) {
+                    Button(onClick = { Feed.items = null; attempt++ }) { Text("Retry") }
+                }
+                else -> {
+                    val sources = listOf("All") + all.map { it.source }.distinct()
+                    val shown = if (filter == "All") all else all.filter { it.source == filter }
+                    Column(Modifier.fillMaxSize()) {
+                        Row(
+                            Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            sources.forEach { s ->
+                                FilterChip(selected = filter == s, onClick = { filter = s }, label = { Text(s) })
+                            }
+                        }
+                        LazyColumn(
+                            Modifier.fillMaxSize(),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                                start = 16.dp, end = 16.dp, bottom = 24.dp + LocalNavigationBottomPadding.current,
+                            ),
+                            verticalArrangement = Arrangement.spacedBy(20.dp),
+                        ) {
+                            items(shown, key = { it.id }) { item -> Card(item) { playing = item } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    playing?.let { PlayerDialog(it) { playing = null } }
+}
+
+@Composable
+private fun Card(item: ExploreItem, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick)) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (item.thumbnail != null) {
+                AsyncImage(item.thumbnail, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            } else {
+                Icon(NextIcons.Globe, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (item.durationSeconds > 0) {
+                val t = item.durationSeconds
+                val text = if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t % 3600 / 60, t % 60) else "%d:%02d".format(t / 60, t % 60)
+                Text(
+                    text,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)
+                        .clip(RoundedCornerShape(6.dp)).background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                )
+            }
+        }
+        Text(
+            item.title,
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 10.dp, start = 4.dp, end = 4.dp),
+        )
+        Text(
+            item.source,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 4.dp, top = 2.dp),
+        )
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun PlayerDialog(item: ExploreItem, onClose: () -> Unit) {
+    var web by remember { mutableStateOf<WebView?>(null) }
+    BackHandler(onBack = onClose)
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            AndroidView(
+                modifier = Modifier.fillMaxSize().statusBarsPadding(),
+                factory = { ctx ->
+                    val root = FrameLayout(ctx)
+                    val view = WebView(ctx).apply {
+                        settings.javaScriptEnabled = true
+                        settings.domStorageEnabled = true
+                        settings.mediaPlaybackRequiresUserGesture = false
+                        setBackgroundColor(android.graphics.Color.BLACK)
+                        webViewClient = WebViewClient()
+                        webChromeClient = object : WebChromeClient() {
+                            var custom: View? = null
+                            var callback: CustomViewCallback? = null
+                            override fun onShowCustomView(v: View, cb: CustomViewCallback) {
+                                custom = v
+                                callback = cb
+                                this@apply.visibility = View.GONE
+                                root.addView(v, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                            }
+
+                            override fun onHideCustomView() {
+                                custom?.let { root.removeView(it) }
+                                custom = null
+                                callback?.onCustomViewHidden()
+                                this@apply.visibility = View.VISIBLE
+                            }
+                        }
+                        val page = item.html?.let {
+                            """<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#000;display:flex;justify-content:center">$it</body></html>"""
+                        } ?: """<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%}</style></head><body><iframe src="${item.embedUrl}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></body></html>"""
+                        loadDataWithBaseURL("https://myplayer.app/", page, "text/html", "utf-8", null)
+                    }
+                    root.addView(view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                    web = view
+                    root
+                },
+                onRelease = { web?.destroy(); web = null },
+            )
+            FilledTonalIconButton(
+                onClick = onClose,
+                modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp),
+            ) { Icon(NextIcons.ArrowBack, contentDescription = "Close") }
+        }
+    }
+}

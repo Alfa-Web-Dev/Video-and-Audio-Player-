@@ -132,7 +132,7 @@ enum class TopLevelDestination(
     ),
     DOWNLOADS(
         DownloadsRoute,
-        NextIcons.Download,
+        NextIcons.Globe,
         R.string.downloads,
         TopLevelFabKey.DOWNLOADS,
     ),
