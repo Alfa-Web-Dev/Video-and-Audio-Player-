@@ -21,8 +21,3 @@ jobs:
           name: MyPlayer-arm64 (most phones)
           path: app/build/outputs/apk/release-with-debug-signing/*arm64-v8a*.apk
           if-no-files-found: error
-      - uses: actions/upload-artifact@v7
-        with:
-          name: MyPlayer-universal
-          path: app/build/outputs/apk/release-with-debug-signing/*universal*.apk
-          if-no-files-found: error
