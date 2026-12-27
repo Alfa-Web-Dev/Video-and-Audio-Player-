@@ -296,7 +296,7 @@ fun MusicSection(state: MusicUiState) {
                 } else {
                     EmptyState(NextIcons.Audio, "No songs found", "Songs on this device will show up here.", illustration = dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_music)
                 }
-                showGroups -> LazyColumn(modifier = Modifier.fillMaxSize()) {
+                showGroups -> LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 96.dp)) {
                     val groups = visible.groupBy(groupOf!!).toList().sortedBy { it.first.lowercase() }
                     items(groups) { (name, inside) ->
                         ListItem(
@@ -308,7 +308,7 @@ fun MusicSection(state: MusicUiState) {
                         )
                     }
                 }
-                else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
+                else -> LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 96.dp)) {
                     item {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),

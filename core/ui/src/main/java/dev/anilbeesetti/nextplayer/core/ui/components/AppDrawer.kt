@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.DrawerValue
@@ -48,20 +50,24 @@ fun AppDrawer(
             drawerState = state,
             gesturesEnabled = enabled,
             drawerContent = {
-                ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+                ModalDrawerSheet(
+                    modifier = Modifier.width(280.dp),
+                    drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                ) {
                     Row(
-                        Modifier.statusBarsPadding().padding(start = 28.dp, top = 24.dp, bottom = 20.dp),
+                        Modifier.statusBarsPadding().padding(start = 28.dp, top = 20.dp, bottom = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        Text(appName, style = MaterialTheme.typography.titleLarge)
+                        Text(appName, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     val current = selectedId()
                     Column(Modifier.padding(horizontal = 12.dp)) {
                         sections.forEach { item ->
                             NavigationDrawerItem(
-                                label = { Text(item.label) },
-                                icon = { Icon(item.icon, contentDescription = null) },
+                                modifier = Modifier.height(48.dp),
+                                label = { Text(item.label, style = MaterialTheme.typography.labelLarge) },
+                                icon = { Icon(item.icon, contentDescription = null, modifier = Modifier.size(22.dp)) },
                                 selected = item.id == current,
                                 onClick = {
                                     scope.launch { state.close() }

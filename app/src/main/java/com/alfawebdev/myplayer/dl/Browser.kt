@@ -24,7 +24,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
-private val mediaPattern = Regex("""\.(mp4|webm|mkv|mov|m4v|3gp|mp3|m4a|aac|ogg|wav|flac|m3u8)$""")
+private val mediaPattern = Regex("""\.(mp4|webm|mkv|mov|m4v|3gp|mp3|m4a|aac|ogg|wav|flac)$""")
 
 private const val DESKTOP_UA =
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"

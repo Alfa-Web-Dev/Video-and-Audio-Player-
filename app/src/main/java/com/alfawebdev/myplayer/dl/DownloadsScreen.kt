@@ -182,6 +182,9 @@ fun DownloadsScreen() {
                     Box {
                         IconButton(onClick = { menu = true }) { Icon(NextIcons.MusicMore, contentDescription = "More") }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            dev.anilbeesetti.nextplayer.core.ui.components.LocalSectionNav.current.firstOrNull { it.id == "settings" }?.let { item ->
+                                DropdownMenuItem(text = { Text("Settings") }, onClick = { menu = false; item.onClick() })
+                            }
                             DropdownMenuItem(text = { Text("New tab") }, onClick = { menu = false; Browser.newTab(context) })
                             DropdownMenuItem(text = { Text("Downloads") }, onClick = { menu = false; showQueue = true })
                             DropdownMenuItem(text = { Text(if (tab.desktop) "Mobile site" else "Desktop site") }, onClick = { menu = false; Browser.setDesktop(tab, !tab.desktop) })
@@ -308,29 +311,16 @@ private fun TabsSheet(onDismiss: () -> Unit) {
 @Composable
 private fun SaveSheet(url: String, hits: List<MediaHit>, onDismiss: () -> Unit, onStarted: () -> Unit) {
     val context = LocalContext.current
-    var page by remember { mutableStateOf<PageInfo?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var attempt by remember { mutableStateOf(0) }
-    var quality by remember { mutableStateOf(Quality.P720) }
-
-    LaunchedEffect(url, attempt) {
-        page = null
-        error = null
-        if (DownloadEngine.isBlocked(url)) {
-            error = "Saving from this site isn't supported."
-            return@LaunchedEffect
-        }
-        runCatching { DownloadEngine.info(context, url) }
-            .onSuccess { page = it }
-            .onFailure { e ->
-                val detail = (e.javaClass.simpleName + ": " + e.message.orEmpty().lineSequence().firstOrNull { it.isNotBlank() }.orEmpty()).take(220)
-                error = "Couldn't find a video on this page." + if (detail.isNotEmpty()) "\n\n$detail" else ""
-            }
-    }
-
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (hits.isNotEmpty()) {
+            if (hits.isEmpty()) {
+                Text("No video found yet", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Press play on the video first, then tap download again. Some sites stream in a way that can't be saved.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
                 Text("Found on this page", style = MaterialTheme.typography.titleMedium)
                 hits.forEach { hit ->
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -340,50 +330,6 @@ private fun SaveSheet(url: String, hits: List<MediaHit>, onDismiss: () -> Unit, 
                             onStarted()
                         }) { Text("Download") }
                     }
-                }
-                Spacer(Modifier.height(4.dp))
-            }
-            val info = page
-            when {
-                error != null -> {
-                    Text(error!!, style = MaterialTheme.typography.titleMedium)
-                    if (hits.isNotEmpty()) Text("You can still save the files found above.", style = MaterialTheme.typography.bodyMedium)
-                    if (!DownloadEngine.isBlocked(url)) TextButton(onClick = { attempt++ }) { Text("Try again") }
-                }
-                info == null -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    CircularProgressIndicator(Modifier.size(28.dp))
-                    Text("Looking for a video…", style = MaterialTheme.typography.titleMedium)
-                }
-                else -> {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        AsyncImage(
-                            model = info.thumbnail,
-                            contentDescription = null,
-                            modifier = Modifier.size(width = 112.dp, height = 64.dp).background16(),
-                        )
-                        Column {
-                            Text(info.title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
-                            if (info.durationSeconds > 0) {
-                                Text("%d:%02d".format(info.durationSeconds / 60, info.durationSeconds % 60), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                    }
-                    Quality.entries.forEach { q ->
-                        Row(
-                            Modifier.fillMaxWidth().clickable { quality = q }.padding(vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = quality == q, onClick = { quality = q })
-                            Text(q.label, style = MaterialTheme.typography.bodyLarge)
-                        }
-                    }
-                    Button(
-                        onClick = {
-                            DownloadEngine.start(context, url, info, quality)
-                            onStarted()
-                        },
-                        modifier = Modifier.fillMaxWidth().height(52.dp),
-                    ) { Text("Download") }
                 }
             }
             Spacer(Modifier.height(24.dp))

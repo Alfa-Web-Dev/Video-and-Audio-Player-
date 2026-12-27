@@ -184,13 +184,6 @@ internal fun MediaPickerScreenContent(
             state.folderName != null || !selectionManager.isInSelectionMode,
     )
 
-    if (state.folderName == null && section == null) {
-        BindTopLevelFab(
-            key = TopLevelFabKey.MEDIA,
-            icon = NextIcons.Play,
-            onClick = onFabClick,
-        )
-    }
 
     MediaSelectionScaffold(
         state = state,

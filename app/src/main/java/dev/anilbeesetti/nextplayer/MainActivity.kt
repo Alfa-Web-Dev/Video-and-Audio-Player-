@@ -49,6 +49,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -258,7 +259,7 @@ class MainActivity : FragmentActivity() {
                     AppDrawer(
                         appName = stringResource(dev.anilbeesetti.nextplayer.core.ui.R.string.app_name),
                         sections = navItems,
-                        extras = listOf(settingsItem),
+                        extras = emptyList(),
                         selectedId = { selected },
                         enabled = navState.currentStack.size <= 1,
                     ) {
@@ -316,7 +317,12 @@ class MainActivity : FragmentActivity() {
                                             null
                                         },
                                         actions = { MusicActions(musicUi) },
-                                        content = { MusicSection(musicUi) },
+                                        content = {
+                                            Box(Modifier.fillMaxSize()) {
+                                                MusicSection(musicUi)
+                                                Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { GlobalPlayer() }
+                                            }
+                                        },
                                     ),
                                     HomeSection(
                                         id = "photos",
@@ -347,7 +353,7 @@ class MainActivity : FragmentActivity() {
                                     requestedSection = null
                                 },
                             ),
-                            LocalSectionNav provides navItems,
+                            LocalSectionNav provides (navItems + settingsItem),
                             LocalNavigationBottomPadding provides
                                 layoutPaddingValues.calculateBottomPadding(),
                             LocalTopLevelBottomBarVisibleSetter provides
@@ -426,7 +432,6 @@ fun NavigationLayout(
             modifier = modifier,
             bottomBar = {
                 Column {
-                    GlobalPlayer()
                     AnimatedVisibility(
                         // Phones navigate from the title menu; only wide screens keep a bar.
                         visible = showNavRail && showNavigation && showBottomBar,
@@ -478,7 +483,7 @@ fun NavigationLayout(
                         },
                 ) {
                     val fabRoom by animateDpAsState(
-                        targetValue = if (!showNavRail && showBottomBar && displayedFabState != null) 80.dp else 0.dp,
+                        targetValue = if (!showNavRail && showBottomBar && displayedFabState != null && state.destinations[state.selectedIndex] != TopLevelDestination.DOWNLOADS) 80.dp else 0.dp,
                         label = "fab_room",
                     )
                     content(

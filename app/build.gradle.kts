@@ -15,8 +15,8 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         applicationId = "com.alfawebdev.myplayer"
-        versionCode = 116
-        versionName = "2.6.0"
+        versionCode = 117
+        versionName = "2.7.0"
         // Pass -PplayBuild=true when building for the Play Store: it turns the site restrictions on.
         buildConfigField("boolean", "PLAY_BUILD", (project.findProperty("playBuild") == "true").toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -84,7 +84,7 @@ android {
                 "x86",
                 "x86_64",
             )
-            isUniversalApk = true
+            isUniversalApk = false
         }
     }
 
@@ -114,8 +114,6 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.youtubedl.library)
-    implementation(libs.youtubedl.ffmpeg)
 
     implementation(project(":core:common"))
     implementation(project(":core:data"))
