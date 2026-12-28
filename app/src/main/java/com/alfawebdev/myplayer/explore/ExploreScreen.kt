@@ -10,39 +10,48 @@ import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -52,56 +61,78 @@ import coil3.compose.AsyncImage
 import dev.anilbeesetti.nextplayer.core.ui.R as UiR
 import dev.anilbeesetti.nextplayer.core.ui.components.AppSearchTopBar
 import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
-import kotlinx.coroutines.launch
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalNavigationBottomPadding
 import dev.anilbeesetti.nextplayer.core.ui.components.LocalSectionNav
 import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
 import dev.anilbeesetti.nextplayer.core.ui.components.SectionTitle
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private object Feed {
-    var items by mutableStateOf<List<ExploreItem>?>(null)
+    var tab by mutableStateOf(ExploreTab.MOVIES)
+    var country by mutableStateOf<Country?>(null)
     var query by mutableStateOf("")
-    var category by mutableStateOf(ExploreData.categories.first())
+    var results by mutableStateOf<List<ExploreItem>?>(null)
+    val rows = mutableStateMapOf<String, List<ExploreItem>>()
 }
+
+private fun rowKey(tab: ExploreTab, c: Country, s: RowSpec) = "${tab.name}|${c.name}|${s.title}"
 
 @Composable
 fun ExploreScreen() {
     val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember { context.getSharedPreferences("explore", android.content.Context.MODE_PRIVATE) }
+    if (Feed.country == null) Feed.country = ExploreData.countryNamed(prefs.getString("country", null))
+    val country = Feed.country!!
+    val tab = Feed.tab
+
     var attempt by remember { mutableStateOf(0) }
     var searching by remember { mutableStateOf(Feed.query.isNotEmpty()) }
     var playing by remember { mutableStateOf<ExploreItem?>(null) }
     var opening by remember { mutableStateOf(false) }
+    var menu by remember { mutableStateOf(false) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val settings = LocalSectionNav.current.firstOrNull { it.id == "settings" }
+    val specs = remember(tab, country) { ExploreData.rowSpecs(tab, country) }
 
-    LaunchedEffect(Feed.query, Feed.category, attempt) {
-        if (Feed.items != null && attempt == 0 && Feed.query.isEmpty()) {
-            // already showing the default feed
+    LaunchedEffect(tab, country, attempt) {
+        if (attempt > 0) specs.forEach { Feed.rows.remove(rowKey(tab, country, it)) }
+        coroutineScope {
+            specs.forEach { s ->
+                val k = rowKey(tab, country, s)
+                if (k !in Feed.rows) launch { Feed.rows[k] = runCatching { s.load() }.getOrDefault(emptyList()) }
+            }
         }
-        Feed.items = null
-        if (Feed.query.isNotEmpty()) kotlinx.coroutines.delay(450)
-        Feed.items = ExploreData.load(Feed.query, Feed.category)
     }
-    val all = Feed.items
+    LaunchedEffect(Feed.query, country) {
+        if (Feed.query.isBlank()) {
+            Feed.results = emptyList()
+            return@LaunchedEffect
+        }
+        Feed.results = null
+        delay(450)
+        Feed.results = ExploreData.search(Feed.query, country)
+    }
 
-    fun open(item: ExploreItem) {
-        val page = item.peerTubeUrl
-        if (page == null) {
+    fun play(item: ExploreItem) {
+        if (item.peerTubeUrl == null && item.archiveId == null) {
             playing = item
             return
         }
         opening = true
         scope.launch {
-            val stream = ExploreData.peerTubeStream(page)
+            val stream = item.peerTubeUrl?.let { ExploreData.peerTubeStream(it) }
+                ?: item.archiveId?.let { ExploreData.archiveStream(it) }
             opening = false
             if (stream != null) {
                 val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
                     .setClassName(context, "dev.anilbeesetti.nextplayer.feature.player.PlayerActivity")
                     .setDataAndType(android.net.Uri.parse(stream), "video/*")
                     .putExtra("title", item.title)
-                runCatching { context.startActivity(intent) }.onFailure { playing = item }
-            } else {
+                runCatching { context.startActivity(intent) }.onFailure { if (item.embedUrl != null) playing = item }
+            } else if (item.embedUrl != null) {
                 playing = item
             }
         }
@@ -117,7 +148,7 @@ fun ExploreScreen() {
             AppSearchTopBar(
                 query = Feed.query,
                 onQueryChange = { Feed.query = it },
-                placeholder = "Search videos",
+                placeholder = "Search movies, songs, series",
                 onBack = { searching = false; Feed.query = "" },
             )
         } else {
@@ -131,47 +162,101 @@ fun ExploreScreen() {
                 },
             )
         }
-        Box(
+        Column(
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .background(MaterialTheme.colorScheme.background),
         ) {
-            Column(Modifier.fillMaxSize()) {
-                Row(
-                    Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    ExploreData.categories.forEach { c ->
-                        FilterChip(selected = Feed.category == c, onClick = { Feed.category = c }, label = { Text(c.label) })
+            if (!searching) {
+                PrimaryTabRow(selectedTabIndex = tab.ordinal, containerColor = Color.Transparent) {
+                    ExploreTab.entries.forEach { t ->
+                        Tab(selected = t == tab, onClick = { Feed.tab = t }, text = { Text(t.label) })
                     }
                 }
-                Box(Modifier.weight(1f).fillMaxWidth()) {
-                    when {
-                        all == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                        all.isEmpty() -> EmptyState(
-                            icon = NextIcons.Globe,
-                            illustration = UiR.drawable.illus_video,
-                            title = if (Feed.query.isNotEmpty()) "No results" else "Nothing to show",
-                            subtitle = if (Feed.query.isNotEmpty()) "Try a different search." else "Check your connection and try again.",
-                        ) {
-                            if (Feed.query.isEmpty()) Button(onClick = { attempt++ }) { Text("Retry") }
-                        }
-                        else -> LazyColumn(
-                            Modifier.fillMaxSize(),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                                start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp + LocalNavigationBottomPadding.current,
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(20.dp),
-                        ) {
-                            items(all, key = { it.id }) { item -> Card(item) { open(item) } }
+            }
+            Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box {
+                    AssistChip(
+                        onClick = { menu = true },
+                        label = { Text(country.name) },
+                        leadingIcon = { Icon(NextIcons.Globe, contentDescription = null) },
+                        trailingIcon = { Icon(NextIcons.MusicDown, contentDescription = null) },
+                    )
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        ExploreData.countries.forEach { c ->
+                            DropdownMenuItem(
+                                text = { Text(c.name) },
+                                trailingIcon = { if (c == country) Icon(NextIcons.Check, contentDescription = null) },
+                                onClick = {
+                                    Feed.country = c
+                                    prefs.edit().putString("country", c.name).apply()
+                                    menu = false
+                                },
+                            )
                         }
                     }
-                    if (opening) {
-                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator()
+                }
+            }
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                val bottom = 24.dp + LocalNavigationBottomPadding.current
+                if (searching) {
+                    val res = Feed.results
+                    when {
+                        res == null -> Loading()
+                        res.isEmpty() -> EmptyState(
+                            icon = NextIcons.Globe,
+                            illustration = UiR.drawable.illus_video,
+                            title = if (Feed.query.isBlank()) "Search anything" else "No results",
+                            subtitle = if (Feed.query.isBlank()) "Movies, songs and series from all over the world." else "Try a different search.",
+                        ) {}
+                        else -> LazyColumn(
+                            Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = bottom),
+                            verticalArrangement = Arrangement.spacedBy(20.dp),
+                        ) { items(res, key = { it.id }) { Wide(it) { play(it) } } }
+                    }
+                } else {
+                    val loaded = specs.map { Feed.rows[rowKey(tab, country, it)] }
+                    val hero = loaded.firstNotNullOfOrNull { r -> r?.firstOrNull { it.thumbnail != null } }
+                    if (loaded.all { it != null && it.isEmpty() }) {
+                        EmptyState(
+                            icon = NextIcons.Globe,
+                            illustration = UiR.drawable.illus_video,
+                            title = "Nothing to show",
+                            subtitle = "Check your connection and try again.",
+                        ) { Button(onClick = { attempt++ }) { Text("Retry") } }
+                    } else {
+                        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                            if (hero != null) item(key = "hero") { Hero(hero) { play(hero) } }
+                            specs.forEachIndexed { i, s ->
+                                val list = loaded[i]
+                                if (list == null) {
+                                    item(key = "s$i") { RowSkeleton(s.title) }
+                                } else if (list.isNotEmpty()) {
+                                    item(key = "r$i-${country.name}-${tab.name}") {
+                                        Column {
+                                            Text(
+                                                s.title,
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                                            )
+                                            LazyRow(
+                                                contentPadding = PaddingValues(horizontal = 16.dp),
+                                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                            ) { items(list, key = { it.id }) { Poster(it) { play(it) } } }
+                                        }
+                                    }
+                                }
+                            }
                         }
+                    }
+                }
+                if (opening) {
+                    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
                     }
                 }
             }
@@ -181,30 +266,90 @@ fun ExploreScreen() {
 }
 
 @Composable
-private fun Card(item: ExploreItem, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick)) {
-        Box(
-            Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (item.thumbnail != null) {
-                AsyncImage(item.thumbnail, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-            } else {
-                Icon(NextIcons.Globe, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (item.durationSeconds > 0) {
-                val t = item.durationSeconds
-                val text = if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t % 3600 / 60, t % 60) else "%d:%02d".format(t / 60, t % 60)
-                Text(
-                    text,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Color.White,
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)
-                        .clip(RoundedCornerShape(6.dp)).background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 6.dp, vertical = 2.dp),
-                )
+private fun Loading() = Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+
+@Composable
+private fun RowSkeleton(title: String) {
+    Column {
+        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            repeat(3) {
+                Box(Modifier.width(168.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh))
             }
         }
+    }
+}
+
+private fun duration(t: Int) = if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t % 3600 / 60, t % 60) else "%d:%02d".format(t / 60, t % 60)
+
+@Composable
+private fun Thumb(item: ExploreItem, modifier: Modifier, corner: Int) {
+    Box(
+        modifier.clip(RoundedCornerShape(corner.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (item.thumbnail != null) {
+            AsyncImage(item.thumbnail, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        } else {
+            Icon(NextIcons.Movie, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (item.durationSeconds > 0) {
+            Text(
+                duration(item.durationSeconds),
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp)
+                    .clip(RoundedCornerShape(6.dp)).background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 6.dp, vertical = 2.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun Poster(item: ExploreItem, onClick: () -> Unit) {
+    Column(Modifier.width(168.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)) {
+        Thumb(item, Modifier.fillMaxWidth().aspectRatio(16f / 9f), 12)
+        Text(
+            item.title,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 8.dp, start = 2.dp, end = 2.dp),
+        )
+        Text(
+            item.source,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 2.dp, top = 2.dp),
+        )
+    }
+}
+
+@Composable
+private fun Hero(item: ExploreItem, onPlay: () -> Unit) {
+    Box(
+        Modifier.padding(horizontal = 16.dp).fillMaxWidth().aspectRatio(16f / 9f)
+            .clip(RoundedCornerShape(24.dp)).clickable(onClick = onPlay),
+    ) {
+        AsyncImage(item.thumbnail, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f)))))
+        Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
+            Text(item.title, style = MaterialTheme.typography.titleLarge, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Button(onClick = onPlay) {
+                    Icon(NextIcons.Play, contentDescription = null)
+                    Text("Play", modifier = Modifier.padding(start = 4.dp))
+                }
+                Text(item.source, style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.padding(start = 12.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Wide(item: ExploreItem, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick)) {
+        Thumb(item, Modifier.fillMaxWidth().aspectRatio(16f / 9f), 16)
         Text(
             item.title,
             style = MaterialTheme.typography.titleMedium,
