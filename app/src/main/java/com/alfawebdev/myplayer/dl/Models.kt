@@ -52,7 +52,6 @@ val PLAYLIST_PRESETS = listOf(
     Preset(id = "v720", label = "720p", audioOnly = false, maxHeight = 720),
     Preset(id = "v480", label = "480p", audioOnly = false, maxHeight = 480),
     Preset(id = "v360", label = "360p", audioOnly = false, maxHeight = 360),
-    Preset(id = "mp3", label = "MP3", audioOnly = true, audioFormat = "mp3"),
     Preset(id = "m4a", label = "M4A", audioOnly = true, audioFormat = "m4a"),
 )
 

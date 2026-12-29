@@ -143,7 +143,6 @@ class DownloadRepository(private val context: Context) {
 
         val mp3Size = if (duration > 0) duration * 245_000L / 8 else 0L
         val m4aSize = if (audioSize > 0) audioSize else if (duration > 0) duration * 128_000L / 8 else 0L
-        presets += Preset(id = "mp3", label = "MP3 audio", audioOnly = true, audioFormat = "mp3", sizeBytes = mp3Size)
         presets += Preset(id = "m4a", label = "M4A audio", audioOnly = true, audioFormat = "m4a", sizeBytes = m4aSize)
 
         return FetchResult.Single(
@@ -188,21 +187,13 @@ class DownloadRepository(private val context: Context) {
             if (o.speedLimit.isNotBlank()) req.addOption("--limit-rate", o.speedLimit)
             req.addOption("-o", dir.absolutePath + "/%(title).120B.%(ext)s")
 
+            // No ffmpeg in this build (keeps the app small): only ready-made single files are downloaded.
             if (item.audioOnly) {
-                req.addOption("-f", if (o.compatible) "ba[ext=m4a]/ba/b" else "ba/b")
-                req.addOption("-x")
-                req.addOption("--audio-format", item.audioFormat ?: "mp3")
-                req.addOption("--audio-quality", "0")
+                req.addOption("-f", "ba[ext=m4a]/ba/b")
             } else {
                 val h = item.maxHeight
-                req.addOption(
-                    "-f",
-                    if (h == null) "bv*+ba/b" else "bv*[height<=$h]+ba/b[height<=$h]/b",
-                )
-                if (o.compatible) req.addOption("-S", "res,ext:mp4:m4a")
-                req.addOption("--merge-output-format", "mp4")
+                req.addOption("-f", if (h == null) "b[ext=mp4]/b" else "b[height<=$h][ext=mp4]/b[height<=$h]/b")
             }
-            if (o.embedMetadata) req.addOption("--embed-metadata")
 
             val streams = item.streams.coerceAtLeast(1)
             var stream = 0

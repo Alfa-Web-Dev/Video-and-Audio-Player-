@@ -3,7 +3,6 @@ package com.alfawebdev.myplayer.dl
 import android.app.Application
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +26,6 @@ object DlEngine {
         scope.launch {
             try {
                 YoutubeDL.getInstance().init(app)
-                FFmpeg.getInstance().init(app)
                 _ready.value = true
             } catch (t: Throwable) {
                 _error.value = "Engine failed to start: ${t.message}"

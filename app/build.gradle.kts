@@ -15,8 +15,8 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         applicationId = "com.alfawebdev.myplayer"
-        versionCode = 121
-        versionName = "3.1.0"
+        versionCode = 122
+        versionName = "3.1.1"
         // Pass -PplayBuild=true when building for the Play Store: it turns the site restrictions on.
         // Optional YouTube Data API key (set as the YT_API_KEY secret). Without it the feed skips YouTube.
         buildConfigField("String", "YT_API_KEY", "\"" + (System.getenv("YT_API_KEY") ?: project.findProperty("ytKey")?.toString() ?: "") + "\"")
@@ -116,7 +116,6 @@ kotlin {
 
 dependencies {
     implementation("io.github.junkfood02.youtubedl-android:library:0.17.2")
-    implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.17.2")
 
     implementation(project(":core:common"))
     implementation(project(":core:data"))
