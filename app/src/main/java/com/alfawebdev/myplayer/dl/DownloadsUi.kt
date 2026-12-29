@@ -111,9 +111,12 @@ fun DownloadsTab(bottomPadding: androidx.compose.ui.unit.Dp) {
             }
         }
         if (items.isEmpty()) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No downloads yet.\nPaste a link or tap the download icon on any video.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            dev.anilbeesetti.nextplayer.core.ui.components.EmptyState(
+                icon = NextIcons.Download,
+                illustration = dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_download,
+                title = "No downloads yet",
+                subtitle = "Open a site in Browse and tap Download, or paste a link above.",
+            ) {}
         } else {
             LazyColumn(
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = bottomPadding + 24.dp),

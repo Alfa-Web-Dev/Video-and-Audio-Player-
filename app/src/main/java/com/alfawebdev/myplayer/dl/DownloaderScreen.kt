@@ -73,21 +73,21 @@ import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
 import dev.anilbeesetti.nextplayer.core.ui.components.SectionTitle
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 
-private class Site(val name: String, val url: String)
+private class Site(val name: String, val url: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 
 private val SITES = listOf(
-    Site("YouTube", "https://m.youtube.com"),
-    Site("Instagram", "https://www.instagram.com"),
-    Site("Facebook", "https://m.facebook.com"),
-    Site("X", "https://x.com"),
-    Site("TikTok", "https://www.tiktok.com"),
-    Site("Dailymotion", "https://www.dailymotion.com"),
-    Site("Vimeo", "https://vimeo.com"),
-    Site("Reddit", "https://www.reddit.com"),
-    Site("Pinterest", "https://www.pinterest.com"),
-    Site("Twitch", "https://m.twitch.tv"),
-    Site("SoundCloud", "https://m.soundcloud.com"),
-    Site("Google", "https://www.google.com"),
+    Site("YouTube", "https://m.youtube.com", NextIcons.Player),
+    Site("Instagram", "https://www.instagram.com", NextIcons.PhotoSection),
+    Site("Facebook", "https://m.facebook.com", NextIcons.Globe),
+    Site("X", "https://x.com", NextIcons.Globe),
+    Site("TikTok", "https://www.tiktok.com", NextIcons.Video),
+    Site("Dailymotion", "https://www.dailymotion.com", NextIcons.Movie),
+    Site("Vimeo", "https://vimeo.com", NextIcons.Video),
+    Site("Reddit", "https://www.reddit.com", NextIcons.Globe),
+    Site("Pinterest", "https://www.pinterest.com", NextIcons.Image),
+    Site("Twitch", "https://m.twitch.tv", NextIcons.Player),
+    Site("SoundCloud", "https://m.soundcloud.com", NextIcons.Audio),
+    Site("Google", "https://www.google.com", NextIcons.MusicSearch),
 )
 
 /** Downloader: an in-app browser with site shortcuts plus the queue. A download button appears on every page. */
@@ -279,7 +279,14 @@ private fun StartPage(onOpen: (String) -> Unit, onDownload: (String?) -> Unit, b
             context.getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.text?.toString()?.trim()
         }.getOrNull()?.takeIf { it.startsWith("http") }
     }
-    LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = bottom + 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom + 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        item {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(dev.anilbeesetti.nextplayer.core.ui.R.drawable.illus_download),
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth().height(150.dp),
+            )
+        }
         item {
             Row(
                 Modifier.fillMaxWidth().height(56.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(start = 18.dp, end = 6.dp),
@@ -325,7 +332,7 @@ private fun StartPage(onOpen: (String) -> Unit, onDownload: (String?) -> Unit, b
                         Box(
                             Modifier.size(56.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
                             contentAlignment = Alignment.Center,
-                        ) { Text(s.name.take(1), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSecondaryContainer) }
+                        ) { Icon(s.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(28.dp)) }
                         Text(s.name, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
                     }
                 }

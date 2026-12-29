@@ -55,11 +55,15 @@ fun AppDrawer(
                     drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 ) {
                     Row(
-                        Modifier.statusBarsPadding().padding(start = 28.dp, top = 20.dp, bottom = 12.dp),
+                        Modifier.statusBarsPadding().padding(start = 28.dp, top = 24.dp, bottom = 20.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        Text(appName, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(44.dp))
+                        Column {
+                            Text(appName, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
+                            Text("Video · Audio · Photos", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                     val current = selectedId()
                     Column(Modifier.padding(horizontal = 12.dp)) {
