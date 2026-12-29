@@ -239,7 +239,7 @@ class MainActivity : FragmentActivity() {
                         },
                         SectionNavItem("audio", "Audio", NextIcons.Audio) { requestedSection = "audio" },
                         SectionNavItem("photos", "Photos", NextIcons.PhotoSection) { requestedSection = "photos" },
-                        SectionNavItem("downloads", "Explore", NextIcons.Globe) {
+                        SectionNavItem("downloads", "Downloader", NextIcons.Download) {
                             navState.switchTo(TopLevelDestination.DOWNLOADS.route)
                         },
                         SectionNavItem("playlists", "Playlists", NextIcons.Playlist) {

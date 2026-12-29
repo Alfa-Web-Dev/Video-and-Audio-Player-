@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -189,7 +190,7 @@ private fun DownloadRow(d: DownloadItem) {
 /** Paste a link (or arrive with one from a card), pick the quality, and queue it. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LinkSheet(initialUrl: String?, onDismiss: () -> Unit) {
+fun LinkSheet(initialUrl: String?, hits: List<MediaHit> = emptyList(), onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val repo = remember { DownloadRepository(context.applicationContext) }
@@ -234,6 +235,12 @@ fun LinkSheet(initialUrl: String?, onDismiss: () -> Unit) {
                     cm.primaryClip?.getItemAt(0)?.text?.toString()?.let { url = it.trim() }
                 }) { Text("Paste") }
                 Button(onClick = { fetch() }, enabled = !busy && url.isNotBlank() && ready) { Text(if (ready) "Get qualities" else "Engine starting…") }
+            }
+            if (hits.isNotEmpty()) {
+                Text("Found on this page", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp))
+                Row(Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    hits.forEach { h -> androidx.compose.material3.AssistChip(onClick = { url = h.url; fetch() }, label = { Text(h.name, maxLines = 1) }) }
+                }
             }
             if (busy) Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 12.dp)) }
