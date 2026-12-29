@@ -16,12 +16,12 @@ private fun style(size: Int, line: Int, weight: FontWeight, spacing: Double = 0.
 
 // Tighter, Google-style hierarchy: medium-weight titles, calm body text.
 val Typography = Typography(
-    headlineLarge = style(32, 40, FontWeight.Bold),
-    headlineMedium = style(28, 36, FontWeight.Bold),
-    headlineSmall = style(24, 32, FontWeight.Bold),
-    titleLarge = style(22, 28, FontWeight.Bold),
-    titleMedium = style(16, 24, FontWeight.SemiBold, 0.1),
-    titleSmall = style(14, 20, FontWeight.SemiBold, 0.1),
+    headlineLarge = style(32, 40, FontWeight.Normal),
+    headlineMedium = style(28, 36, FontWeight.Normal),
+    headlineSmall = style(24, 32, FontWeight.Normal),
+    titleLarge = style(22, 28, FontWeight.Medium),
+    titleMedium = style(16, 24, FontWeight.Medium, 0.1),
+    titleSmall = style(14, 20, FontWeight.Medium, 0.1),
     bodyLarge = style(16, 24, FontWeight.Normal, 0.15),
     bodyMedium = style(14, 20, FontWeight.Normal, 0.15),
     bodySmall = style(12, 16, FontWeight.Normal, 0.2),

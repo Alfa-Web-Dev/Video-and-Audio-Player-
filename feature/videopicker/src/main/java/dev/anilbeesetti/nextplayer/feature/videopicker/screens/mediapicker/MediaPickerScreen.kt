@@ -122,7 +122,7 @@ internal fun MediaPickerScreenContent(
 
     val sections = LocalHomeSections.current.takeIf { state.folderName == null }
     val homePrefs = remember { context.getSharedPreferences("home", android.content.Context.MODE_PRIVATE) }
-    var sectionId by rememberSaveable { mutableStateOf(value = homePrefs.getString("section", "home") ?: "home") }
+    var sectionId by rememberSaveable { mutableStateOf(value = homePrefs.getString("section", "video") ?: "video") }
     var sectionMenu by remember { mutableStateOf(value = false) }
     val section = sections?.extras?.firstOrNull { it.id == sectionId }
     fun selectSection(id: String) {

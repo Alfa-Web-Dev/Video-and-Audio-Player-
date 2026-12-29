@@ -134,7 +134,6 @@ fun DownloaderScreen() {
         tab.web.clearHistory()
     }
 
-    dev.anilbeesetti.nextplayer.core.ui.components.BindTopLevelBottomBarVisible(visible = !browsing)
     LaunchedEffect(immersive) { Browser.activity?.let { Browser.hideSystemBars(it, immersive) } }
     BackHandler(enabled = Browser.customView != null) { Browser.exitFullscreen() }
     BackHandler(enabled = immersive && Browser.customView == null) { Browser.immersive = false }
