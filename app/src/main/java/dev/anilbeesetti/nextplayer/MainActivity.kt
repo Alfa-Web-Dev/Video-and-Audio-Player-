@@ -234,6 +234,7 @@ class MainActivity : FragmentActivity() {
                     }
 
                     val navItems = listOf(
+                        SectionNavItem("home", "Home", NextIcons.Home) { requestedSection = "home" },
                         SectionNavItem("video", "Video", NextIcons.Player) {
                             requestedSection = "video"
                         },
@@ -254,7 +255,7 @@ class MainActivity : FragmentActivity() {
                     val selected = when (dest) {
                         TopLevelDestination.PLAYLISTS -> "playlists"
                         TopLevelDestination.DOWNLOADS -> "downloads"
-                        else -> requestedSection ?: homePrefs.getString("section", "video") ?: "video"
+                        else -> requestedSection ?: homePrefs.getString("section", "home") ?: "home"
                     }
                     AppDrawer(
                         appName = stringResource(dev.anilbeesetti.nextplayer.core.ui.R.string.app_name),
@@ -266,6 +267,8 @@ class MainActivity : FragmentActivity() {
                     val topLevelFabStates =
                         remember { mutableStateMapOf<String, TopLevelFabState>() }
                     var showTopLevelBottomBar by remember { mutableStateOf(value = true) }
+                    val showBar = showTopLevelBottomBar && navState.currentStack.size <= 1
+                    Box(Modifier.fillMaxSize()) {
                     NavigationLayout(
                         state = navState,
                         fabStates = topLevelFabStates,
@@ -298,6 +301,21 @@ class MainActivity : FragmentActivity() {
                             LocalHomeSections provides HomeSections(
                                 extras = listOf(
                                     HomeSection(
+                                        id = "home",
+                                        label = "Home",
+                                        icon = NextIcons.Home,
+                                        actions = {
+                                            androidx.compose.material3.IconButton(onClick = settingsItem.onClick) {
+                                                androidx.compose.material3.Icon(NextIcons.Settings, contentDescription = "Settings")
+                                            }
+                                        },
+                                        content = {
+                                            com.alfawebdev.myplayer.HomeHub { target ->
+                                                navItems.firstOrNull { it.id == target }?.onClick?.invoke()
+                                            }
+                                        },
+                                    ),
+                                    HomeSection(
                                         id = "audio",
                                         label = audioLabel,
                                         icon = NextIcons.Audio,
@@ -320,7 +338,7 @@ class MainActivity : FragmentActivity() {
                                         content = {
                                             Box(Modifier.fillMaxSize()) {
                                                 MusicSection(musicUi)
-                                                Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { GlobalPlayer() }
+                                                Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 84.dp)) { GlobalPlayer() }
                                             }
                                         },
                                     ),
@@ -355,7 +373,7 @@ class MainActivity : FragmentActivity() {
                             ),
                             LocalSectionNav provides (navItems + settingsItem),
                             LocalNavigationBottomPadding provides
-                                layoutPaddingValues.calculateBottomPadding(),
+                                (layoutPaddingValues.calculateBottomPadding() + if (showBar) 88.dp else 0.dp),
                             LocalTopLevelBottomBarVisibleSetter provides
                                 { showTopLevelBottomBar = it },
                             LocalTopLevelFabSetter provides { key, state ->
@@ -393,6 +411,18 @@ class MainActivity : FragmentActivity() {
                                 },
                             )
                         }
+                    }
+                    androidx.compose.animation.AnimatedVisibility(
+                        visible = showBar,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        enter = androidx.compose.animation.slideInVertically { it } + androidx.compose.animation.fadeIn(),
+                        exit = androidx.compose.animation.slideOutVertically { it } + androidx.compose.animation.fadeOut(),
+                    ) {
+                        dev.anilbeesetti.nextplayer.core.ui.components.FloatingNavBar(
+                            items = navItems.filter { it.id in setOf("home", "video", "audio", "photos", "downloads") },
+                            selectedId = selected,
+                        )
+                    }
                     }
                     }
                 }
