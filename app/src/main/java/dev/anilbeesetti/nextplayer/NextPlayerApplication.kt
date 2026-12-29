@@ -37,6 +37,7 @@ class NextPlayerApplication :
             allowOverride(override = false)
             androidContext(androidContext = this@NextPlayerApplication)
         }
+        com.alfawebdev.myplayer.dl.DlEngine.start(this)
         applicationScope.launch {
             runCatching {
                 initializeSshKeyStore(

@@ -26,7 +26,17 @@ class ExploreItem(
     val archiveId: String? = null,
 )
 
-enum class ExploreTab(val label: String) { MOVIES("Movies"), SONGS("Songs"), SERIES("Series") }
+enum class ExploreTab(val label: String) { MOVIES("Movies"), SONGS("Songs"), SERIES("Series"), DOWNLOADS("Downloads") }
+
+/** The public page of the video, which the downloader understands. */
+val ExploreItem.pageUrl: String?
+    get() = when {
+        id.startsWith("yt_") -> "https://www.youtube.com/watch?v=" + id.removePrefix("yt_")
+        id.startsWith("dm_") -> "https://www.dailymotion.com/video/" + id.removePrefix("dm_")
+        peerTubeUrl != null -> peerTubeUrl
+        archiveId != null -> "https://archive.org/details/$archiveId"
+        else -> null
+    }
 
 class Country(val name: String, val region: String, val lang: String, val langName: String)
 
@@ -71,6 +81,15 @@ object ExploreData {
 
     fun countryNamed(name: String?): Country = countries.firstOrNull { it.name == name } ?: countries.first()
 
+    /** Search suggestions as you type. */
+    suspend fun suggest(q: String): List<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val arr = JSONArray(get("https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=${Uri.encode(q)}"))
+            val l = arr.getJSONArray(1)
+            (0 until minOf(l.length(), 6)).map { l.getString(it) }
+        }.getOrDefault(emptyList())
+    }
+
     private fun merge(vararg lists: List<ExploreItem>): List<ExploreItem> {
         val seen = HashSet<String>()
         val out = ArrayList<ExploreItem>()
@@ -85,6 +104,7 @@ object ExploreData {
     private suspend fun <T> safe(block: suspend () -> List<T>): List<T> = runCatching { block() }.getOrDefault(emptyList())
 
     fun rowSpecs(tab: ExploreTab, c: Country): List<RowSpec> = when (tab) {
+        ExploreTab.DOWNLOADS -> emptyList()
         ExploreTab.MOVIES -> listOf(
             RowSpec("Full movies · ${c.langName}") {
                 coroutineScope {

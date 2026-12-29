@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -58,6 +60,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
+import com.alfawebdev.myplayer.dl.DownloadsTab
+import com.alfawebdev.myplayer.dl.LinkSheet
 import dev.anilbeesetti.nextplayer.core.ui.R as UiR
 import dev.anilbeesetti.nextplayer.core.ui.components.AppSearchTopBar
 import dev.anilbeesetti.nextplayer.core.ui.components.EmptyState
@@ -85,6 +89,7 @@ fun ExploreScreen() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember { context.getSharedPreferences("explore", android.content.Context.MODE_PRIVATE) }
     if (Feed.country == null) Feed.country = ExploreData.countryNamed(prefs.getString("country", null))
+    ExploreStore.init(context)
     val country = Feed.country!!
     val tab = Feed.tab
 
@@ -93,6 +98,8 @@ fun ExploreScreen() {
     var playing by remember { mutableStateOf<ExploreItem?>(null) }
     var opening by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
+    var dlUrl by remember { mutableStateOf<String?>(null) }
+    var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val settings = LocalSectionNav.current.firstOrNull { it.id == "settings" }
     val specs = remember(tab, country) { ExploreData.rowSpecs(tab, country) }
@@ -113,10 +120,13 @@ fun ExploreScreen() {
         }
         Feed.results = null
         delay(450)
+        suggestions = ExploreData.suggest(Feed.query)
         Feed.results = ExploreData.search(Feed.query, country)
+        if (Feed.results?.isNotEmpty() == true) ExploreStore.searched(Feed.query)
     }
 
     fun play(item: ExploreItem) {
+        ExploreStore.played(item)
         if (item.peerTubeUrl == null && item.archiveId == null) {
             playing = item
             return
@@ -176,7 +186,7 @@ fun ExploreScreen() {
                     }
                 }
             }
-            Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (searching || tab != ExploreTab.DOWNLOADS) Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box {
                     AssistChip(
                         onClick = { menu = true },
@@ -201,9 +211,26 @@ fun ExploreScreen() {
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 val bottom = 24.dp + LocalNavigationBottomPadding.current
-                if (searching) {
+                if (!searching && tab == ExploreTab.DOWNLOADS) {
+                    DownloadsTab(bottom)
+                } else if (searching) {
                     val res = Feed.results
                     when {
+                        Feed.query.isBlank() && ExploreStore.recents.isNotEmpty() -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom)) {
+                            item {
+                                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text("Recent searches", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                                    androidx.compose.material3.TextButton(onClick = { ExploreStore.clearRecents() }) { Text("Clear") }
+                                }
+                            }
+                            items(ExploreStore.recents.toList(), key = { it }) { q ->
+                                Row(Modifier.fillMaxWidth().clickable { Feed.query = q }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(NextIcons.MusicSearch, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(q, modifier = Modifier.weight(1f).padding(start = 16.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    IconButton(onClick = { ExploreStore.forget(q) }) { Icon(NextIcons.Close, contentDescription = "Remove") }
+                                }
+                            }
+                        }
                         res == null -> Loading()
                         res.isEmpty() -> EmptyState(
                             icon = NextIcons.Globe,
@@ -215,7 +242,14 @@ fun ExploreScreen() {
                             Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = bottom),
                             verticalArrangement = Arrangement.spacedBy(20.dp),
-                        ) { items(res, key = { it.id }) { Wide(it) { play(it) } } }
+                        ) {
+                            if (suggestions.isNotEmpty()) item("sug") {
+                                Row(Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    suggestions.forEach { q -> androidx.compose.material3.SuggestionChip(onClick = { Feed.query = q }, label = { Text(q) }) }
+                                }
+                            }
+                            items(res, key = { it.id }) { Wide(it, { dlUrl = it.pageUrl }) { play(it) } }
+                        }
                     }
                 } else {
                     val loaded = specs.map { Feed.rows[rowKey(tab, country, it)] }
@@ -230,6 +264,17 @@ fun ExploreScreen() {
                     } else {
                         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                             if (hero != null) item(key = "hero") { Hero(hero) { play(hero) } }
+                            if (ExploreStore.history.isNotEmpty()) item(key = "history") {
+                                Column {
+                                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Recently watched", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                                        androidx.compose.material3.TextButton(onClick = { ExploreStore.clearHistory() }) { Text("Clear") }
+                                    }
+                                    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                        items(ExploreStore.history.toList(), key = { "h" + it.id }) { Poster(it, { dlUrl = it.pageUrl }) { play(it) } }
+                                    }
+                                }
+                            }
                             specs.forEachIndexed { i, s ->
                                 val list = loaded[i]
                                 if (list == null) {
@@ -246,7 +291,7 @@ fun ExploreScreen() {
                                             LazyRow(
                                                 contentPadding = PaddingValues(horizontal = 16.dp),
                                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                            ) { items(list, key = { it.id }) { Poster(it) { play(it) } } }
+                                            ) { items(list, key = { it.id }) { Poster(it, { dlUrl = it.pageUrl }) { play(it) } } }
                                         }
                                     }
                                 }
@@ -263,6 +308,16 @@ fun ExploreScreen() {
         }
     }
     playing?.let { PlayerDialog(it) { playing = null } }
+    dlUrl?.let { LinkSheet(it) { dlUrl = null } }
+}
+
+@Composable
+private fun DlButton(item: ExploreItem, onDownload: () -> Unit, modifier: Modifier) {
+    if (item.pageUrl == null) return
+    FilledTonalIconButton(
+        onClick = onDownload,
+        modifier = modifier.padding(4.dp).size(32.dp),
+    ) { Icon(NextIcons.Download, contentDescription = "Download", modifier = Modifier.size(18.dp)) }
 }
 
 @Composable
@@ -306,9 +361,12 @@ private fun Thumb(item: ExploreItem, modifier: Modifier, corner: Int) {
 }
 
 @Composable
-private fun Poster(item: ExploreItem, onClick: () -> Unit) {
+private fun Poster(item: ExploreItem, onDownload: () -> Unit, onClick: () -> Unit) {
     Column(Modifier.width(168.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)) {
-        Thumb(item, Modifier.fillMaxWidth().aspectRatio(16f / 9f), 12)
+        Box {
+            Thumb(item, Modifier.fillMaxWidth().aspectRatio(16f / 9f), 12)
+            DlButton(item, onDownload, Modifier.align(Alignment.TopEnd))
+        }
         Text(
             item.title,
             style = MaterialTheme.typography.bodyMedium,
@@ -347,9 +405,12 @@ private fun Hero(item: ExploreItem, onPlay: () -> Unit) {
 }
 
 @Composable
-private fun Wide(item: ExploreItem, onClick: () -> Unit) {
+private fun Wide(item: ExploreItem, onDownload: () -> Unit, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick)) {
-        Thumb(item, Modifier.fillMaxWidth().aspectRatio(16f / 9f), 16)
+        Box {
+            Thumb(item, Modifier.fillMaxWidth().aspectRatio(16f / 9f), 16)
+            DlButton(item, onDownload, Modifier.align(Alignment.TopEnd))
+        }
         Text(
             item.title,
             style = MaterialTheme.typography.titleMedium,
