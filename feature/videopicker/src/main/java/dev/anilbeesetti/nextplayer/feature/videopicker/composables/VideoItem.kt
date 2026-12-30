@@ -121,7 +121,7 @@ fun VideoListItem(
     NextSegmentedListItem(
         modifier = modifier,
         selected = selected,
-        contentPadding = PaddingValues(8.dp),
+        contentPadding = PaddingValues(12.dp),
         colors = ListItemDefaults.segmentedColors(
             contentColor = if (isRecentlyPlayedVideo && preferences.markLastPlayedMedia) {
                 MaterialTheme.colorScheme.primary
@@ -165,7 +165,7 @@ fun VideoListItem(
                 overflow = TextOverflow.Ellipsis,
             )
         },
-        supportingContent = if (showPath || showSize || showResolution) {
+        supportingContent = if (true) {
             {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -178,12 +178,15 @@ fun VideoListItem(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    if (showSize || showResolution) {
+                    run {
                         FlowRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(5.dp),
                             verticalArrangement = Arrangement.spacedBy(5.dp),
                         ) {
+                            video.path.substringAfterLast('.', "").takeIf { it.isNotBlank() && it.length <= 5 }?.let {
+                                InfoChip(text = it.uppercase())
+                            }
                             if (showSize) {
                                 InfoChip(text = video.formattedFileSize)
                             }
