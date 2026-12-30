@@ -46,11 +46,6 @@ fun SectionTitle(appName: String, subtitle: String, currentId: String? = null, s
                 Icon(imageVector = NextIcons.Menu, contentDescription = "Menu")
             }
         }
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(dev.anilbeesetti.nextplayer.core.ui.R.drawable.ic_logo),
-            contentDescription = null,
-            modifier = Modifier.padding(end = 10.dp).size(32.dp),
-        )
         Column(modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = showMenu, onClick = openDrawer).padding(end = 8.dp)) {
             Text(text = appName, maxLines = 1, fontWeight = FontWeight.Bold)
             Text(
